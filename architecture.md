@@ -1,0 +1,325 @@
+# beatcode: architecture
+
+> Status: draft v1 · 2026-11-27 · describes the target, not what is built; every part is gated by the matters process in [README.md](README.md) and [doctrine/](doctrine/)
+
+**Advisory, not normative.** This file records a direction. It specifies
+nothing, ratifies nothing and adopts no unit. Where it names a unit, the
+unit is a candidate in [PLAN.md](PLAN.md) until a matter ratifies it.
+Where it touches the doctrine, the doctrine wins. Its decisions (D1–D10)
+are proposed, and the work that would test them is in
+[md/plans/](md/plans/), listed in order in [next.md](next.md).
+
+## 1. Thesis
+
+beatcode is one plain-text score language with many outputs. The score's
+meaning is defined bottom-up in Lean, on the model of computation in
+Wakefield and Taylor's *Generating Sound & Organizing Time*: a sample
+frame, an explicit memory operator, and the ramp. Time (tempo,
+subdivision, swing, polymeter) and sound (pitch, envelopes) are
+definitions built from those pieces, with theorems about how they
+behave. The score data sits above that: which notes, which voices, which
+sections. Each output is a back end that reads a shared intermediate form
+and declares what it supports. What can be proved is proved; what touches
+the world outside (a DAW, a browser, an ear) is tested, and each claim
+says which it is.
+
+**Why this repository.** The Rust implementation,
+[beatcode](https://github.com/markreveley/beatcode), grew by adding
+features, and its design began to drift faster than it could be checked.
+This repository exists to rebuild from first principles, defining each
+piece before anything uses it. The book gives that rebuild an order.
+
+## 2. Parts
+
+### 2.1 The repositories
+
+| Repository | Language | What it is now | Role in this architecture |
+|---|---|---|---|
+| this one | Lean (no code yet) | The governed process for formally checked units. Unit 0001, the sample frame, has a proposed L1 and nothing else. [PLAN.md](PLAN.md) lists candidate units in the book's order. | The provable core (§2.2 Layers A and B). |
+| [beatcode](https://github.com/markreveley/beatcode) | Rust | `bc`: an offline, deterministic compiler from `.bc` scores to an event list (JSONL) and a WAV, with byte-identical output backed by golden vectors from an earlier Elixir oracle. Swing, time lanes and humanize are offsets applied to an exact-rational grid. | The fast engine and the terminal/WAV target. Its spec and goldens remain that target's contract. |
+| `gen-time-sound` | — | The book reference: Chapter 1, printed pages 2–18 (see [doctrine/fidelity.md](doctrine/fidelity.md)). | The reference named by the fidelity doctrine. |
+| [ableton-claude](https://github.com/markreveley/ableton-claude) | Python | A Remote Script bridge into Ableton Live, an MCP server in front of it, and audio-analysis tools that extract tempo, key, stems and MIDI from recordings. | The Ableton target (§2.3), and the first half of the reverse direction (§3.3). |
+
+`beatcode-lean-2` is empty. The handoff records the intention to port
+this repository's final bootstrap into it as its first commit. Nothing
+here changes that intention.
+
+### 2.2 The layers
+
+**Layer A: the core (Lean, proved).** These are the unit candidates in
+[PLAN.md](PLAN.md), in the book's order. Each is filed and ratified as
+its own matter.
+
+| Candidate | Meaning in one line |
+|---|---|
+| sample frame | one discrete update of the signal-processing system (m0001, proposed) |
+| signal | one number per sample frame; every operator updates once per frame |
+| history | the input value becomes the output one frame later, from a stated initial value |
+| wrap, fold, clip | the output always lies within stated bounds |
+| phasor | a ramp from 0 toward 1, advancing by frequency ÷ sample rate, always in range |
+| delay, accum | a delay of n frames equals n histories; accum of a constant 1 equals elapsed frames |
+| cycle, mtof | a sine read by table interpolation; MIDI note number to frequency |
+
+"Primitive" here means a definition that nothing else in the system is
+built beneath. It does not mean an assumption. The aim is zero new
+axioms: everything is a definition with theorems, and the only things
+believed without a check are Lean's own logic and the trusted list in
+[README.md](README.md) (level 0). Every axiom is a belief, not a check.
+
+**Layer B: musical meaning, derived (Lean, proved where possible).** The
+book's central claim makes this layer possible. In a
+[Cycling '74 interview](https://cycling74.com/articles/generating-sound-and-organizing-time-an-interview-with-graham-wakefield-and-gregory-taylor-1),
+Gregory Taylor describes treating cyclical time with ramp functions
+instead of individual triggers. He lists sample-accurate rhythm, modular
+patterns, swing, divisions, ratchets, polymeter, phasing and beat
+chopping as built from a ramp. Graham Wakefield describes much of
+synthesis as reuses of a few common circuits, such as crossfaders and
+unit shapers. So timing is not a system above the signal processing: it
+is signal processing.
+
+Candidate definitions, each built only from Layer A:
+
+| Term | Candidate definition |
+|---|---|
+| tempo, clock | a beat phasor at (bpm ÷ 60) ÷ sample rate per frame; a bar phasor at that ÷ beats per bar |
+| trigger, gate | the frame at which a ramp wraps, detected as a drop from the previous frame (needs history) |
+| subdivision | wrap(k × parent ramp): k sub-ramps per parent cycle |
+| polymeter | independent ramps whose periods are different multiples of the step: beatcode's "each lane cycles at its own length", restated as signals |
+| swing | a unit shaper on a ramp spanning a pair of steps. The first half of the output is stretched over input [0, s), the second compressed into [s, 1), so the second step starts at fraction s of the pair. s = 0.5 is straight; s = 0.58 is beatcode's `swing 58%` |
+| envelope, attack | a ramp started by a trigger, rising from a start level to a peak over a stated time, through a shaping function (linear, exponential, …); attack is the rising segment |
+| nominal pitch | a phasor whose increment per frame is frequency ÷ sample rate; mtof gives 440 × 2^((n − 69) ÷ 12) |
+| automation | a breakpoint function of a ramp: a parameter's value as a function of position in a section |
+| humanize, chance | a deterministic noise source keyed by seed and position, like beatcode's keyed PRNG, sampled at each trigger |
+| velocity, probability | per-step values read from a lane at the trigger frame |
+
+Attack is one thing in this layer: a shaped, triggered ramp. A synth and
+a sampler each map it to their nearest control. That mapping is a
+Layer D concern. It may be lossy, and the target says so.
+
+**Layer C: the score (data).** What remains above Layer B is naming:
+which voices exist, which notes and velocities each lane holds, which
+sound each voice uses, how sections follow one another. This is
+beatcode's text format. Layers A and B give it meaning.
+
+**Layer D: target extensions (per target, outside the core).** Each
+target has concerns the core never models: Live's devices and racks, a
+browser's audio graph, a gen~ patch's parameters. They live in namespaced
+sections, such as an `ableton` block on a voice, and are what a GUI or a
+preferences file edits. See D7.
+
+**Layer E: the tested shell (outside Lean).** Anything whose truth
+depends on the world: perceived pitch, timbre, groove feel, whether a
+target behaves like its Layer D model, and the accuracy of analysis in
+the reverse direction. A model of perceived pitch can be defined in Lean;
+whether it matches human hearing is checked by listening.
+
+### 2.3 The targets
+
+| Target | Consumes | Notes |
+|---|---|---|
+| terminal / WAV (`bc`) | Signal IR or its own pipeline | Exists. Its observable behaviour is fixed by its spec and goldens. Its internals may come to be checked against, or generated from, Layer A and B definitions. |
+| Web Audio | Signal IR | Custom code runs in an `AudioWorkletProcessor`, whose `process()` is called once per render quantum, currently 128 frames ([MDN](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorkletProcessor/process)). Inside it, code steps one frame at a time, so the per-frame model holds there as it does in gen~ within Max's signal vectors. Routes: a WASM build of `bc`, Faust's WebAssembly output, or an RNBO web export. |
+| Max (gen~, RNBO) | Signal IR | The closest target to the core, which is modelled on it. The natural place for fidelity comparisons under [doctrine/fidelity.md](doctrine/fidelity.md). |
+| Ableton Live | Event IR | Live makes its own sound, so this target gets events, not signals. ableton-claude's bridge creates MIDI clips and adds notes as `Live.Clip.MidiNoteSpecification(pitch, start_time, duration, velocity, mute)` through `clip.add_new_notes`, with times in beats from the clip's start (its `md/docs/live-api/arrangement.md`). Swing is either baked into note times (exact, D5) or mapped to a Live groove (approximate, declared). Automation becomes clip envelopes. Devices and mixer state are `ableton` Layer D data. Sample-level DSP in Live would need a Max for Live or RNBO device; that's a later option. |
+| MIDI file / MIDI out | Event IR | Exact beat times rounded to the file's tick resolution: a declared approximation. |
+
+## 3. Flow
+
+### 3.1 Two intermediate forms
+
+```
+                       score.bc  (text)
+                          │ parse
+                          ▼
+                Score  (voices, lanes, sections)            Layer C
+                          │ elaborate: lanes, clocks and envelopes
+                          │ become patches built from units
+                          ▼
+   ┌────────────── Signal IR: a loop-free patch graph ──────────────┐
+   │  evaluated once per sample frame; memory only through history  │  Layers A, B
+   └───────┬──────────────────────────────┬─────────────────────────┘
+           │                              │ discretize: each ramp wrap
+           │                              │ becomes an event at an exact time
+           ▼                              ▼
+   sample-level targets            Event IR: notes, triggers, automation
+   ├─ bc renderer (Rust)           ├─ Ableton Live (ableton-claude)
+   ├─ Web Audio (AudioWorklet)     ├─ MIDI file / MIDI out
+   ├─ Max gen~ / RNBO              └─ bc's JSONL event output
+   └─ Faust → C++, Rust, WASM, …
+                                                            Layer D per target
+   reverse:  audio ──analysis (ableton-claude)──▶ Event IR ──▶ score.bc
+```
+
+The Signal IR is a patch as data, loop-free except through history. It
+is the same thing as process candidate 0f in [PLAN.md](PLAN.md).
+
+### 3.2 Discretization
+
+Event targets need to know *when* things happen. The book's model says
+*what value* a ramp has at every frame. Discretization connects them: a
+function from a ramp to the times at which it wraps. It is small,
+deterministic and provable, so it belongs in the core, and every event
+target inherits one proved account of time (D3).
+
+### 3.3 Across languages
+
+The core is Lean, the engine is Rust and the Ableton target is Python.
+The intermediate forms cross those boundaries as data (JSON; beatcode
+already emits JSONL events), so no target links against the compiler.
+
+The reverse direction runs ableton-claude's analysis tools (tempo grid
+fit, stem separation, transcription to MIDI) into the Event IR, then
+prints a score. It is evidence all the way down. ableton-claude's own
+records treat verifying an analysis as a human act, and say how far each
+measurement can be trusted.
+
+## 4. Boundaries and invariants
+
+### 4.1 Proof and evidence
+
+**Proof** covers every input by logic. A phasor proved to stay in [0, 1)
+does so for every frequency and sample rate. **Evidence** is agreement on
+the cases tried, which can't rule out a case that wasn't tried. This
+repository's evidence levels (0 trusted through 4 proved, [README.md](README.md))
+and its fidelity doctrine already draw the line. This architecture uses
+them and adds no scale of its own.
+
+| Claim | Best possible level |
+|---|---|
+| a Layer A or B definition has a stated property | 4 |
+| discretization gives the onset times the definition implies | 4 |
+| `bc` computes what the Lean definition says | 3 by differential testing; 4 only if the Rust is generated from or verified against the Lean (D8) |
+| gen~, Faust output or Live behaves like its Layer D model | 3 at most (Fidelity I6) |
+| it sounds right | a human judgment |
+
+This is the verified-core, tested-shell pattern. Even CompCert, the
+formally verified C compiler, keeps a trusted base it does not prove:
+the proof assistant, code extraction, and the link from its formal model
+to real hardware ([Monniaux & Boulmé](https://arxiv.org/abs/2201.10280)).
+beatcode would be in the same position, with the line written down.
+
+For Ableton, a translation can be proved correct against a written model
+of how Live treats clips and notes. Whether Live matches the model is
+evidence, gathered as ableton-claude already gathers it: one tested
+report per bridge load, plus a document of Live API behaviour as
+verified.
+
+### 4.2 Numbers
+
+- **Time is exact.** Beat positions, step indices and frame counts are
+  integers or rationals, as the Arithmetic block in [README.md](README.md)
+  requires and as `bc`'s grid already is. Exact arithmetic is fully
+  provable. Conversion to a float happens once, at the edge, and is
+  stated.
+- **Signals are floats.** Lean 4.33.0 gave `Float` a logical model,
+  validated against the native implementation on Berkeley TestFloat
+  cases ([release notes](https://lean-lang.org/doc/reference/latest/releases/v4.33.0/)).
+  The pinned toolchain, 4.34.1, carries it. The README records which
+  operations it models (no floor, rounding or transcendentals) and forbids
+  the platform math library. Bit-exact claims about float definitions are
+  therefore provable in principle, which matters because `bc` promises
+  byte-identical output. Closeness to a real-number function needs a
+  stated error measure and bound: the cycle/mtof candidate is the first.
+- **Libraries.** Proved float libraries exist, for example FloatLib
+  ([release](https://github.com/lean-dojo/FloatLib/releases/tag/v4.1.0)).
+  Adopting one is a decision under README.md, Library, and is already
+  open in [HANDOFF.md](HANDOFF.md). Later Lean releases extend the model
+  (4.35.0 adds fused multiply-add,
+  [release notes](https://lean-lang.org/doc/reference/latest/releases/v4.35.0/)).
+  A toolchain upgrade is a recorded event, never a silent bump.
+
+### 4.3 Invariants the design keeps
+
+1. **Determinism.** Same score, seed and sample rate give the same output
+   bits on every machine. Randomness is keyed noise, never a clock or the
+   platform.
+2. **Loop-free per frame.** Within a frame the patch is acyclic; a value
+   reaches the next frame only through history or delay.
+3. **Sample rate is a parameter.** Definitions take it as an input. A
+   theorem about timing should hold for every sample rate, and
+   rate-dependence is stated where it exists.
+4. **The core knows no target.** Nothing in Layers A–C names a DAW, a
+   browser or a device.
+5. **No silent loss.** A target declares what it drops or approximates
+   (D7).
+6. **External material grounds, never governs** (doctrine/fidelity.md).
+
+## 5. Decisions (all proposed)
+
+### D1. Timing is built from ramps, inside the core
+Clock, trigger, subdivision, swing and polymeter are Layer B definitions
+on the phasor, following the book. The alternative was to keep timing as
+event arithmetic above the DSP layer, as `bc` does. That would leave time
+outside the provable core, and two models of time to reconcile.
+
+### D2. Primitives are definitions, not axioms
+The core adds no axioms. A new axiom would be a belief; a definition
+with theorems is a check.
+
+### D3. Two intermediate forms, with discretization in the core
+There's a Signal IR for sample-level targets and an Event IR for event
+targets, joined by a proved discretization. The alternative was one IR
+and letting each event target sample ramps its own way, which gives one
+account of time per target.
+
+### D4. The Signal IR is process candidate 0f
+A patch as data, loop-free except through history, checked by the gate.
+There's no separate IR design.
+
+### D5. A first bridging theorem: ramp swing equals `bc` swing on the grid
+`bc` delays the odd member of each subdivision pair by
+(amount ÷ 100 − 0.5) × pair duration (beatcode SPEC §6.5). Discretizing
+the swing shaper of §2.2 should give the same onset for every event on
+the subdivision grid, at every tempo, subdivision and amount. The two
+models differ off the grid: `bc` leaves off-grid events alone, while the
+shaper moves everything inside the pair. Which behaviour beatcode wants
+is an operator decision. Proving the on-grid equality ties the new core
+to `bc`'s goldens early.
+
+### D6. Lean is the specification and reference; `bc` is the engine
+Lean definitions can be compiled and run, so the core is also a reference
+interpreter. Whether it is fast enough for audio isn't measured; until it
+is, `bc` stays the engine, tested against the Lean reference.
+
+### D7. Target extensions are namespaced, declared and preserved
+A target ignores other targets' namespaces. It declares, per core
+feature, whether it is supported exactly, approximately (with a stated
+error) or not at all. Data it can't translate is carried through, so a
+round trip through it loses nothing.
+
+### D8. How `bc` relates to the core is open
+The options are differential testing (level 3), generating Rust from the
+Lean definitions, or proving the Rust against them (towards level 4). The
+choice is deferred until a Layer A unit exists to compare against.
+
+### D9. Code generators are targets, not foundations
+Faust and gen~/RNBO share the book's model and compile to many
+platforms:
+
+| | Faust | gen~ / RNBO |
+|---|---|---|
+| Model | functional block-diagram algebra with a formal semantics ([Orlarey et al.](https://link.springer.com/doi/10.1007/s00500-004-0388-1)); feedback only through recursion, with a one-sample delay | the book's own model |
+| Outputs | C, C++, Rust, WebAssembly, LLVM IR and more; plugins and Max/Pd/SuperCollider externals ([faust(1)](https://manpages.ubuntu.com/manpages/questing/man1/faust.1.html), [faust2api](https://ccrma.stanford.edu/~rmichon/faust2api)) | Web Audio (WASM), C++, VST/AU, Max externals, Raspberry Pi ([RNBO](https://rnbo.cycling74.com/learn/welcome-to-rnbo)) |
+| Formal work | formalized in Coq in research ([Gallego Arias, Hermant, Jouvelot, 2015](https://hal-mines-paristech.archives-ouvertes.fr/hal-01108173)) | none found |
+| Openness | open source | proprietary; generated code under Cycling '74's licence |
+
+Neither compiler is proved, so their output is level-3 evidence against
+the Lean definitions. They add reach, not proof. The Signal IR stays
+independent of both.
+
+### D10. Layer E is tested, and says so
+Perceived qualities and target fidelity are never reported as proved.
+Their checks are examples, references or listening, at the level the
+doctrine assigns.
+
+## Sources
+
+- Cycling '74, [Generating Sound and Organizing Time: An Interview with Graham Wakefield and Gregory Taylor](https://cycling74.com/articles/generating-sound-and-organizing-time-an-interview-with-graham-wakefield-and-gregory-taylor-1)
+- Lean, release notes [4.33.0](https://lean-lang.org/doc/reference/latest/releases/v4.33.0/), [4.34.0](https://lean-lang.org/doc/reference/latest/releases/v4.34.0/), [4.35.0](https://lean-lang.org/doc/reference/latest/releases/v4.35.0/)
+- lean-dojo, [FloatLib 4.1.0](https://github.com/lean-dojo/FloatLib/releases/tag/v4.1.0)
+- Monniaux & Boulmé, [The Trusted Computing Base of the CompCert Verified Compiler](https://arxiv.org/abs/2201.10280)
+- Orlarey, Fober, Letz, [Syntactical and semantical aspects of Faust](https://link.springer.com/doi/10.1007/s00500-004-0388-1); [faust(1) man page](https://manpages.ubuntu.com/manpages/questing/man1/faust.1.html); [faust2api](https://ccrma.stanford.edu/~rmichon/faust2api)
+- Gallego Arias, Hermant, Jouvelot, [Verification of Faust Signal Processing Programs in Coq](https://hal-mines-paristech.archives-ouvertes.fr/hal-01108173)
+- Cycling '74, [RNBO](https://rnbo.cycling74.com/learn/welcome-to-rnbo)
+- MDN, [AudioWorkletProcessor: process()](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorkletProcessor/process)
+- [beatcode](https://github.com/markreveley/beatcode) README and SPEC §1, §6; [ableton-claude](https://github.com/markreveley/ableton-claude) `md/docs/architecture.md`, `md/docs/live-api/arrangement.md`, `md/docs/audio-analysis.md`
