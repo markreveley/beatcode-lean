@@ -30,8 +30,9 @@ depends on it. It is not a ratification or an attempt.
 The pinned source is an analysis. It weighs the doctrine part by part
 against tools off the shelf, reports three probes that were run, and sets
 out eight choices for the operator in its section 6. What it proposes is
-stated here as this matter's L1 commitments. All eight are model-authored
-and proposed.
+stated here as this matter's L1 commitments. The first eight are
+model-authored and proposed. The ninth is the operator's, stated in the
+thread on 2026-11-28 after this matter was filed.
 
 1. The operator accepts statements. A change to an accepted sentence,
    definition or Lean statement waits for his act; a proof, a test or a
@@ -54,11 +55,15 @@ and proposed.
    blocks stand unchanged.
 8. The toolchain moves from Lean 4.34.1 to 4.35.0, as a recorded event,
    because the judge needs it.
+9. A session is archived in the operator's notes, not in this
+   repository. threads/ is retired.
 
 The commitments can be taken separately. The analysis's section 6 gives
 each choice with its alternatives: 6.1 for commitments 3, 5 and 6, and it
 includes keeping the doctrine as written; 6.2 for commitment 1; 6.4 for
 commitment 8; 6.6 for commitment 2. Commitments 4 and 7 change nothing.
+Commitment 9 is not in the analysis, which left the place of threads to
+the operator.
 The proposal leaves four choices open: the restatement (6.3), where the
 core is built (6.5), OpenSpec (6.7) and `architecture.md` (6.8).
 
@@ -69,7 +74,7 @@ replacement before the operator has chosen would be work on a guess.
 
 ## What it would contradict or supersede
 
-If all eight commitments were accepted, by block. The exact lines are
+If all nine commitments were accepted, by block. The exact lines are
 settled when the replacement text is drafted.
 
 - README.md, Matter: I2, every change enters as a matter, is narrowed to
@@ -87,6 +92,12 @@ settled when the replacement text is drafted.
 - README.md, Arithmetic I5 and its Now line; `lean-toolchain`.
 - doctrine/round-trip.md, which is commentary and would be rewritten.
 - PLAN.md, process candidates 0a, 0b, 0c and 0e. A plan governs nothing.
+- For commitment 9: README.md, Evidence I2; doctrine/matters.md, Channel
+  I1 to I3 and Evidence I2. threads/ would be removed, and what cites a
+  thread file would name a file in the operator's archive:
+  m0001, the attempt logs, README.md, doctrine/round-trip.md and
+  HANDOFF.md. That archive is private, so a reader of this public
+  repository could not open what they name.
 
 Unchanged: Premise P1 to P5; Layer L1 and L2 and the connecting assertion
 of Layer I1; Formal twin; Reading; Correspondence reading; Exclusion
@@ -106,11 +117,14 @@ Library; every block of doctrine/fidelity.md; Ladder; Rung; MNC.
   A tool off the shelf is preferred unless the bespoke one shows a
   concrete, measurable advantage. The analysis's section 3 applies the
   third to each part of the doctrine.
-- The thread is archived in the operator's private notes. It is not
-  exported into threads/ here: this repository is public, and the thread
-  also covers his other projects. Channel I3 requires that export before
-  ratification, and it is the operator's to direct. The `threads` list is
-  empty for that reason.
+- The thread is archived in the operator's private notes and is not
+  exported into threads/ here. Asked about that, the operator said in
+  the thread on 2026-11-28 that keeping threads in this repository is
+  antiquated, and that the files in threads/ are to be processed into
+  his notes. All thirteen were copied there the same day. They remain
+  here, and Evidence I2 and Channel I1 to I3 read as they did: removing
+  the files and rewording those blocks is commitment 9, and waits for
+  his ruling like the rest. The `threads` list stays empty.
 - The analysis is the agent's. The operator has adopted no sentence of it.
 
 ## Reference fidelity
