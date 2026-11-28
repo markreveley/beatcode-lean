@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # Next
@@ -17,3 +17,4 @@ updated: 2026-11-27
 8. **(operator, in Live)** Load ableton-claude's current bridge and run spike 7's tests G1 and G18. This is independent of the steps above: [targets](md/plans/2026-11-27-targets/targets.md) step 4.
 9. **(agent, blocked on operator)** Time from ramps, after the phasor is ratified, starting with the reference-boundary decision in its step 0: [time-from-ramps](md/plans/2026-11-27-time-from-ramps/time-from-ramps.md).
 10. **(agent, blocked on operator)** The targets, after discretization and the beat ramp: [targets](md/plans/2026-11-27-targets/targets.md).
+11. **(operator)** Rule on matter m0002, proposed in [pull request 2](https://github.com/markreveley/beatcode-lean/pull/2) on the branch `m0002-spec-and-verification-architecture`: whether the doctrine's commitments are carried as written, on tools that ship with Lean, or by a model and tests only. Its [analysis](https://github.com/markreveley/beatcode-lean/blob/m0002-spec-and-verification-architecture/md/analysis/2026-11-28-spec-and-verification-architecture/spec-and-verification-architecture.md) gives eight choices in section 6, each with its alternatives; 6.1 is the one the others lean on. Merge, change or close the pull request. It is listed last so that no step above is renumbered, not because it comes last: it bears on steps 2, 3 and 5, and on standard tools there would be no attempt 9.
