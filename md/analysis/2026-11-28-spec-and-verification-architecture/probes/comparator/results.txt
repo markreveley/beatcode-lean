@@ -1,0 +1,6 @@
+good: accepted
+control-1: refused: error: Const does not match between challenge and target 'Polymeter.startsCycle'
+control-2: refused: error: Illegal axiom detected: 'Polymeter.trust_me'
+control-3: refused: error: Illegal axiom detected: 'sorryAx'
+lake check on the good project: passes
+lake check on control-2: fails: error: Axiom 'Polymeter.trust_me' is not permitted; it is used by 'Polymeter.realign'
