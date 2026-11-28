@@ -1,0 +1,34 @@
+'fma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Later.lean:11:41: error: Tactic `decide` failed to reduce
+  @decide (Float.floor 1.5 = 1.0) (instDecidableEqFloat (Float.floor 1.5) 1.0)
+to `true` or `false`.
+
+Reduction got stuck at
+  (↑(Float.floor 1.5).1.toBits.toBitVec.toFin).beq
+    ↑{
+            toBitVec :=
+              Float.Model.UnpackedFloat.pack Float.Model.Format.binary64
+                (Float.Model.UnpackedFloat.div Float.Model.Format.binary64 (Nat.toUInt64 10).toFloat.toModel.unpack
+                  Float.exactlyRepresentablePowersOfTen[1].toModel.unpack) }.toBitVec.toFin
+Later.lean:12:40: error: Tactic `decide` failed to reduce
+  @decide (Float.ceil 1.5 = 2.0) (instDecidableEqFloat (Float.ceil 1.5) 2.0)
+to `true` or `false`.
+
+Reduction got stuck at
+  (↑(Float.ceil 1.5).1.toBits.toBitVec.toFin).beq
+    ↑{
+            toBitVec :=
+              Float.Model.UnpackedFloat.pack Float.Model.Format.binary64
+                (Float.Model.UnpackedFloat.div Float.Model.Format.binary64 (Nat.toUInt64 20).toFloat.toModel.unpack
+                  Float.exactlyRepresentablePowersOfTen[1].toModel.unpack) }.toBitVec.toFin
+Later.lean:13:41: error: Tactic `decide` failed to reduce
+  @decide (Float.round 1.5 = 2.0) (instDecidableEqFloat (Float.round 1.5) 2.0)
+to `true` or `false`.
+
+Reduction got stuck at
+  (↑(Float.round 1.5).1.toBits.toBitVec.toFin).beq
+    ↑{
+            toBitVec :=
+              Float.Model.UnpackedFloat.pack Float.Model.Format.binary64
+                (Float.Model.UnpackedFloat.div Float.Model.Format.binary64 (Nat.toUInt64 20).toFloat.toModel.unpack
+                  Float.exactlyRepresentablePowersOfTen[1].toModel.unpack) }.toBitVec.toFin

@@ -1,0 +1,17 @@
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+g++ -O2:
+phasor.cpp: bit-identical to the Faust Rust output, 2 channels x 48000 frames
+swing.cpp: bit-identical to the Faust Rust output, 4 channels x 48000 frames
+envelope.cpp: bit-identical to the Faust Rust output, 3 channels x 4410 frames
+g++ -O2 -ffast-math:
+phasor.cpp: 95781 differing samples, first at frame 109
+swing.cpp: 107277 differing samples, first at frame 12001
+envelope.cpp: bit-identical to the Faust Rust output, 3 channels x 4410 frames
+g++ -O3 -march=native:
+phasor.cpp: bit-identical to the Faust Rust output, 2 channels x 48000 frames
+swing.cpp: 5926 differing samples, first at frame 7594
+envelope.cpp: bit-identical to the Faust Rust output, 3 channels x 4410 frames
+g++ -O3 -march=native -ffp-contract=off:
+phasor.cpp: bit-identical to the Faust Rust output, 2 channels x 48000 frames
+swing.cpp: bit-identical to the Faust Rust output, 4 channels x 48000 frames
+envelope.cpp: bit-identical to the Faust Rust output, 3 channels x 4410 frames

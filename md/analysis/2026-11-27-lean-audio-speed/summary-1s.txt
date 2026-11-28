@@ -1,0 +1,17 @@
+variant | runs | min us | median us | ns/frame (median) | x real time (median) | spread of run medians us
+A1 phasor for-loop, literal in loop | 5 | 3306.4 | 3562.7 | 74.22 | 281 | 3499.6-3600.6
+A2 phasor for-loop, constant hoisted | 5 | 522.8 | 575.0 | 11.98 | 1739 | 565.2-583.1
+A3 phasor tail-rec, unboxed, const hoisted | 5 | 309.6 | 337.7 | 7.04 | 2961 | 337.3-357.3
+A3' phasor tail-rec, literal in loop | 5 | 2899.8 | 3262.9 | 67.98 | 306 | 3206.7-3339.4
+A4 phasor List.range foldl -> FloatArray | 5 | 802.9 | 875.1 | 18.23 | 1143 | 865.2-883.4
+A5 phasor Array.range foldl -> FloatArray | 5 | 860.6 | 986.9 | 20.56 | 1013 | 977.3-1042.7
+A6 phasor List.range foldl -> Array Float | 5 | 919.1 | 972.4 | 20.26 | 1028 | 956.1-981.6
+A7 phasor naive List Float | 5 | 916.9 | 962.5 | 20.05 | 1039 | 953.5-1387.1
+A8 phasor state struct + step fn (noinline) | 5 | 1121.3 | 1201.8 | 25.04 | 832 | 1194.2-1208.4
+B1 sine for-loop, constant hoisted | 5 | 648.7 | 696.0 | 14.50 | 1437 | 692.6-697.4
+B2 sine tail-rec, unboxed | 5 | 378.0 | 409.7 | 8.54 | 2441 | 405.9-414.4
+B3 sine two-pass (phasor A3, then read) | 5 | 657.7 | 702.5 | 14.63 | 1424 | 697.7-716.1
+B4 sine List.range foldl -> FloatArray | 5 | 975.3 | 1024.3 | 21.34 | 976 | 1017.2-1137.6
+B5 sine naive List Float | 5 | 1517.6 | 1571.4 | 32.74 | 636 | 1565.3-1589.1
+C1 poly 64 voices | 5 | 23549.4 | 24255.1 | 505.31 | 41 | 23936.6-24944.8
+D1 sumFA only | 5 | 53.1 | 72.0 | 1.50 | 13890 | 71.8-81.0

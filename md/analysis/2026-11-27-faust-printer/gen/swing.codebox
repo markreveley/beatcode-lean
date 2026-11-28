@@ -1,0 +1,81 @@
+// Code generated with Faust version 2.70.3
+// Compilation options: -lang codebox -ct 1 -cn swing -es 1 -mcd 16 -mdd 1024 -mdy 33 -single -ftz 0 
+// Additional functions
+// Params
+@param({min: 2e+01f, max: 4e+02f}) bpm = 1.2e+02f;
+@param({min: 0.03125f, max: 4.0f}) sub_beats = 0.25f;
+@param({min: 0.5f, max: 0.8f}) swing = 0.5f;
+// Globals
+// Fields
+@state iVec0_cb = new FixedIntArray(2);
+@state fEntry0_cb : number = 0;
+@state fEntry1_cb : number = 0;
+@state fSampleRate_cb : Int = 0;
+@state fConst0_cb : number = 0;
+@state fRec0_cb = new FixedFloatArray(2);
+@state fEntry2_cb : number = 0;
+@state fVec1_cb = new FixedFloatArray(2);
+@state fUpdated : Int = 0;
+@state fControl_cb = new FixedFloatArray(4);
+// Init
+function dspsetup() {
+	fUpdated = true;
+	fEntry0_cb = 0.25f;
+	fEntry1_cb = 1.2e+02f;
+	fEntry2_cb = 0.5f;
+	for (let l0_cb : Int = 0; (l0_cb < 2); l0_cb = iadd(l0_cb, 1)) {
+		iVec0_cb[l0_cb] = 0;
+	}
+	for (let l1_cb : Int = 0; (l1_cb < 2); l1_cb = iadd(l1_cb, 1)) {
+		fRec0_cb[l1_cb] = 0.0f;
+	}
+	for (let l2_cb : Int = 0; (l2_cb < 2); l2_cb = iadd(l2_cb, 1)) {
+		fVec1_cb[l2_cb] = 0.0f;
+	}
+	fSampleRate_cb = samplerate();
+	fConst0_cb = (0.008333334f / min(1.92e+05f, max(1.0f, fSampleRate_cb)));
+}
+// Control
+function control() {
+	fControl_cb[0] = (fConst0_cb * (fEntry1_cb / fEntry0_cb));
+	fControl_cb[1] = fEntry2_cb;
+	fControl_cb[2] = (1.0f / (1.0f - fControl_cb[1]));
+	fControl_cb[3] = (0.5f / fControl_cb[1]);
+}
+// Update parameters
+function update(bpm,sub_beats,swing) {
+	fUpdated = int(fUpdated) | (bpm != fEntry1_cb); fEntry1_cb = bpm;
+	fUpdated = int(fUpdated) | (sub_beats != fEntry0_cb); fEntry0_cb = sub_beats;
+	fUpdated = int(fUpdated) | (swing != fEntry2_cb); fEntry2_cb = swing;
+	if (fUpdated) { fUpdated = false; control(); }
+}
+// Compute one frame
+function compute() {
+	let output0_cb : number = 0;
+	let output1_cb : number = 0;
+	let output2_cb : number = 0;
+	let output3_cb : number = 0;
+	iVec0_cb[0] = 1;
+	fRec0_cb[0] = (fControl_cb[0] + (fRec0_cb[1] - floor((fControl_cb[0] + fRec0_cb[1]))));
+	output0_cb = fRec0_cb[1];
+	let fTemp0_cb : number = (((fRec0_cb[1] < fControl_cb[1])) ? (fControl_cb[3] * fRec0_cb[1]) : (0.5f * ((fControl_cb[2] * (fRec0_cb[1] - fControl_cb[1])) + 1.0f)));
+	output1_cb = fTemp0_cb;
+	let fTemp1_cb : number = (2.0f * fTemp0_cb);
+	let fTemp2_cb : number = (fTemp1_cb - floor(fTemp1_cb));
+	fVec1_cb[0] = fTemp2_cb;
+	output2_cb = fTemp2_cb;
+	output3_cb = (fTemp2_cb < ((iVec0_cb[1]) ? fVec1_cb[1] : 1.0f));
+	iVec0_cb[1] = iVec0_cb[0];
+	fRec0_cb[1] = fRec0_cb[0];
+	fVec1_cb[1] = fVec1_cb[0];
+	return [output0_cb,output1_cb,output2_cb,output3_cb];
+}
+// Update parameters
+update(bpm,sub_beats,swing);
+// Compute one frame
+outputs = compute();
+// Write the outputs: audio ones and bargraph as additional audio signals
+out1 = outputs[0];
+out2 = outputs[1];
+out3 = outputs[2];
+out4 = outputs[3];

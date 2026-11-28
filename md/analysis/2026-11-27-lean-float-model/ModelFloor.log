@@ -1,0 +1,4 @@
+'fl7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'w2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'floor_agrees_on_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wrap_can_reach_hi' depends on axioms: [propext, Classical.choice, Quot.sound]

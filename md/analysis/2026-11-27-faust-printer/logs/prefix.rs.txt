@@ -1,0 +1,19 @@
+pub struct mydsp {
+	pfPerm0: F32,
+	fVec0: [F32;2],
+	iVec1: [i32;2],
+	fSampleRate: i32,
+}
+		let zipped_iterators = inputs0.zip(outputs0).zip(outputs1).zip(outputs2);
+		for (((input0, output0), output1), output2) in zipped_iterators {
+			pfTemp0 = self.pfPerm0;
+			let mut fTemp0: F32 = *input0;
+			self.fVec0[0] = fTemp0;
+			self.pfPerm0 = fTemp0;
+			*output0 = pfTemp0;
+			self.iVec1[0] = 1;
+			*output1 = if self.iVec1[1] != 0 {self.fVec0[1]} else {1.0};
+			*output2 = self.fVec0[1];
+			self.fVec0[1] = self.fVec0[0];
+			self.iVec1[1] = self.iVec1[0];
+		}

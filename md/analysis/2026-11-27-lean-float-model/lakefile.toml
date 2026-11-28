@@ -1,0 +1,9 @@
+name = "floatmodel"
+defaultTargets = ["difftest"]
+
+[[lean_lib]]
+name = "ModelFloor"
+
+[[lean_exe]]
+name = "difftest"
+root = "DiffTest"

@@ -1,0 +1,1001 @@
+FloorOpaque.lean:7:41: error: Tactic `decide` failed for proposition
+  Float.floor 1.5 = 1.0
+because its `Decidable` instance
+  instDecidableEqFloat (Float.floor 1.5) 1.0
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `decEq`, `instDecidableAnd`, `instDecidableEqBitVec`, `instDecidableEqBool`, `instDecidableEqFin`, `instDecidableEqFloat`, `instDecidableEqNat`, `instDecidableEqUInt64`, `BitVec.decEq`, `Bool.decEq`, `Float.instDecidableEqModel`, `Int.decEq`, `Int.decLe`, `Int.decLt`, `Int.decNonneg`, `Int.instDecidableEq`, `Nat.decEq`, `Nat.decLe`, `Nat.decLt`, `UInt64.decEq`, `instDecidableEqFloat.decEq`, and `Float.instDecidableEqModel.decEq`, reduction got stuck at the `Decidable` instance
+  match h :
+    (↑(Float.floor 1.5).1.1.1.toFin).beq
+      ↑⟨(((Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec) /
+                        Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign
+                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec)).toBitVec ++
+                    BitVec.ofNat Float.Model.Format.binary64.exponentBits
+                      (min
+                                  (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                  (Float.Model.Format.binary64.targetExponent
+                                    (Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                      Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))) +
+                                ↑(Float.Model.Format.binary64.targetExponent
+                                        (Float.Model.totalExponent
+                                          ((1#1 ++
+                                                  Float.Model.UnpackedFloat.unpackMantissa
+                                                    (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat <<<
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                  min
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                      (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                                    (Float.Model.Format.binary64.targetExponent
+                                                      (Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  (Nat.toUInt64
+                                                                            10).toFloat.toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                        Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit))))).toNat /
+                                            (1#1 ++
+                                                Float.Model.UnpackedFloat.unpackMantissa
+                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat)
+                                          (min
+                                            (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat -
+                                                (↑Float.Model.Format.binary64.exponentBias +
+                                                  ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                ⋯))
+                                            ⋯)) -
+                                      ⋯).toNat +
+                              ⋯ +
+                            ⋯ +
+                          ⋯).toNat).shiftLeftZeroExtend
+                ⋯).toNat |||
+            ⋯,
+          ⋯⟩ with
+  | ⋯ => ⋯
+  | ⋯ => ⋯
+FloorOpaque.lean:8:41: error: Tactic `decide` failed for proposition
+  Float.floor 1.5 = 1.0
+because its `Decidable` instance
+  instDecidableEqFloat (Float.floor 1.5) 1.0
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h :
+    (↑(Float.floor 1.5).1.1.1.toFin).beq
+      ↑⟨(((Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec) /
+                        Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign
+                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec)).toBitVec ++
+                    BitVec.ofNat Float.Model.Format.binary64.exponentBits
+                      (min
+                                  (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                  (Float.Model.Format.binary64.targetExponent
+                                    (Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                      Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))) +
+                                ↑(Float.Model.Format.binary64.targetExponent
+                                        (Float.Model.totalExponent
+                                          ((1#1 ++
+                                                  Float.Model.UnpackedFloat.unpackMantissa
+                                                    (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat <<<
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                  min
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                      (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                                    (Float.Model.Format.binary64.targetExponent
+                                                      (Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  (Nat.toUInt64
+                                                                            10).toFloat.toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                        Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit))))).toNat /
+                                            (1#1 ++
+                                                Float.Model.UnpackedFloat.unpackMantissa
+                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat)
+                                          (min
+                                            (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      (Nat.toUInt64 10).toFloat.toModel.toBits.toBitVec).toNat -
+                                                (↑Float.Model.Format.binary64.exponentBias +
+                                                  ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                ⋯))
+                                            ⋯)) -
+                                      ⋯).toNat +
+                              ⋯ +
+                            ⋯ +
+                          ⋯).toNat).shiftLeftZeroExtend
+                ⋯).toNat |||
+            ⋯,
+          ⋯⟩ with
+  | ⋯ => ⋯
+  | ⋯ => ⋯
+FloorOpaque.lean:9:41: error: Tactic `rfl` failed: The left-hand side
+  Float.floor 1.5
+is not definitionally equal to the right-hand side
+  1.0
+
+⊢ Float.floor 1.5 = 1.0
+FloorOpaque.lean:10:48: error: Tactic `unfold` failed to unfold `Float.floor` in
+  Float.floor 1.5 = 1.0
+FloorOpaque.lean:11:40: error: Tactic `decide` failed for proposition
+  Float.ceil 1.5 = 2.0
+because its `Decidable` instance
+  instDecidableEqFloat (Float.ceil 1.5) 2.0
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h :
+    (↑(Float.ceil 1.5).1.1.1.toFin).beq
+      ↑⟨(((Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec) /
+                        Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign
+                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec)).toBitVec ++
+                    BitVec.ofNat Float.Model.Format.binary64.exponentBits
+                      (min
+                                  (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                  (Float.Model.Format.binary64.targetExponent
+                                    (Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                      Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))) +
+                                ↑(Float.Model.Format.binary64.targetExponent
+                                        (Float.Model.totalExponent
+                                          ((1#1 ++
+                                                  Float.Model.UnpackedFloat.unpackMantissa
+                                                    (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat <<<
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                  min
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                      (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                                    (Float.Model.Format.binary64.targetExponent
+                                                      (Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  (Nat.toUInt64
+                                                                            20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                        Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit))))).toNat /
+                                            (1#1 ++
+                                                Float.Model.UnpackedFloat.unpackMantissa
+                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat)
+                                          (min
+                                            (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                (↑Float.Model.Format.binary64.exponentBias +
+                                                  ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                ⋯))
+                                            ⋯)) -
+                                      ⋯).toNat +
+                              ⋯ +
+                            ⋯ +
+                          ⋯).toNat).shiftLeftZeroExtend
+                ⋯).toNat |||
+            ⋯,
+          ⋯⟩ with
+  | ⋯ => ⋯
+  | ⋯ => ⋯
+FloorOpaque.lean:12:41: error: Tactic `decide` failed for proposition
+  Float.round 1.5 = 2.0
+because its `Decidable` instance
+  instDecidableEqFloat (Float.round 1.5) 2.0
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h :
+    (↑(Float.round 1.5).1.1.1.toFin).beq
+      ↑⟨(((Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec) /
+                        Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign
+                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec)).toBitVec ++
+                    BitVec.ofNat Float.Model.Format.binary64.exponentBits
+                      (min
+                                  (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                  (Float.Model.Format.binary64.targetExponent
+                                    (Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                      Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))) +
+                                ↑(Float.Model.Format.binary64.targetExponent
+                                        (Float.Model.totalExponent
+                                          ((1#1 ++
+                                                  Float.Model.UnpackedFloat.unpackMantissa
+                                                    (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat <<<
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                  min
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                      (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                                    (Float.Model.Format.binary64.targetExponent
+                                                      (Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  (Nat.toUInt64
+                                                                            20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                        Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit))))).toNat /
+                                            (1#1 ++
+                                                Float.Model.UnpackedFloat.unpackMantissa
+                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat)
+                                          (min
+                                            (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                (↑Float.Model.Format.binary64.exponentBias +
+                                                  ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                ⋯))
+                                            ⋯)) -
+                                      ⋯).toNat +
+                              ⋯ +
+                            ⋯ +
+                          ⋯).toNat).shiftLeftZeroExtend
+                ⋯).toNat |||
+            ⋯,
+          ⋯⟩ with
+  | ⋯ => ⋯
+  | ⋯ => ⋯
+FloorOpaque.lean:13:39: error: Tactic `decide` failed for proposition
+  Float.sin 0.0 = 0.0
+because its `Decidable` instance
+  instDecidableEqFloat (Float.sin 0.0) 0.0
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h :
+    (↑(Float.sin 0.0).1.1.1.toFin).beq
+      ↑⟨(((Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign (Nat.toUInt64 0).toFloat.toModel.toBits.toBitVec) /
+                        Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign
+                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec)).toBitVec ++
+                    0).shiftLeftZeroExtend
+                Float.Model.Format.binary64.mantissaBitsWithoutImplicit).toNat |||
+            (BitVec.setWidth' ⋯ 0).toNat,
+          ⋯⟩ with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+FloorOpaque.lean:14:44: error: Tactic `decide` failed for proposition
+  Float.scaleB 1.0 1 = 2.0
+because its `Decidable` instance
+  instDecidableEqFloat (Float.scaleB 1.0 1) 2.0
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h :
+    (↑(Float.scaleB 1.0 1).1.1.1.toFin).beq
+      ↑⟨(((Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec) /
+                        Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign
+                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec)).toBitVec ++
+                    BitVec.ofNat Float.Model.Format.binary64.exponentBits
+                      (min
+                                  (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                  (Float.Model.Format.binary64.targetExponent
+                                    (Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                      Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))) +
+                                ↑(Float.Model.Format.binary64.targetExponent
+                                        (Float.Model.totalExponent
+                                          ((1#1 ++
+                                                  Float.Model.UnpackedFloat.unpackMantissa
+                                                    (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat <<<
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                  min
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                      (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                                    (Float.Model.Format.binary64.targetExponent
+                                                      (Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  (Nat.toUInt64
+                                                                            20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                        Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit))))).toNat /
+                                            (1#1 ++
+                                                Float.Model.UnpackedFloat.unpackMantissa
+                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat)
+                                          (min
+                                            (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                (↑Float.Model.Format.binary64.exponentBias +
+                                                  ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      ⋯[⋯].toModel.toBits.toBitVec).toNat -
+                                                ⋯))
+                                            ⋯)) -
+                                      ⋯).toNat +
+                              ⋯ +
+                            ⋯ +
+                          ⋯).toNat).shiftLeftZeroExtend
+                ⋯).toNat |||
+            ⋯,
+          ⋯⟩ with
+  | ⋯ => ⋯
+  | ⋯ => ⋯
+FloorOpaque.lean:15:43: error: Tactic `decide` failed for proposition
+  (Float.frExp 1.0).snd = 1
+because its `Decidable` instance
+  (Float.frExp 1.0).snd.instDecidableEq 1
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match (Float.frExp 1.0).snd, 1 with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+FloorOpaque.lean:16:52: error: Tactic `decide` failed for proposition
+  Float.toString 1.0 = "1.000000"
+because its `Decidable` instance
+  instDecidableEqString (Float.toString 1.0) "1.000000"
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match (Float.toString 1.0).1.1.toList with
+  | [] =>
+    match
+      (((((((#[].push (UInt8.ofNat '1'.val.toNat)).push (UInt8.ofNat '.'.val.toNat)).push
+                              (UInt8.ofNat '0'.val.toNat)).push
+                          (UInt8.ofNat '0'.val.toNat)).push
+                      (UInt8.ofNat '0'.val.toNat)).push
+                  (UInt8.ofNat '0'.val.toNat)).push
+              (UInt8.ofNat '0'.val.toNat)).toList.concat
+        (UInt8.ofNat '0'.val.toNat) with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match
+      (((((((#[].push (UInt8.ofNat '1'.val.toNat)).push (UInt8.ofNat '.'.val.toNat)).push
+                              (UInt8.ofNat '0'.val.toNat)).push
+                          (UInt8.ofNat '0'.val.toNat)).push
+                      (UInt8.ofNat '0'.val.toNat)).push
+                  (UInt8.ofNat '0'.val.toNat)).push
+              (UInt8.ofNat '0'.val.toNat)).toList.concat
+        (UInt8.ofNat '0'.val.toNat) with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | isTrue hab =>
+        match as.hasDecEq bs with
+        | isTrue habs => isTrue ⋯
+        | isFalse nabs => isFalse ⋯
+      | isFalse nab => isFalse ⋯
+FloorOpaque.lean:17:56: error: Tactic `decide` failed for proposition
+  2.0 ^ 2.0 = 4.0
+because its `Decidable` instance
+  instDecidableEqFloat (2.0 ^ 2.0) 4.0
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h :
+    (↑(Float.pow 2.0 2.0).1.1.1.toFin).beq
+      ↑⟨(((Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign (Nat.toUInt64 40).toFloat.toModel.toBits.toBitVec) /
+                        Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign
+                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec)).toBitVec ++
+                    BitVec.ofNat Float.Model.Format.binary64.exponentBits
+                      (min
+                                  (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            (Nat.toUInt64 40).toFloat.toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                  (Float.Model.Format.binary64.targetExponent
+                                    (Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              (Nat.toUInt64 40).toFloat.toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                (Nat.toUInt64 40).toFloat.toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                      Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))) +
+                                ↑(Float.Model.Format.binary64.targetExponent
+                                        (Float.Model.totalExponent
+                                          ((1#1 ++
+                                                  Float.Model.UnpackedFloat.unpackMantissa
+                                                    (Nat.toUInt64 40).toFloat.toModel.toBits.toBitVec).toNat <<<
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            (Nat.toUInt64 40).toFloat.toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                  min
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              (Nat.toUInt64 40).toFloat.toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                      (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                                    (Float.Model.Format.binary64.targetExponent
+                                                      (Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                (Nat.toUInt64 40).toFloat.toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  (Nat.toUInt64
+                                                                            40).toFloat.toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                        Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit))))).toNat /
+                                            (1#1 ++
+                                                Float.Model.UnpackedFloat.unpackMantissa
+                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat)
+                                          (min
+                                            (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      (Nat.toUInt64 40).toFloat.toModel.toBits.toBitVec).toNat -
+                                                (↑Float.Model.Format.binary64.exponentBias +
+                                                  ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      ⋯[⋯].toModel.toBits.toBitVec).toNat -
+                                                ⋯))
+                                            ⋯)) -
+                                      ⋯).toNat +
+                              ⋯ +
+                            ⋯ +
+                          ⋯).toNat).shiftLeftZeroExtend
+                ⋯).toNat |||
+            ⋯,
+          ⋯⟩ with
+  | ⋯ => ⋯
+  | ⋯ => ⋯
+FloorOpaque.lean:18:41: error: Tactic `decide` failed for proposition
+  Float.cbrt 8.0 = 2.0
+because its `Decidable` instance
+  instDecidableEqFloat (Float.cbrt 8.0) 2.0
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h :
+    (↑(Float.cbrt 8.0).1.1.1.toFin).beq
+      ↑⟨(((Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec) /
+                        Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign
+                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec)).toBitVec ++
+                    BitVec.ofNat Float.Model.Format.binary64.exponentBits
+                      (min
+                                  (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                  (Float.Model.Format.binary64.targetExponent
+                                    (Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                      Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))) +
+                                ↑(Float.Model.Format.binary64.targetExponent
+                                        (Float.Model.totalExponent
+                                          ((1#1 ++
+                                                  Float.Model.UnpackedFloat.unpackMantissa
+                                                    (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat <<<
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                  min
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                      (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                                    (Float.Model.Format.binary64.targetExponent
+                                                      (Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  (Nat.toUInt64
+                                                                            20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                        Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit))))).toNat /
+                                            (1#1 ++
+                                                Float.Model.UnpackedFloat.unpackMantissa
+                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat)
+                                          (min
+                                            (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                (↑Float.Model.Format.binary64.exponentBias +
+                                                  ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                ⋯))
+                                            ⋯)) -
+                                      ⋯).toNat +
+                              ⋯ +
+                            ⋯ +
+                          ⋯).toNat).shiftLeftZeroExtend
+                ⋯).toNat |||
+            ⋯,
+          ⋯⟩ with
+  | ⋯ => ⋯
+  | ⋯ => ⋯
+FloorOpaque.lean:19:58: error: Tactic `decide` failed for proposition
+  (Float.toFloat32 1.5).toFloat = 1.5
+because its `Decidable` instance
+  instDecidableEqFloat (Float.toFloat32 1.5).toFloat 1.5
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h :
+    (↑(Float.toFloat32 1.5).toFloat.1.1.1.toFin).beq
+      ↑⟨(((Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign (Nat.toUInt64 15).toFloat.toModel.toBits.toBitVec) /
+                        Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign
+                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec)).toBitVec ++
+                    BitVec.ofNat Float.Model.Format.binary64.exponentBits
+                      (min
+                                  (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            (Nat.toUInt64 15).toFloat.toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                  (Float.Model.Format.binary64.targetExponent
+                                    (Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              (Nat.toUInt64 15).toFloat.toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                (Nat.toUInt64 15).toFloat.toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                      Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))) +
+                                ↑(Float.Model.Format.binary64.targetExponent
+                                        (Float.Model.totalExponent
+                                          ((1#1 ++
+                                                  Float.Model.UnpackedFloat.unpackMantissa
+                                                    (Nat.toUInt64 15).toFloat.toModel.toBits.toBitVec).toNat <<<
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            (Nat.toUInt64 15).toFloat.toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                  min
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              (Nat.toUInt64 15).toFloat.toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                      (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                                    (Float.Model.Format.binary64.targetExponent
+                                                      (Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                (Nat.toUInt64 15).toFloat.toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  (Nat.toUInt64
+                                                                            15).toFloat.toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                        Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit))))).toNat /
+                                            (1#1 ++
+                                                Float.Model.UnpackedFloat.unpackMantissa
+                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat)
+                                          (min
+                                            (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      (Nat.toUInt64 15).toFloat.toModel.toBits.toBitVec).toNat -
+                                                (↑Float.Model.Format.binary64.exponentBias +
+                                                  ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      ⋯[⋯].toModel.toBits.toBitVec).toNat -
+                                                ⋯))
+                                            ⋯)) -
+                                      ⋯).toNat +
+                              ⋯ +
+                            ⋯ +
+                          ⋯).toNat).shiftLeftZeroExtend
+                ⋯).toNat |||
+            ⋯,
+          ⋯⟩ with
+  | ⋯ => ⋯
+  | ⋯ => ⋯
+FloorOpaque.lean:20:41: error: Tactic `decide` failed for proposition
+  Float.exp2 1.0 = 2.0
+because its `Decidable` instance
+  instDecidableEqFloat (Float.exp2 1.0) 2.0
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h :
+    (↑(Float.exp2 1.0).1.1.1.toFin).beq
+      ↑⟨(((Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec) /
+                        Float.Model.UnpackedFloat.Sign.ofBitVec
+                          (Float.Model.UnpackedFloat.unpackSign
+                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec)).toBitVec ++
+                    BitVec.ofNat Float.Model.Format.binary64.exponentBits
+                      (min
+                                  (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                      (↑Float.Model.Format.binary64.exponentBias +
+                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                  (Float.Model.Format.binary64.targetExponent
+                                    (Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                      Float.Model.totalExponent
+                                        (1#1 ++
+                                            Float.Model.UnpackedFloat.unpackMantissa
+                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                        (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                          (↑Float.Model.Format.binary64.exponentBias +
+                                            ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))) +
+                                ↑(Float.Model.Format.binary64.targetExponent
+                                        (Float.Model.totalExponent
+                                          ((1#1 ++
+                                                  Float.Model.UnpackedFloat.unpackMantissa
+                                                    (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat <<<
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                            Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                      (↑Float.Model.Format.binary64.exponentBias +
+                                                        ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                  min
+                                                    (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                                      (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                              Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                        (↑Float.Model.Format.binary64.exponentBias +
+                                                          ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)))
+                                                    (Float.Model.Format.binary64.targetExponent
+                                                      (Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  (Nat.toUInt64
+                                                                            20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit)) -
+                                                        Float.Model.totalExponent
+                                                          (1#1 ++
+                                                              Float.Model.UnpackedFloat.unpackMantissa
+                                                                Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat
+                                                          (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                            (↑Float.Model.Format.binary64.exponentBias +
+                                                              ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit))))).toNat /
+                                            (1#1 ++
+                                                Float.Model.UnpackedFloat.unpackMantissa
+                                                  Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat)
+                                          (min
+                                            (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      (Nat.toUInt64 20).toFloat.toModel.toBits.toBitVec).toNat -
+                                                (↑Float.Model.Format.binary64.exponentBias +
+                                                  ↑Float.Model.Format.binary64.mantissaBitsWithoutImplicit) -
+                                              (↑(Float.Model.UnpackedFloat.unpackExponent
+                                                      Float.exactlyRepresentablePowersOfTen[1].toModel.toBits.toBitVec).toNat -
+                                                ⋯))
+                                            ⋯)) -
+                                      ⋯).toNat +
+                              ⋯ +
+                            ⋯ +
+                          ⋯).toNat).shiftLeftZeroExtend
+                ⋯).toNat |||
+            ⋯,
+          ⋯⟩ with
+  | ⋯ => ⋯
+  | ⋯ => ⋯
+'n1' depends on axioms: [propext, Classical.choice, Quot.sound, n1._native.native_decide.ax_1_1]

@@ -1,12 +1,19 @@
 # Time from ramps (Layer B)
 
-> Status: proposed · 2026-11-27 · from [architecture.md](../../../architecture.md) §2.2, §3.2, D1, D3, D5
+> Status: proposed · 2026-11-27 · from [architecture.md](../../../architecture.md) §2.2, §3.2, D1, D3, D5; revised by the research spikes
 
 Musical time and sound, built as definitions on the Layer A units: the
 Layer B table in the architecture, in the order its dependencies allow.
 Every unit here goes through its own matter, like those in
 [core-units](../2026-11-27-core-units/core-units.md). This plan starts
 when the phasor (1d) is ratified.
+
+Chapter 1 states the ramp-first direction (pp. 6, 9) but builds none of
+these: every construction is deferred to Chapter 2, and swing,
+polymeter, subdivision and automation are not in the pages at all
+([book-grounding](../../analysis/2026-11-27-book-grounding/book-grounding.md)). So step 0 below
+decides whether the book can ground this plan, or whether its units are
+recorded as beatcode's own definitions.
 
 ## Decisions
 
@@ -15,7 +22,7 @@ when the phasor (1d) is ratified.
   hence event times, are exact and provable. An audio-rate phasor in
   floats is a separate definition, proved to agree with the exact one
   within a stated bound. The alternative, timing from the float phasor,
-  makes every onset a rounding question. (The Arithmetic block's rule that
+  makes every onset a rounding question: a 32-bit accumulating ramp drifted by up to 683 frames over 60 seconds in spike 5 ([faust-printer](../../analysis/2026-11-27-faust-printer/faust-printer.md) §6.1). (The Arithmetic block's rule that
   counting is exact points this way. Whether a rational phase is
   admissible is part of this plan's first matter.)
 - **D2. Discretization is the first Layer B unit,** because every event
@@ -26,10 +33,15 @@ when the phasor (1d) is ratified.
 
 ## Steps
 
-1. **(agent)** *Clock*: beat and bar ramps from tempo, meter and sample
-   rate, exact by D1. Theorem candidates: the k-th beat starts at frame
-   ⌈k × 60 × rate ÷ bpm⌉; and the bar ramp wraps once every
-   beats-per-bar beat wraps.
+0. **(operator)** Decide the reference boundary for this plan: extend
+   it to Chapter 2 (photographing the table of contents at the same time
+   settles where swing and polymeter are treated), or file every unit
+   here as beatcode's own definition, with a definition-only fidelity
+   record citing pp. 6 and 9 for the direction (Fidelity I6).
+1. **(agent)** *Beat and bar ramps*: beat and bar ramps from tempo, meter and sample
+   rate, exact by D1. Theorem candidates: the bar ramp wraps once every
+   beats-per-bar beat wraps; and the k-th beat falls on the frame the
+   frame rule of step 4 gives for the exact time k × 60 ÷ bpm.
 2. **(agent)** *Trigger and discretization*: the wrap of a ramp,
    detected through history; the function from a ramp to its list of
    wrap times. Theorem candidate: discretizing the clock gives exactly
@@ -38,10 +50,16 @@ when the phasor (1d) is ratified.
    different lengths as independent ramps. Theorem candidates: k
    sub-wraps per parent wrap; two lanes of lengths m and n realign every
    lcm(m, n) steps.
-4. **(operator)** Decide swing's off-grid behaviour (architecture D5).
-   `bc` moves only events exactly on the subdivision grid; a time-warping
-   shaper moves everything inside the pair. Choose one for beatcode, or
-   keep both as named variants.
+4. **(operator)** Decide two things for architecture D5. First, swing's
+   off-grid behaviour: `bc` moves only events exactly on the subdivision
+   grid; a time-warping shaper moves everything inside the pair. Choose
+   one, or keep both as named variants. Second, the frame rule: `bc`
+   places an event on the frame its time truncates to (SPEC §9.1), while
+   a ramp trigger fires on the first frame at or after the onset, one
+   frame later for most events
+   ([faust-printer](../../analysis/2026-11-27-faust-printer/faust-printer.md) §6.3). The theorems
+   are stated on exact times either way; the rule decides which frames
+   they map to.
 5. **(agent)** *Swing*: the unit shaper of architecture §2.2, then the
    bridging theorem: for every tempo, subdivision and amount, its on-grid
    onsets equal `bc`'s (beatcode SPEC §6.5) up to `bc`'s stated rounding.
@@ -59,9 +77,10 @@ when the phasor (1d) is ratified.
 
 ## Questions
 
-- Is velocity a Layer B signal (sampled at the trigger) or Layer C data
-  attached to an event? It changes whether a target with velocity curves
+- Is velocity a Layer B signal (sampled at the trigger), Layer C data
+  attached to an event, or the trigger's own value (a non-unit impulse,
+  which p. 10 allows)? It changes whether a target with velocity curves
   needs the Signal IR.
 - How does tempo change mid-score: a ramp whose rate itself ramps, or
-  sections with fixed tempi? The first is the book's style; the second
-  is `bc`'s.
+  sections with fixed tempi? The second is `bc`'s. The pages held say
+  nothing about tempo change.

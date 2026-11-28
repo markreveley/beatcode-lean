@@ -1,0 +1,24 @@
+frames per render = 48000; base freq = 440.000000; real-time budget at 48 kHz = 20833.3 ns/frame
+phasor variants bit-identical to A2: forLit=true rec=true recLit=true listFold=true arrayFold=true step=true listNaive=true boxedArray=true
+sine variants bit-identical to B1: rec=true fromBuf=true listFold=true listNaive=true
+phasor[0..3]=0.000000 0.009167 0.018333; sine[0..3]=0.000000 0.057563 0.114935; sine[27]=0.999861
+-- (a) phasor
+A1 phasor for-loop, literal in loop        	min_us=3215.313000	med_us=3433.592000	ns_per_frame_med=71.533167
+A2 phasor for-loop, constant hoisted       	min_us=464.664000	med_us=502.876000	ns_per_frame_med=10.476583
+A3 phasor tail-rec, unboxed, const hoisted 	min_us=318.521000	med_us=342.934000	ns_per_frame_med=7.144458
+A3' phasor tail-rec, literal in loop       	min_us=2942.750000	med_us=3205.865000	ns_per_frame_med=66.788854
+A4 phasor List.range foldl -> FloatArray   	min_us=862.182000	med_us=930.311000	ns_per_frame_med=19.381479
+A5 phasor Array.range foldl -> FloatArray  	min_us=3487.531000	med_us=3782.645000	ns_per_frame_med=78.805104
+A6 phasor List.range foldl -> Array Float  	min_us=900.165000	med_us=945.750000	ns_per_frame_med=19.703125
+A7 phasor naive List Float                 	min_us=894.816000	med_us=933.433000	ns_per_frame_med=19.446521
+A8 phasor state struct + step fn (noinline)	min_us=1041.477000	med_us=1079.845000	ns_per_frame_med=22.496771
+-- (b) phasor + 512-point sine table, linear interpolation
+B1 sine for-loop, constant hoisted         	min_us=628.320000	med_us=653.898000	ns_per_frame_med=13.622875
+B2 sine tail-rec, unboxed                  	min_us=398.963000	med_us=405.189000	ns_per_frame_med=8.441437
+B3 sine two-pass (phasor A3, then read)    	min_us=663.476000	med_us=694.970000	ns_per_frame_med=14.478542
+B4 sine List.range foldl -> FloatArray     	min_us=957.949000	med_us=1012.054000	ns_per_frame_med=21.084458
+B5 sine naive List Float                   	min_us=1478.852000	med_us=1530.160000	ns_per_frame_med=31.878333
+-- (c) 64 sine voices mixed (tail-rec)
+C1 poly 64 voices                          	min_us=24130.604000	med_us=25026.225000	ns_per_frame_med=521.379688
+-- (d) checksum pass alone (its cost is inside every row above)
+D1 sumFA only                              	min_us=77.571000	med_us=81.353000	ns_per_frame_med=1.694854

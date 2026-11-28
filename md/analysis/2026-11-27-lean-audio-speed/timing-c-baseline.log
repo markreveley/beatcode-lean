@@ -1,0 +1,8 @@
+C phasor (malloc+render+sum)	reps=200	min_us=71.909	med_us=73.551	ns_per_frame_med=1.532	x_realtime_med=13596	chk=4799919.005000
+C sine table (malloc+render+sum)	reps=200	min_us=120.391	med_us=122.004	ns_per_frame_med=2.542	x_realtime_med=8196	chk=2.816970
+C phasor (malloc+render+sum)	reps=200	min_us=71.903	med_us=73.228	ns_per_frame_med=1.526	x_realtime_med=13656	chk=4799919.005000
+C sine table (malloc+render+sum)	reps=200	min_us=118.571	med_us=120.645	ns_per_frame_med=2.513	x_realtime_med=8289	chk=2.816970
+C phasor (malloc+render+sum)	reps=200	min_us=71.913	med_us=73.231	ns_per_frame_med=1.526	x_realtime_med=13655	chk=4799919.005000
+C sine table (malloc+render+sum)	reps=200	min_us=120.339	med_us=120.608	ns_per_frame_med=2.513	x_realtime_med=8291	chk=2.816970
+C phasor (malloc+render+sum)	reps=10	min_us=4497.512	med_us=4939.808	ns_per_frame_med=1.715	x_realtime_med=12146	chk=14401113.864976
+C sine table (malloc+render+sum)	reps=10	min_us=7517.027	med_us=7699.823	ns_per_frame_med=2.674	x_realtime_med=7792	chk=2.653719

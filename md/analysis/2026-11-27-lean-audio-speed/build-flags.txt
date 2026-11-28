@@ -1,0 +1,3 @@
+From `lake build -v` on Lean 4.34.1 (default build type, no flags set in lakefile.toml):
+clang -c -o .lake/build/ir/Bench.c.o.export .lake/build/ir/Bench.c -I <toolchain>/include -fstack-clash-protection -ffp-contract=off -fdata-sections -ffunction-sections -fPIC -fvisibility=hidden -Wno-unused-command-line-argument --sysroot <toolchain> -nostdinc -isystem <toolchain>/include/clang -O3 -DNDEBUG -DLEAN_EXPORTING
+C baseline: gcc 13.3.0, gcc -O3 -ffp-contract=off -o baseline baseline.c -lm
