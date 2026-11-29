@@ -22,7 +22,7 @@ It prints one line per case and fails if any case comes out otherwise. A pass sa
 
 `lake check` is not given the changed definition, because it accepts it ([first run](../tested/2026-11-28-2224-ci-first-run.md), finding 4). Nothing tells `lake check` which statements were fixed beforehand, so it can say what a project rests on and not what it proves. Holding a proof to its statement is `lake comparator`'s part.
 
-It runs on every push to any branch, and when started by hand from the Actions page. A run takes about six minutes. Nearly all of it is `lake check`, at about 75 seconds a case; `lake comparator` takes a second or two.
+It runs on every push to any branch, and when started by hand from the Actions page. A run takes five to seven minutes. Nearly all of it is `lake check`, at 70 to 100 seconds a case; `lake comparator` takes a second or two.
 
 ## What has been seen
 

@@ -25,7 +25,7 @@ updated: 2026-11-28
 ## Environment facts
 
 - Toolchain: `leanprover/lean4:v4.35.0` (`lean-toolchain`). In a cloud session elan can't reach `release.lean-lang.org`; the GitHub release tarball installs instead (`lean-4.35.0-linux.tar.zst`, about 600 MB, from the lean4 releases). It needs `zstd` to unpack. `zstd` and `bubblewrap` install with apt after `apt-get update`.
-- `lake check` and `lake comparator` exist from Lean 4.35.0 and need bubblewrap. One case takes `lake comparator` a few seconds. It takes `lake check` about 75 seconds on GitHub's machine and about two minutes in a cloud session, so the control takes about five minutes there and about eight here.
+- `lake check` and `lake comparator` exist from Lean 4.35.0 and need bubblewrap. One case takes `lake comparator` a few seconds. It takes `lake check` 70 to 100 seconds on GitHub's machines and about two minutes in a cloud session, so the control takes five to seven minutes there and about eight here.
 - `lake check` accepts a solution that changes a definition. Only `lake comparator` holds a proof to statements fixed beforehand ([first run](md/tested/2026-11-28-2224-ci-first-run.md), finding 4).
 - A cloud session can read this repo's CI runs and their logs through GitHub's REST API (`api.github.com/repos/markreveley/beatcode-lean/actions/...`). GraphQL is refused, and with it most `gh` commands. It can push branches. It cannot push a tag or delete a branch: both are refused.
 - Rust's pinned 1.94.1 for `bc` can't be fetched in a cloud session; 1.97.0 builds `bc` at `d7d3254` and its 48 tests pass ([the architecture analysis](md/analysis/2026-11-28-spec-and-verification-architecture/spec-and-verification-architecture.md), section 5).
