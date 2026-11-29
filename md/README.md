@@ -10,6 +10,6 @@ The repo's documents about itself and its work.
 | [`analysis/`](analysis/README.md) | the research spikes and the spec and verification architecture, each with its scripts and logs | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/analysis/README.md) |
 | [`issues/`](issues/README.md) | nothing yet | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/issues/README.md) |
 | [`audits/`](audits/README.md) | nothing yet | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/audits/README.md) |
-| [`tested/`](tested/README.md) | reports of runs: CI's first run, and a spike run again on a new Lean | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/tested/README.md) |
+| [`tested/`](tested/README.md) | reports of runs: CI's first run on `main`, and its control on a branch of seeded faults | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/tested/README.md) |
 
 Rules for this folder (what belongs here, naming, form): [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/README.md).
