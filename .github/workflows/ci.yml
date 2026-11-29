@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  judge-control:
+    name: The judge's control
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Install the pinned Lean
+        run: lean --version
+
+      - name: Install bubblewrap
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+
+      - name: Trial only, the sandbox before any change
+        run: |
+          bwrap --version
+          sysctl kernel.apparmor_restrict_unprivileged_userns || true
+          if bwrap --ro-bind / / true; then echo "TRIAL: bwrap works without any change"; else echo "TRIAL: bwrap does not work without a change"; fi
+
+      - name: Let the sandbox make its own namespaces
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Trial only, the sandbox after the change
+        run: |
+          if bwrap --ro-bind / / true; then echo "TRIAL: bwrap works after the change"; else echo "TRIAL: bwrap still does not work"; fi
+
+      - name: The judge's control
+        run: sh tests/judge-control/run.sh
