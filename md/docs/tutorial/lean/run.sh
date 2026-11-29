@@ -2,7 +2,7 @@
 # Runs every piece of Lean the tutorial shows, and writes what each printed to
 # ../research/verify/. The pages cut their terminal output from those files.
 #
-#   sh md/docs/tutorial/lean/run.sh          # about a minute
+#   sh md/docs/tutorial/lean/run.sh          # about two minutes
 #   sh md/docs/tutorial/lean/run.sh --slow   # also `lake check` on one extra case, about two minutes more
 #
 # Needs `lean` and `lake` from the Lean named in ../../../../lean-toolchain on PATH.
@@ -110,6 +110,28 @@ if [ "$slow" = --slow ]; then
     say WRONG "lake check did not accept the weakened statement"
   fi
 fi
+
+# 7. The examples to read, predict and run: four that must build and print what the text says,
+#    and three that are wrong on purpose and must be refused, each with exactly one error.
+one() {
+  file=$1; log=$2; want=$3; needle=$4
+  { head_of; echo "\$ lean md/docs/tutorial/lean/$file"
+    if (cd "$here" && lean "$file" 2>&1); then echo "exit 0"; else echo "exit 1"; fi
+  } > "$out/$log"
+  if grep -q "^exit $want\$" "$out/$log" && grep -q -F "$needle" "$out/$log" \
+     && { [ "$want" = 0 ] || [ "$(grep -c ': error:' "$out/$log")" = 1 ]; }; then
+    say ok "$file: exit $want"
+  else
+    say WRONG "$file did not come out as expected"
+  fi
+}
+one Twins.lean           twins.txt            0 'exit 0'
+one WrongAnswer.lean     wrong-answer.txt     1 'is false'
+one WrongDefinition.lean wrong-definition.txt 1 'entryAt 12 13 = 1'
+one Levels.lean          levels.txt           0 'some (1, 2, 0, 1)'
+one Numbers.lean         numbers.txt          0 '4607182418800017407'
+one FloorRefused.lean    floor-refused.txt    1 'failed to reduce'
+one Ramp.lean            ramp.txt             0 '[30069, 60137, 90205, 120273]'
 
 if [ "$wrong" -ne 0 ]; then
   echo "run.sh FAILED: at least one part did not come out as the tutorial says"

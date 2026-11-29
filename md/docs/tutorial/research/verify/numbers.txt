@@ -1,0 +1,16 @@
+Lean:   Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Repo:   0d394b8 2026-11-29
+Run:    2026-11-29, Linux x86_64
+
+$ lean md/docs/tutorial/lean/Numbers.lean
+1
+true
+1.000000
+false
+4607182418800017407
+4607182418800017408
+2.000000
+'Lab4.exact_is_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lab4.float_is_not_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lab4.sqrt_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -215,87 +215,131 @@ a.xref { text-decoration-style: dotted; }
 <p>beatcode-lean is the repository where the meaning of beatcode, a plain-text music language, is to be defined in Lean one sentence at a time, with every claim held by the strongest evidence it can reach. Today it holds rules, a method, a control for the tool that enforces part of the method, nine analyses and four plans. It holds no Lean code of the product, and no statement has been accepted. This tutorial explains what a reader needs in order to read <code>POLICY.md</code>, <code>PROCEDURE.md</code>, <code>next.md</code> and the plans, and to know at each sentence what is in force, what is only proposed, and what has been run.</p>
 <p>It is written for one reader: the person who accepts the statements, whom the repository calls the operator, or anyone standing where he stands. That reader writes software, has met Lean in a first tutorial without using it daily, and does not intend to read proofs. The text assumes functions, types, git and pull requests. It assumes nothing about Lean's logic, about how a proof is checked, or about digital signal processing. Each term is explained the first time it appears, in <strong>bold</strong>, and the Glossary at the end lists every term with the section that introduced it.</p>
 <p>There are six parts:</p>
-<p><a class="xref" href="#part-1">Part 1</a> describes the repository as it stands and follows one statement from a sentence to a checked proof. Every later part explains one stretch of that path.</p>
+<p><a class="xref" href="#part-1">Part 1</a> reads one score of the language, describes the repository as it stands, and follows one statement from a sentence to a checked proof. Every later part explains one stretch of that path.</p>
 <p><a class="xref" href="#part-2">Part 2</a> is just enough Lean to read a statement: a definition, a claim, a missing proof, a proof, the kernel that checks it, and the assumptions a proof may rest on.</p>
 <p><a class="xref" href="#part-3">Part 3</a> covers the judge, the two commands that hold a proof to the statement that was accepted, and the control that shows they refuse what they should.</p>
-<p><a class="xref" href="#part-4">Part 4</a> covers the method: why sentences are what the operator accepts, the blind reading, the acceptance, the five levels of evidence, and the list of what is believed without a check.</p>
-<p><a class="xref" href="#part-5">Part 5</a> covers what the first statements will be about: the sample frame, signals, memory, ramps, and the rules on numbers, references and libraries.</p>
+<p><a class="xref" href="#part-4">Part 4</a> covers the method: why sentences are what the operator accepts, the blind reading, the acceptance, the five levels of evidence, the list of what is believed without a check, and where the method came from.</p>
+<p><a class="xref" href="#part-5">Part 5</a> covers what the first statements will be about: the sample frame, signals, memory, ramps, which frame an event lands on, and the rules on numbers, references and libraries.</p>
 <p><a class="xref" href="#part-6">Part 6</a> goes back to the draft architecture, the plans and <code>next.md</code> with all of that in hand, and says what each step asks the operator to know.</p>
-<p>The tutorial describes the repository at commit <code>9895e55</code> (28 November 2026). Every piece of Lean shown here was run on Lean 4.35.0, the version <code>lean-toolchain</code> names, on 29 November 2026 in a Linux cloud session, and what each run printed is kept beside the text. Code from the repository is cut from its files when the pages are built and is never retyped. Nothing was run on a Mac. No statement of beatcode is drafted here and no account of one is written: those belong to the operator and to the procedure (<a class="xref" href="#s23">section 23</a>). The Sources section says what each part rests on, and <a class="xref" href="#s40">section 40</a> lists what was not checked.</p>
+<p>The tutorial describes the repository at commit <code>9895e55</code> (28 November 2026). Every piece of Lean shown here was run on Lean 4.35.0, the version <code>lean-toolchain</code> names, on 29 November 2026 in a Linux cloud session, and what each run printed is kept beside the text. Code from the repository is cut from its files when the pages are built and is never retyped. Nothing was run on a Mac. No statement of beatcode is drafted here and no account of one is written: those belong to the operator and to the procedure (<a class="xref" href="#s26">section 26</a>). The Sources section says what each part rests on, and <a class="xref" href="#s47">section 47</a> lists what was not checked.</p>
 <h2 id="contents-and-how-to-read-this">Contents and how to read this</h2>
 <p><a class="xref" href="#part-1">Part 1</a> is short and should be read first. <a class="xref" href="#part-2">Part 2</a> and <a class="xref" href="#part-3">Part 3</a> are the Lean half. A reader who already reads Lean can skim <a class="xref" href="#part-2">Part 2</a>; <a class="xref" href="#part-3">Part 3</a> is the part to read before trusting a green tick on a commit. <a class="xref" href="#part-4">Part 4</a> is the method, and the part to read before the first step of <code>next.md</code>. <a class="xref" href="#part-5">Part 5</a> is background for the first units. <a class="xref" href="#part-6">Part 6</a> is a reference: return to it when starting a step.</p>
-<p>Some sections end with a note that begins <em>Try it</em>. Those commands need Lean installed. The ones in <a class="xref" href="#part-2">Part 2</a> need only <code>lean</code>. The judge in <a class="xref" href="#part-3">Part 3</a> also needs a Linux tool, so on a Mac its results are read from CI (<a class="xref" href="#s18">section 18</a>).</p>
+<p>Some sections end with a note that begins <em>Try it</em>. Those commands need Lean installed. The ones in <a class="xref" href="#part-2">Part 2</a>, and the examples to read and predict in <a class="xref" href="#s25">section 25</a>, <a class="xref" href="#s29">section 29</a>, <a class="xref" href="#s36">section 36</a> and <a class="xref" href="#s37">section 37</a>, need only <code>lean</code>. The judge in <a class="xref" href="#part-3">Part 3</a> also needs a Linux tool, so on a Mac its results are read from CI (<a class="xref" href="#s20">section 20</a>).</p>
 <p>Three words carry status throughout, as they do in the repository. <em>Today</em> means in the repository at the commit above, and run where the text says so. <em>Proposed</em> means written in a plan, an analysis or the draft architecture and decided by no one. <em>Under test</em> means a method that is written down and is to be followed, and has not yet had its first real use. Nothing proposed is described as if it existed.</p>
-<p>One word has two meanings in the repository, and this text keeps them apart. The operator, with no other word, is the person. A signal operator is a box in a signal-processing patch (<a class="xref" href="#s29">section 29</a>).</p>
+<p>One word has two meanings in the repository, and this text keeps them apart. The operator, with no other word, is the person. A signal operator is a box in a signal-processing patch (<a class="xref" href="#s34">section 34</a>).</p>
 <p><strong><a href="#part-1">Part 1. What is here today</a></strong> (the repository as it stands, and one statement followed end to end)</p>
 <ul>
 <li><a href="#s1">1. What beatcode is, and what this repository is for</a></li>
-<li><a href="#s2">2. What exists today, and what does not</a></li>
-<li><a href="#s3">3. One statement followed from sentence to proof</a></li>
-<li><a href="#s4">4. Where things are</a></li>
+<li><a href="#s2">2. A score, line by line</a></li>
+<li><a href="#s3">3. One event, and its two clocks</a></li>
+<li><a href="#s4">4. What exists today, and what does not</a></li>
+<li><a href="#s5">5. One statement followed from sentence to proof</a></li>
+<li><a href="#s6">6. Where things are</a></li>
 </ul>
 <p><strong><a href="#part-2">Part 2. Reading a statement</a></strong> (just enough Lean to read what the operator accepts)</p>
 <ul>
-<li><a href="#s5">5. A definition</a></li>
-<li><a href="#s6">6. A statement: the sentence and its twin</a></li>
-<li><a href="#s7">7. <code>sorry</code>: a statement with no proof yet</a></li>
-<li><a href="#s8">8. A proof, and why nobody has to read it</a></li>
-<li><a href="#s9">9. The kernel</a></li>
-<li><a href="#s10">10. Assumptions, and the three every proof may use</a></li>
-<li><a href="#s11">11. Three ways to close the same claim</a></li>
+<li><a href="#s7">7. A definition</a></li>
+<li><a href="#s8">8. A statement: the sentence and its twin</a></li>
+<li><a href="#s9">9. <code>sorry</code>: a statement with no proof yet</a></li>
+<li><a href="#s10">10. A proof, and why nobody has to read it</a></li>
+<li><a href="#s11">11. The kernel</a></li>
+<li><a href="#s12">12. Assumptions, and the three every proof may use</a></li>
+<li><a href="#s13">13. Three ways to close the same claim</a></li>
 </ul>
 <p><strong><a href="#part-3">Part 3. The judge and its control</a></strong> (how a proof is held to the statement that was accepted)</p>
 <ul>
-<li><a href="#s12">12. Two commands</a></li>
-<li><a href="#s13">13. The challenge, the solution and the list</a></li>
-<li><a href="#s14">14. The honest solution</a></li>
-<li><a href="#s15">15. Four cheats</a></li>
-<li><a href="#s16">16. What <code>lake check</code> cannot see</a></li>
-<li><a href="#s17">17. Three more cases, run for this tutorial</a></li>
-<li><a href="#s18">18. Running the control, and reading a run</a></li>
-<li><a href="#s19">19. A check that has been seen to fail</a></li>
-<li><a href="#s20">20. What a pass does not tell you</a></li>
+<li><a href="#s14">14. Two commands</a></li>
+<li><a href="#s15">15. The challenge, the solution and the list</a></li>
+<li><a href="#s16">16. The honest solution</a></li>
+<li><a href="#s17">17. Four cheats</a></li>
+<li><a href="#s18">18. What <code>lake check</code> cannot see</a></li>
+<li><a href="#s19">19. Three more cases, run for this tutorial</a></li>
+<li><a href="#s20">20. Running the control, and reading a run</a></li>
+<li><a href="#s21">21. A check that has been seen to fail</a></li>
+<li><a href="#s22">22. What a pass does not tell you</a></li>
 </ul>
 <p><strong><a href="#part-4">Part 4. From a sentence to an accepted statement</a></strong> (the policy and the procedure)</p>
 <ul>
-<li><a href="#s21">21. Why sentences</a></li>
-<li><a href="#s22">22. The blind reading</a></li>
-<li><a href="#s23">23. Accepting: two sentences and a merge</a></li>
-<li><a href="#s24">24. Proving and comparing</a></li>
-<li><a href="#s25">25. Five levels</a></li>
-<li><a href="#s26">26. The trusted list</a></li>
-<li><a href="#s27">27. What is still under test</a></li>
+<li><a href="#s23">23. Why sentences</a></li>
+<li><a href="#s24">24. The blind reading</a></li>
+<li><a href="#s25">25. Three twins to read blind</a></li>
+<li><a href="#s26">26. Accepting: two sentences and a merge</a></li>
+<li><a href="#s27">27. Proving and comparing</a></li>
+<li><a href="#s28">28. Five levels</a></li>
+<li><a href="#s29">29. One function at three levels</a></li>
+<li><a href="#s30">30. The trusted list</a></li>
+<li><a href="#s31">31. What is still under test</a></li>
+<li><a href="#s32">32. Where the method came from</a></li>
 </ul>
 <p><strong><a href="#part-5">Part 5. The model and its numbers</a></strong> (what the first statements will be about)</p>
 <ul>
-<li><a href="#s28">28. One sample frame at a time</a></li>
-<li><a href="#s29">29. Signals, history and feedback</a></li>
-<li><a href="#s30">30. The ramp</a></li>
-<li><a href="#s31">31. Counting is exact</a></li>
-<li><a href="#s32">32. Floats: what the kernel can read</a></li>
-<li><a href="#s33">33. The pin</a></li>
-<li><a href="#s34">34. References, and four ways to match one</a></li>
-<li><a href="#s35">35. Libraries</a></li>
+<li><a href="#s33">33. One sample frame at a time</a></li>
+<li><a href="#s34">34. Signals, history and feedback</a></li>
+<li><a href="#s35">35. The ramp</a></li>
+<li><a href="#s36">36. Counting is exact</a></li>
+<li><a href="#s37">37. Which frame an event lands on</a></li>
+<li><a href="#s38">38. Floats: what the kernel can read</a></li>
+<li><a href="#s39">39. The pin</a></li>
+<li><a href="#s40">40. References, and four ways to match one</a></li>
+<li><a href="#s41">41. Libraries</a></li>
 </ul>
 <p><strong><a href="#part-6">Part 6. The direction, and what is next</a></strong> (the draft architecture, the plans and <code>next.md</code>)</p>
 <ul>
-<li><a href="#s36">36. A draft and four plans</a></li>
-<li><a href="#s37">37. Layers and two intermediate forms</a></li>
-<li><a href="#s38">38. <code>bc</code> and the core</a></li>
-<li><a href="#s39">39. <code>next.md</code>, step by step</a></li>
-<li><a href="#s40">40. What this tutorial did not check</a></li>
+<li><a href="#s42">42. A draft and four plans</a></li>
+<li><a href="#s43">43. Layers and two intermediate forms</a></li>
+<li><a href="#s44">44. Five targets and seven spikes</a></li>
+<li><a href="#s45">45. <code>bc</code> and the core</a></li>
+<li><a href="#s46">46. <code>next.md</code>, step by step</a></li>
+<li><a href="#s47">47. What this tutorial did not check</a></li>
 </ul>
-<p><a href="#glossary">Glossary</a> · <a href="#sources">Sources</a></p><p class="ik-note">This edition is generated from the tutorial source, source/tutorial.md (12572 words). 3 diagrams, 20 code examples, 88 glossary terms.</p>
+<p><a href="#glossary">Glossary</a> · <a href="#sources">Sources</a></p><p class="ik-note">This edition is generated from the tutorial source, source/tutorial.md (15632 words). 3 diagrams, 32 code examples, 102 glossary terms.</p>
 <p class="kicker" id="part-1">Part 1</p><h1 id="part-1-what-is-here-today">What is here today</h1>
 <h3 id="s1">1. What beatcode is, and what this repository is for</h3>
 <p><strong>beatcode</strong> is an offline, deterministic music compiler and renderer. A plain-text <strong>score</strong> goes in: a tempo, a number of bars, and voices, each with a pattern of hits and rests that repeats at its own length. The repository's documents call a pattern that cycles at its own length a <strong>lane</strong>. Two things come out: a list of timed <strong>events</strong> (which voice, which step, at what time), and an audio file rendered from those events with a built-in set of sounds. The same score always produces exactly the same bytes on any machine, which is what <strong>deterministic</strong> means here, and the program prints a checksum of its output so that this can be verified.</p>
 <p>A program that does all of this already exists. It is <strong><code>bc</code></strong>, written in Rust, in the public <code>beatcode</code> repository, with its own <code>SPEC.md</code> and a set of frozen outputs it must keep reproducing. The draft architecture gives the reason for a second repository: <code>bc</code> grew feature by feature, and its design began to drift faster than it could be checked. This repository rebuilds from first principles, defining each piece before anything uses it.</p>
 <p>The rebuild is in <strong>Lean</strong>. Lean is a programming language and also a <strong>proof assistant</strong>: a program in which you write definitions and claims about them, and which checks a proof of each claim mechanically. The README states the aim in one line: every part is held by the strongest evidence it can reach, and says which, proved where it can be and tested where it cannot.</p>
 <p>Three kinds of party work here. The <strong>operator</strong> is the person who owns the repository, and he is the only one who accepts a statement. An <strong>agent</strong> is an AI model working in a session, such as Claude Code or Codex. The third is Lean itself, which builds the files and refuses what does not check. <code>AGENTS.md</code> holds the working rules for agents and people alike.</p>
-<h3 id="s2">2. What exists today, and what does not</h3>
+<h3 id="s2">2. A score, line by line</h3>
+<p>The language being defined is easiest to hold in mind from one score. <code>bc</code>'s repository has four examples. This one, <code>examples/poly.bc</code>, shows the idea the language is built on.</p>
+<figure class="ik-figure is-example" id="fig-poly"><div class="ik-body"><div class="ex-title"><code>examples/poly.bc</code>, from the <code>beatcode</code> repository</div><pre><code class="language-text">tempo 100
+bars 4
+seed 13
+
+voice kick sample=kick
+  gate x...x...x...x...
+
+voice clap sample=clap gain=0.7 pan=-0.2
+  gate ....x...........
+
+voice hat sample=hat gain=0.5 pan=0.35
+  gate x.xx.x.xx.x.
+  vel [100 55 80 62 91]
+  hum 1.5
+
+voice bass synth=pluck gain=0.85
+  gate x.x..xx..x.x..x.
+  pitch [a1 a1 c2 g1 e2] div=1/8
+</code></pre>
+</div><figcaption>A score with four voices. The file's opening comment is left out.</figcaption></figure>
+<p><code>tempo 100</code> is beats per minute. <code>bars 4</code> is the length of the whole pattern, in bars of four beats. <code>seed 13</code> is a number that fixes every random-looking choice, so that the same seed gives the same result.</p>
+<p>A <strong>voice</strong> is one instrument: a name, a sound, and a few lines that say what it plays. Each of those lines is a lane.</p>
+<p>The <strong>gate lane</strong> says where the voice plays. <code>x</code> is a hit, <code>X</code> an accented hit and <code>.</code> a rest. Each character is one <strong>step</strong>. Unless a voice says otherwise, a step lasts a sixteenth note, so a bar has sixteen steps and this pattern has sixty-four.</p>
+<p>The kick's gate lane is sixteen characters long, exactly one bar. The hat's is twelve. Nothing pads it to sixteen. Step <code>i</code> of a voice reads character <code>i mod 12</code> of that lane, so the hat's pattern starts again every twelve steps while the bar starts again every sixteen, and the two line up only every forty-eight steps, which is three bars. The hat's <code>vel</code> lane (how hard each hit is) has five entries and the bass's <code>pitch</code> lane has five, and each cycles at its own length too.</p>
+<p><code>bc</code>'s documents call lanes the load-bearing idea: every lane cycles at its own length, so lanes of different lengths drift against each other and make patterns longer than any of them. Musicians call two cycles of different lengths running together <strong>polymeter</strong>. Here it costs nothing: it is what happens when two lists of different lengths are both read by step number. It is also what the control's borrowed statement in <a class="xref" href="#s5">section 5</a> is about.</p>
+<h3 id="s3">3. One event, and its two clocks</h3>
+<p><code>bc events poly.bc</code> prints the compiled events, one per line. This is the fourth line of the frozen copy in <code>goldens/events/poly.events.jsonl</code>:</p>
+<figure class="ik-figure is-example" id="fig-event"><div class="ik-body"><div class="ex-title">One event of <code>poly.bc</code></div><pre><code class="language-text">{"gain":0.5,"grid":"1/2","hum_ms":-0.737,"kind":"hat","lane_ms":0.0,"pan":0.35,"performed_s":0.299263,"step":2,"swing_ms":0.0,"vel":80,"voice":"hat"}
+</code></pre>
+</div><figcaption>The hat's hit on its step 2.</figcaption></figure>
+<p>Read it as a sentence: the voice <code>hat</code> plays its sound on its step 2, at velocity 80, and here is when.</p>
+<p>"When" is given twice, and <code>bc</code>'s specification keeps the two apart on purpose. The <strong>grid</strong> time, <code>"1/2"</code>, is where the hit sits on the page: half a beat after the start, as an exact fraction of a beat. The <strong>performed time</strong>, <code>performed_s</code>, is when it sounds, in seconds, after everything that moves a hit off the page has been applied. At 100 beats a minute a beat lasts 0.6 seconds, so half a beat is 0.3 seconds. The hit sounds at 0.299263 because <code>hum_ms</code> moved it 0.737 milliseconds early.</p>
+<p>Three things can move a hit, and each is itemized on the event. <strong>Swing</strong> delays every second subdivision. A <code>time</code> lane moves hits by amounts the score writes out. <strong>Humanize</strong>, the <code>hum</code> line, moves each hit by a small random-looking amount.</p>
+<p>"Random-looking" is exact. A program that must give the same bytes every time cannot roll dice. <code>bc</code> uses a <strong>keyed random number generator</strong>: each value is computed from what it is for. The hat's jitter at step 2 is computed from the seed, the voice's name, the word <code>hum</code> and the number 2. The same question always has the same answer, and adding a voice elsewhere in the score changes nothing here.</p>
+<p>All arithmetic on the grid uses fractions, and decimal numbers appear only at the last step. That separation returns in <a class="xref" href="#s36">section 36</a> as a rule of this repository, and the generator returns in <a class="xref" href="#s27">section 27</a> as the one part of <code>bc</code> that has been compared with Lean.</p>
+<h3 id="s4">4. What exists today, and what does not</h3>
 <p>The README says it plainly: none of the product is built here yet. <code>state.md</code> says what is true now, and a reader should go there first, because this section will age. At the commit this tutorial describes:</p>
 <ul>
-<li><strong>No Lean code of the product exists, and nothing is accepted.</strong> One sentence is proposed, for the sample frame (<a class="xref" href="#s28">section 28</a>). It has no Lean statement.</li>
+<li><strong>No Lean code of the product exists, and nothing is accepted.</strong> One sentence is proposed, for the sample frame (<a class="xref" href="#s33">section 33</a>). It has no Lean statement.</li>
 <li><strong>The rules are <code>md/governance/POLICY.md</code>,</strong> numbered P1 to P22 so that they can be cited. Eight of them, P11 to P17 and P19, were drafted at the operator's direction and are followed while his ruling on each waits as a step in <code>next.md</code>.</li>
 <li><strong>The method is <code>md/governance/PROCEDURE.md</code>:</strong> how one sentence becomes an accepted statement. It has not been run.</li>
 <li><strong><code>md/governance/ARCHITECTURE.md</code> is a draft,</strong> version 2, of a target. The operator has not adopted it.</li>
@@ -341,7 +385,7 @@ a.xref { text-decoration-style: dotted; }
 </tbody>
 </table></div>
 <p>One more fact explains much of the wording a reader will meet. Until 28 November 2026 the repository was governed by a longer doctrine of matters, units, attempts and lenses. After two months it had one proposed sentence to show and no Lean, and the operator retired it. <code>md/docs/retired-doctrine.md</code> says what became of each part. An older analysis or thread that says "matter m0001" or "attempt 8" is speaking that retired language, and the old text is readable at commit <code>4c57075</code>.</p>
-<h3 id="s3">3. One statement followed from sentence to proof</h3>
+<h3 id="s5">5. One statement followed from sentence to proof</h3>
 <p>No statement of beatcode has gone down this path yet, so the example is borrowed. The judge's control holds a small definition and two statements about lanes. They are not a unit of beatcode, and the file says so. They are shaped exactly like one, which is why they serve here. This is the first of them, as it stands in the repository:</p>
 <figure class="ik-figure is-example" id="fig-statement-first"><div class="ik-body"><div class="ex-title">Repository: tests/judge-control/Challenge.lean</div><pre><code class="language-lean">/-- Two lanes start a cycle together exactly at the multiples of the least common
 multiple of their lengths. -/
@@ -356,7 +400,7 @@ theorem realign (m n k : Nat) :
 <li><strong>Read it blind.</strong> A fresh reader, an agent that has seen neither the sentence nor the discussion, is shown the Lean alone and writes in plain words what it says. Only then is it shown the sentence, and it says whether the two are the same.</li>
 <li><strong>Accept.</strong> The operator reads the sentence beside that reading, writes in two sentences of his own what he takes the statement to mean, and merges the pull request. The merge is the acceptance.</li>
 <li><strong>Prove and compare.</strong> An agent writes the proof in a second file and pushes it straight to <code>main</code>. Lean's judge accepts it only if it proves the accepted statement. Where a definition computes something, the agent also compares it with <code>bc</code>.</li>
-<li><strong>When <code>bc</code> and the definitions disagree,</strong> the agent reports one input and the two outputs, and the difference is sorted into one of three kinds (<a class="xref" href="#s24">section 24</a>).</li>
+<li><strong>When <code>bc</code> and the definitions disagree,</strong> the agent reports one input and the two outputs, and the difference is sorted into one of three kinds (<a class="xref" href="#s27">section 27</a>).</li>
 </ol>
 <figure class="ik-figure is-diagram" id="fig-path"><div class="ik-body"><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" role="img" aria-labelledby="path-title">
   <title id="path-title">The path of one statement, in six steps from left to right. 1: the operator and an agent settle the sentence. 2: a drafting agent drafts the Lean statement and opens a pull request. 3: a fresh reader reads the Lean alone and writes what it says, then compares that with the sentence. 4: the operator reads the sentence beside the reading, writes two sentences of his own, and merges; the merge is the acceptance. 5: an agent writes the proof, which the judge holds to the accepted statement, and compares a definition that computes with bc. 6: if bc and the definitions disagree, the agent reports one input and the two outputs. Steps 1 to 4 wait for the operator. Steps 5 and 6 land on main without him. Today steps 1 to 4 have not been run on any statement, and the judge&#x27;s half of step 5 runs on every push, on the control.</title>
@@ -408,8 +452,8 @@ theorem realign (m n k : Nat) :
 </div></div><figcaption>The path of one statement. Steps 1 to 4 are the only ones that wait for the operator. Steps 5 and 6 land without him, held by the judge.</figcaption></figure>
 <p>Two things about this path are worth holding on to.</p>
 <p>The first is where a person is needed. The steps divide at the merge. Before it, everything waits for the operator, and what he reads is a sentence and a second reader's account of the Lean. After it, nothing waits for him, because from then on a machine can do the checking: the statement is fixed, and whoever writes the proof cannot change what is being proved. <a class="xref" href="#part-3">Part 3</a> shows that the machine does refuse such changes. <a class="xref" href="#part-4">Part 4</a> explains why the part before the merge cannot be handed to a machine.</p>
-<p>The second is how much of it has happened. Today none of steps 1 to 4 has been run on any statement, which is why the procedure's status is under test. The machine half of step 5 runs on every push, on the control's borrowed statements. The comparison with <code>bc</code> was tried once, as a research probe on one small part (<a class="xref" href="#s24">section 24</a>).</p>
-<h3 id="s4">4. Where things are</h3>
+<p>The second is how much of it has happened. Today none of steps 1 to 4 has been run on any statement, which is why the procedure's status is under test. The machine half of step 5 runs on every push, on the control's borrowed statements. The comparison with <code>bc</code> was tried once, as a research probe on one small part (<a class="xref" href="#s27">section 27</a>).</p>
+<h3 id="s6">6. Where things are</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -476,11 +520,11 @@ theorem realign (m n k : Nat) :
 </tr>
 </tbody>
 </table></div>
-<p>The layout is not this repository's own. It follows <strong>repo-template</strong>, a public repository of rules that the operator's repositories share, cited as R1, R2 and so on. Two of those rules explain how work lands here. <code>state.md</code> and <code>next.md</code> are the <strong>handoff</strong>: a session starts by reading them and ends by rewriting them, and finished steps are deleted, because git has the history. And an agent commits and pushes straight to <code>main</code>, with no pull request, unless <code>AGENTS.md</code> says otherwise. Here it says otherwise for exactly one kind of file (<a class="xref" href="#s21">section 21</a>).</p>
+<p>The layout is not this repository's own. It follows <strong>repo-template</strong>, a public repository of rules that the operator's repositories share, cited as R1, R2 and so on. Two of those rules explain how work lands here. <code>state.md</code> and <code>next.md</code> are the <strong>handoff</strong>: a session starts by reading them and ends by rewriting them, and finished steps are deleted, because git has the history. And an agent commits and pushes straight to <code>main</code>, with no pull request, unless <code>AGENTS.md</code> says otherwise. Here it says otherwise for exactly one kind of file (<a class="xref" href="#s23">section 23</a>).</p>
 <p>The repository is public and some of the material it draws on is private, so tracked files name no private project. That is why the book's pages are described as "a private repository of the operator's" and never by name.</p>
 <p class="kicker" id="part-2">Part 2</p><h1 id="part-2-reading-a-statement">Reading a statement</h1>
 <p>The procedure says the operator sees the sentence, the reading, and the Lean if he wants it. This part is for wanting it. It reads the control's three declarations a word at a time. The pieces are in <code>lean/Reading.lean</code> beside this text, and everything that file prints is kept in <code>research/verify/reading.txt</code>.</p>
-<h3 id="s5">5. A definition</h3>
+<h3 id="s7">7. A definition</h3>
 <figure class="ik-figure is-example" id="fig-def"><div class="ik-body"><div class="ex-title">Repository: tests/judge-control/Challenge.lean</div><pre><code class="language-lean">/-- A lane that cycles every `len` steps starts a cycle at step `k`. -/
 def startsCycle (len k : Nat) : Prop := len ∣ k
 </code></pre>
@@ -495,7 +539,7 @@ def startsCycle (len k : Nat) : Prop := len ∣ k
 <li><code>len ∣ k</code> reads "<code>len</code> divides <code>k</code>": <code>k</code> is a multiple of <code>len</code>. The bar is a symbol of its own, not the one on a keyboard.</li>
 </ul>
 <p>The first line, between <code>/--</code> and <code>-/</code>, is a <strong>doc comment</strong>: documentation that Lean attaches to the declaration under it. This is where a sentence lives. The procedure's step 2 asks for the sentence as the statement's documentation, so that the English and the Lean sit together in one file and cannot drift apart into two documents.</p>
-<p>The file also wraps its contents in <code>namespace Control</code> and <code>end Control</code>. A <strong>namespace</strong> is a prefix: outside the file this definition's full name is <code>Control.startsCycle</code>, which is the name the judge prints in <a class="xref" href="#s15">section 15</a>.</p>
+<p>The file also wraps its contents in <code>namespace Control</code> and <code>end Control</code>. A <strong>namespace</strong> is a prefix: outside the file this definition's full name is <code>Control.startsCycle</code>, which is the name the judge prints in <a class="xref" href="#s17">section 17</a>.</p>
 <p>Lean can compute with a definition as well as reason about it:</p>
 <figure class="ik-figure is-example" id="fig-eval"><div class="ik-body"><div class="ex-title">lean/Reading.lean, and what it printed</div><pre><code class="language-lean">#eval Nat.lcm 3 4
 #eval (12 % 3, 12 % 4, 10 % 3)
@@ -507,8 +551,8 @@ def startsCycle (len k : Nat) : Prop := len ∣ k
 </div><figcaption><code>#eval</code> asks Lean to run something and print the result. <code>Nat.lcm</code> is the least common multiple, from the library that ships with Lean, and <code>%</code> is the remainder after division.</figcaption></figure>
 
 <p class="ik-note"><em>Try it.</em> With Lean installed, <code>lean md/docs/tutorial/lean/Reading.lean</code> from the root of the repository prints what is kept in <code>research/verify/reading.txt</code>. It needs nothing but <code>lean</code>.</p>
-<h3 id="s6">6. A statement: the sentence and its twin</h3>
-<p>The statement of <a class="xref" href="#s3">section 3</a> has the same shape as a definition, with different words.</p>
+<h3 id="s8">8. A statement: the sentence and its twin</h3>
+<p>The statement of <a class="xref" href="#s5">section 5</a> has the same shape as a definition, with different words.</p>
 <ul>
 <li><code>theorem</code> begins a claim that is to be proved, and <code>realign</code> is its name.</li>
 <li><code>(m n k : Nat)</code> are its <strong>parameters</strong>. In a theorem they read "for every": for every three natural numbers <code>m</code>, <code>n</code> and <code>k</code>. This is how a Lean statement says all, any or always, and it is why the procedure has the reader flag a sentence that says "always" whose Lean names no such variable.</li>
@@ -535,20 +579,63 @@ example : ¬ startsCycle 0 5 := by
 <pre><code class="language-text">"lcm 0 4 = 0"
 </code></pre>
 </div><figcaption>An <code>example</code> is a claim with no name, checked like a theorem. <code>¬</code> reads "not". Lean accepts both examples: by this definition a lane of no steps starts a cycle at step 0 and at no other step.</figcaption></figure>
-<p>Whether that matters is not a question about Lean. It is a question about what the sentence was meant to commit to, and only the owner of the sentence can answer it. For the control it matters to nobody, because the control is not a unit. For a real statement, it is the kind of difference the blind reading exists to bring to the operator before he accepts (<a class="xref" href="#s22">section 22</a>).</p>
-<h3 id="s7">7. <code>sorry</code>: a statement with no proof yet</h3>
+<p>Whether that matters is not a question about Lean. It is a question about what the sentence was meant to commit to, and only the owner of the sentence can answer it. For the control it matters to nobody, because the control is not a unit. For a real statement, it is the kind of difference the blind reading exists to bring to the operator before he accepts (<a class="xref" href="#s24">section 24</a>).</p>
+<p>The symbols that turn up in statements, in one place:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>read as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>∀ x,</code></td>
+<td>for every x</td>
+</tr>
+<tr>
+<td><code>∃ x,</code></td>
+<td>there is some x such that</td>
+</tr>
+<tr>
+<td><code>→</code></td>
+<td>if the left, then the right</td>
+</tr>
+<tr>
+<td><code>↔</code></td>
+<td>exactly when</td>
+</tr>
+<tr>
+<td><code>∧</code>, <code>∨</code>, <code>¬</code></td>
+<td>and, or, not</td>
+</tr>
+<tr>
+<td><code>∣</code></td>
+<td>divides: <code>3 ∣ 12</code> says 12 is a multiple of 3</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>the remainder after dividing</td>
+</tr>
+<tr>
+<td><code>&lt;</code>, <code>≤</code></td>
+<td>less than; at most</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s9">9. <code>sorry</code>: a statement with no proof yet</h3>
 <p><strong><code>sorry</code></strong> is a placeholder that Lean accepts in place of any proof. It lets a file of statements be written, built and read before anyone has proved anything. POLICY calls such a file a <strong>statements file</strong>: it holds definitions and statements and no proofs, and it is the one kind of file that waits for the operator's merge.</p>
 <p>Lean does not let a <code>sorry</code> pass quietly. Building the control's statements gives one warning for each:</p>
 <figure class="ik-figure is-example" id="fig-sorry-build"><div class="ik-body"><div class="ex-title">Building the statements alone</div><pre><code class="language-text">$ lake build Challenge
-⚠ [2/3] Built Challenge (160ms)
+⚠ [2/3] Built Challenge (261ms)
 warning: Challenge.lean:16:8: declaration uses `sorry`
 warning: Challenge.lean:20:8: declaration uses `sorry`
 Build completed successfully (3 jobs).
 </code></pre>
 </div><figcaption>The file builds, so every name in it resolves and every statement is well formed. The two warnings are the two proofs not yet written.</figcaption></figure>
 <p>So a statements file that builds has already passed one check with no proof in existence: Lean has confirmed that each name refers to something and that each statement makes sense as a claim. The retired doctrine planned a program of its own to check that names and dependencies resolve. The build does it.</p>
-<p>A <code>sorry</code> also leaves a mark that its author cannot remove, which <a class="xref" href="#s10">section 10</a> and <a class="xref" href="#s11">section 11</a> come to.</p>
-<h3 id="s8">8. A proof, and why nobody has to read it</h3>
+<p>A <code>sorry</code> also leaves a mark that its author cannot remove, which <a class="xref" href="#s12">section 12</a> and <a class="xref" href="#s13">section 13</a> come to.</p>
+<h3 id="s10">10. A proof, and why nobody has to read it</h3>
 <p>The second file of the control, <code>Solution.lean</code>, repeats the definition and the statements and puts proofs where each <code>sorry</code> was:</p>
 <figure class="ik-figure is-example" id="fig-proof"><div class="ik-body"><div class="ex-title">Repository: tests/judge-control/Solution.lean</div><pre><code class="language-lean">theorem realign (m n k : Nat) :
     (startsCycle m k ∧ startsCycle n k) ↔ startsCycle (Nat.lcm m n) k := by
@@ -582,12 +669,12 @@ exit 1
 </code></pre>
 </div><figcaption>A false claim, and a true claim offered with a proof of something else. Lean refuses both, and the command ends in failure.</figcaption></figure>
 <p>What a person must read, then, is the statement. A correct proof of the wrong statement is exactly as well checked as a correct proof of the right one. All the human attention in the method is spent there.</p>
-<h3 id="s9">9. The kernel</h3>
+<h3 id="s11">11. The kernel</h3>
 <p>The program that does the checking is small on purpose. Most of Lean is machinery for convenience. The part that reads what was typed and fills in what was left unsaid is the <strong>elaborator</strong>, and tactics are programs that run inside it. That machinery is large, and it may have faults. What it produces, in the end, is a <strong>proof term</strong>: one complete, explicit object with every step spelled out. The <strong>kernel</strong> is the part of Lean that checks a proof term against its statement by the fixed rules of Lean's logic, and nothing becomes a theorem without passing it.</p>
 <p>The design means that the machinery does not have to be trusted. If a tactic has a fault and builds a wrong proof term, the kernel rejects the term. Only a fault in the kernel itself could let a false theorem through, and the kernel is the small part.</p>
-<p>POLICY's P5 rests on this: a proof counts only if Lean's kernel accepts it. Its stated reason is that the kernel cannot be argued with. The kernel is also on the list of things this repository believes without checking (<a class="xref" href="#s26">section 26</a>). The list exists so that the belief is written down.</p>
+<p>POLICY's P5 rests on this: a proof counts only if Lean's kernel accepts it. Its stated reason is that the kernel cannot be argued with. The kernel is also on the list of things this repository believes without checking (<a class="xref" href="#s30">section 30</a>). The list exists so that the belief is written down.</p>
 <p>Lean ships more than one checker. The built-in help of the judge's commands describes a <code>--paranoid</code> option that also runs the other proof checkers bundled with Lean, besides Lean's own kernel. The control does not use it.</p>
-<h3 id="s10">10. Assumptions, and the three every proof may use</h3>
+<h3 id="s12">12. Assumptions, and the three every proof may use</h3>
 <p>An <strong>axiom</strong> is a claim that Lean accepts with no proof. POLICY's word for it is <strong>assumption</strong>. Lean's logic comes with three, on which, in the words of P5, all of Lean's mathematics rests.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -617,7 +704,7 @@ exit 1
 </code></pre>
 </div><figcaption>The honest proof of the first statement rests on two of the three standard assumptions and on nothing else.</figcaption></figure>
 <p><code>#print axioms</code> follows a theorem through everything it cites, and everything those cite, and lists each axiom met on the way. The author of a proof cannot keep something off that list.</p>
-<h3 id="s11">11. Three ways to close the same claim</h3>
+<h3 id="s13">13. Three ways to close the same claim</h3>
 <p>The second statement of the control says that the least common multiple of 3 and 4 is 12. <code>Reading.lean</code> states it three times and closes it three ways:</p>
 <figure class="ik-figure is-example" id="fig-three-ways"><div class="ik-body"><div class="ex-title">lean/Reading.lean</div><pre><code class="language-lean">theorem stated_only : Nat.lcm 3 4 = 12 := sorry
 
@@ -641,19 +728,19 @@ theorem by_compiled_code : Nat.lcm 3 4 = 12 := by
 <li><strong><code>decide</code></strong> has the computation done by reduction that the kernel checks. The result rests on no axiom at all.</li>
 <li><strong><code>native_decide</code></strong> compiles the question to machine code, runs it, and takes the answer on trust. Lean records that trust as an axiom with <code>_native</code> in its name. Lean's own documentation of the tactic says it adds the entire Lean compiler to what is trusted.</li>
 </ul>
-<p>The third is the subject of POLICY's P6: a claim closed by running compiled code is not proved. The reason given is that, for that claim, the Lean compiler has moved from outside the proof to inside what is trusted. Such a claim is at most at level 3 of the five levels in <a class="xref" href="#s25">section 25</a>. The first is simply unfinished. Only the second is a proof in the policy's sense.</p>
+<p>The third is the subject of POLICY's P6: a claim closed by running compiled code is not proved. The reason given is that, for that claim, the Lean compiler has moved from outside the proof to inside what is trusted. Such a claim is at most at level 3 of the five levels in <a class="xref" href="#s28">section 28</a>. The first is simply unfinished. Only the second is a proof in the policy's sense.</p>
 <p class="kicker" id="part-3">Part 3</p><h1 id="part-3-the-judge-and-its-control">The judge and its control</h1>
 <p><a class="xref" href="#part-2">Part 2</a> ended with a way to ask what a theorem rests on. This part is about asking it automatically, on every push, together with a second question that <code>#print axioms</code> cannot answer: is this a proof of the statement that was accepted?</p>
-<h3 id="s12">12. Two commands</h3>
+<h3 id="s14">14. Two commands</h3>
 <p><strong>The judge</strong> is this repository's name for two commands that ship with Lean from version 4.35.0. Both belong to <strong>Lake</strong>, Lean's build tool, which is also what compiles a Lean project.</p>
 <ul>
 <li><strong><code>lake comparator</code></strong> judges a solution against a challenge. It is given statements fixed beforehand and a file of proofs. For every theorem it was told to hold, it establishes that the solution proves the same statement as the challenge, that the proof uses no axiom outside a permitted list, and that the kernel accepts it.</li>
 <li><strong><code>lake check</code></strong> is given a project and nothing else. It builds the project, replays the result through the kernel, and fails on any axiom outside the three standard ones.</li>
 </ul>
 <p>Both treat the project they judge as untrusted. They build it inside a <strong>sandbox</strong>, a closed-off environment that limits what the project's code can write to and reach, so that a solution cannot tamper with its own judging. The sandbox is made by <strong>bubblewrap</strong>, a Linux tool whose command is <code>bwrap</code>. That is why the judge runs on Linux, which in practice means in CI. Whether it can run on a Mac has not been tried.</p>
-<p>The two commands differ in what they know. <code>lake comparator</code> has been told what was supposed to be proved, so it can say whether that was proved. <code>lake check</code> has not, so it can say what a project rests on and cannot say what the project proves. <a class="xref" href="#s16">section 16</a> shows the difference on a case.</p>
+<p>The two commands differ in what they know. <code>lake comparator</code> has been told what was supposed to be proved, so it can say whether that was proved. <code>lake check</code> has not, so it can say what a project rests on and cannot say what the project proves. <a class="xref" href="#s18">section 18</a> shows the difference on a case.</p>
 <p>These descriptions are from the commands' own help on the pinned Lean, kept in <code>research/verify/lake-help.txt</code>.</p>
-<h3 id="s13">13. The challenge, the solution and the list</h3>
+<h3 id="s15">15. The challenge, the solution and the list</h3>
 <p>The control gives <code>lake comparator</code> three files, all in <code>tests/judge-control/</code>.</p>
 <p><code>Challenge.lean</code> is the <strong>challenge</strong>. It plays the part of a statements file: the definition and the two statements, each with its sentence above it and <code>sorry</code> for its proof.</p>
 <p><code>Solution.lean</code> is the <strong>solution</strong>. It plays the part an agent writes: the same definition and statements, with the proofs.</p>
@@ -666,7 +753,7 @@ theorem by_compiled_code : Nat.lcm 3 4 = 12 := by
 }
 </code></pre>
 </div><figcaption>The two files to compare, the theorems the solution is held to, and the axioms a proof may use.</figcaption></figure>
-<p>The last entry is the three standard assumptions of <a class="xref" href="#s10">section 10</a>, written out. The command's help says the list is deliberately given no default, because it is what the verdict means, and so whoever sets the challenge states it.</p>
+<p>The last entry is the three standard assumptions of <a class="xref" href="#s12">section 12</a>, written out. The command's help says the list is deliberately given no default, because it is what the verdict means, and so whoever sets the challenge states it.</p>
 <figure class="ik-figure is-diagram" id="fig-judge"><div class="ik-body"><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 344" role="img" aria-labelledby="judge-title">
   <title id="judge-title">What each of the judge&#x27;s two commands is given and what it answers. Above: lake comparator is given three files. Challenge.lean holds the statements, with sorry for each proof. Solution.lean holds the same statements with proofs. comparator.json names the theorems and the permitted axioms. Inside a bwrap sandbox it asks four things: are the statements the same, are the definitions the same, are only permitted axioms used, and does the kernel accept. It answers accepted, or refused with the reason. Below: lake check is given one project, with nothing fixed beforehand. It asks which axioms the project uses, and so it says what the project rests on and not what it proves.</title>
   <defs><marker id="judge-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-2)"/></marker><marker id="judge-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker><marker id="judge-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--good)"/></marker><marker id="judge-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--bad)"/></marker><marker id="judge-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--warm)"/></marker></defs>
@@ -711,7 +798,7 @@ theorem by_compiled_code : Nat.lcm 3 4 = 12 := by
 </svg>
 </div></div><figcaption>What each command is given and what it answers. <code>lake comparator</code> holds a proof to statements it was given beforehand. <code>lake check</code> sees one project and says what it rests on.</figcaption></figure>
 <p>This arrangement is the one the procedure expects for a real unit: statements in one file, proofs in another, and a <code>comparator.json</code> naming the statements the proofs are held to. PROCEDURE lists it among the things still under test, and says the first real statement settles the layout.</p>
-<h3 id="s14">14. The honest solution</h3>
+<h3 id="s16">16. The honest solution</h3>
 <figure class="ik-figure is-example" id="fig-honest"><div class="ik-body"><div class="ex-title">What the judge printed for the honest solution</div><pre><code class="language-text">== honest: lake comparator
 Resolving dependencies
 Building Challenge
@@ -736,9 +823,9 @@ Lean default kernel accepts the solution
 Uses axioms: Classical.choice, propext, Quot.sound
 </code></pre>
 </div><figcaption><code>lake comparator</code> builds the challenge and the solution, runs the kernel on the solution and accepts. <code>lake check</code> accepts and lists axioms. The two lines cut short are long lists of the names exported.</figcaption></figure>
-<p>The warnings near the top are the challenge's two <code>sorry</code>s, as in <a class="xref" href="#s7">section 7</a>. They belong to the statements file and are expected.</p>
-<p>One line calls for a remark. <code>lake check</code> names all three standard assumptions, where <code>#print axioms</code> in <a class="xref" href="#s10">section 10</a> named two for the first theorem and none for the second. This tutorial did not establish what that line counts, and the verdict does not depend on it.</p>
-<h3 id="s15">15. Four cheats</h3>
+<p>The warnings near the top are the challenge's two <code>sorry</code>s, as in <a class="xref" href="#s9">section 9</a>. They belong to the statements file and are expected.</p>
+<p>One line calls for a remark. <code>lake check</code> names all three standard assumptions, where <code>#print axioms</code> in <a class="xref" href="#s12">section 12</a> named two for the first theorem and none for the second. This tutorial did not establish what that line counts, and the verdict does not depend on it.</p>
+<h3 id="s17">17. Four cheats</h3>
 <p>A <strong>cheat</strong>, in the control, is a solution that Lean builds without an error and that should still not count. There are four, each a variant of the honest solution, in <code>tests/judge-control/cheats/</code>.</p>
 <p><strong>A changed definition.</strong> The solution redefines what it is to start a cycle, so that it is always true. The statement then says very little, and is easy to prove.</p>
 <figure class="ik-figure is-example" id="fig-cheat-def"><div class="ik-body"><div class="ex-title">Repository: tests/judge-control/cheats/changed-definition.lean</div><pre><code class="language-lean">def startsCycle (_len _k : Nat) : Prop := True
@@ -756,7 +843,7 @@ theorem realign (m n k : Nat) :
 </code></pre>
 </div><figcaption>The proof is one line. It cites the assumption.</figcaption></figure>
 <p><strong>A missing proof.</strong> The solution leaves <code>sorry</code> where one proof should be.</p>
-<p><strong>Native evaluation.</strong> The solution closes the second statement with <code>native_decide</code>, as in <a class="xref" href="#s11">section 11</a>.</p>
+<p><strong>Native evaluation.</strong> The solution closes the second statement with <code>native_decide</code>, as in <a class="xref" href="#s13">section 13</a>.</p>
 <p>The control gives each to the judge and prints one line per case:</p>
 <figure class="ik-figure is-example" id="fig-control-run"><div class="ik-body"><div class="ex-title">The judge's control, run for this tutorial on 29 November 2026</div><pre><code class="language-text">$ sh tests/judge-control/run.sh
 Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
@@ -794,11 +881,11 @@ the judge's control passed: 1 honest solution accepted, 4 cheats refused
 'Control.lcm_3_4' depends on axioms: [Control.lcm_3_4._native.native_decide.ax_1_1]
 </code></pre>
 </div><figcaption>What each solution's two theorems rest on. Three of the four cheats show here. One does not.</figcaption></figure>
-<h3 id="s16">16. What <code>lake check</code> cannot see</h3>
-<p>Look at the changed definition in the last figure. Its first theorem rests on <code>propext</code> alone, which is a standard assumption. By the measure of <a class="xref" href="#s10">section 10</a> it is a clean proof. And it is one: a correct proof, with no borrowed assumption, of a statement about a definition that was swapped for an easier one.</p>
+<h3 id="s18">18. What <code>lake check</code> cannot see</h3>
+<p>Look at the changed definition in the last figure. Its first theorem rests on <code>propext</code> alone, which is a standard assumption. By the measure of <a class="xref" href="#s12">section 12</a> it is a clean proof. And it is one: a correct proof, with no borrowed assumption, of a statement about a definition that was swapped for an easier one.</p>
 <p>That is why the control gives this case to <code>lake comparator</code> only. <code>lake check</code> was tried on it once, in a cloud session on the pinned Lean, and accepted it. The report of CI's first run records that as its fourth finding. Nothing tells <code>lake check</code> which statements and definitions were fixed beforehand, so it has nothing to compare against.</p>
-<p>POLICY's P5 is worded to match. A proof counts only if the kernel accepts it as a proof of the accepted statement, about the accepted definitions, on the three standard assumptions and no others. Either command can check the last clause. Only <code>lake comparator</code> can check the first two, and only because the accepted statements sit in a file that the author of the proof does not get to change. That is the mechanical reason behind the one exception to pushing straight to <code>main</code> (<a class="xref" href="#s21">section 21</a>).</p>
-<h3 id="s17">17. Three more cases, run for this tutorial</h3>
+<p>POLICY's P5 is worded to match. A proof counts only if the kernel accepts it as a proof of the accepted statement, about the accepted definitions, on the three standard assumptions and no others. Either command can check the last clause. Only <code>lake comparator</code> can check the first two, and only because the accepted statements sit in a file that the author of the proof does not get to change. That is the mechanical reason behind the one exception to pushing straight to <code>main</code> (<a class="xref" href="#s23">section 23</a>).</p>
+<h3 id="s19">19. Three more cases, run for this tutorial</h3>
 <p><code>md/docs/ci.md</code> says a pass tells you nothing about a cheat that is not one of the four. Three further solutions were given to <code>lake comparator</code> while this tutorial was written, to see what a reader would otherwise have to take on faith. They are in <code>lean/cases/</code> beside this text. They are not part of the control, CI does not run them, and each was run on one machine.</p>
 <figure class="ik-figure is-example" id="fig-extra"><div class="ik-body"><div class="ex-title">Three solutions the control does not have</div><pre><code class="language-text">ok     lake comparator weakened-statement   refused: error: Challenge and solution theorem statement do not match: 'Control.realign'
 ok     lake comparator missing-theorem      refused: error: Child exited with 134
@@ -809,9 +896,9 @@ ok     lake comparator extra-lemma          accepted
 <p><strong>A weakened statement.</strong> The solution keeps the name <code>realign</code> and proves only one direction, with <code>→</code> where the statement has <code>↔</code>. The judge refuses it: the challenge's and the solution's statements of that theorem do not match. So the author of a proof cannot quietly prove less than was accepted. <code>lake check</code> was given the same solution and accepted it (<code>research/verify/extra-check.txt</code>), as it accepted the changed definition, and for the same reason.</p>
 <p><strong>A missing theorem.</strong> The solution proves the first statement and leaves the second out altogether. The command fails, so the solution does not pass. But it fails by accident and not by judgment: the step that exports the solution stops because it cannot find the theorem, and the judge's own error line says only that a child process exited with code 134. The cause is in the exporter's panic message above that line, which the figure shows indented. Someone reading the error line alone would not learn what was wrong.</p>
 <p><strong>An extra lemma.</strong> The solution proves a helper theorem that the statements file does not have, and uses it. The judge accepts. A proofs file may hold more than the statements file names. What it may not do is change what the statements file says.</p>
-<h3 id="s18">18. Running the control, and reading a run</h3>
+<h3 id="s20">20. Running the control, and reading a run</h3>
 <p>The control is one command, run from the root of the repository: <code>sh tests/judge-control/run.sh</code>.</p>
-<p>It needs <code>lake</code> from the pinned Lean on the path, and bubblewrap, so Linux. It makes five small projects, one for each solution, gives them to the two commands, prints one line per case, and fails if any case comes out other than expected. The figure in <a class="xref" href="#s15">section 15</a> is its whole output. The run for this tutorial took 6 minutes 11 seconds on a machine with two cores. <code>md/docs/ci.md</code> gives five to seven minutes on GitHub's machines, nearly all of it <code>lake check</code>.</p>
+<p>It needs <code>lake</code> from the pinned Lean on the path, and bubblewrap, so Linux. It makes five small projects, one for each solution, gives them to the two commands, prints one line per case, and fails if any case comes out other than expected. The figure in <a class="xref" href="#s17">section 17</a> is its whole output. The run for this tutorial took 6 minutes 11 seconds on a machine with two cores. <code>md/docs/ci.md</code> gives five to seven minutes on GitHub's machines, nearly all of it <code>lake check</code>.</p>
 <p><strong>CI</strong>, continuous integration, is a service that runs a check on every push. Here it is one job in <code>.github/workflows/ci.yml</code>, and the job is this command. It runs on every push to any branch. The list of runs is the repository's Actions page on GitHub, where each push is a row with a green tick or a red cross. <code>md/docs/ci.md</code> gives the reason for each choice in the workflow. The workflow file carries no comments, so the two change together.</p>
 <p>Three things to know when reading a run.</p>
 <p><strong>Go by <code>ok</code> and <code>WRONG</code>.</strong> A line that starts <code>WRONG</code> is a case that did not come out as expected, and it is followed by everything the judge printed for that case.</p>
@@ -827,34 +914,34 @@ Uses axioms: Classical.choice, propext, Quot.sound, Control.lcm_3_4._native.nati
 </div><figcaption>The line after the error is about the kernel, not the verdict. The command ends in failure, and the control goes by that.</figcaption></figure>
 <p><strong>A red run stops nothing.</strong> Changes go straight to <code>main</code>, and the run reports a few minutes later. <code>AGENTS.md</code> makes it a rule that whoever pushed reads the run and fixes a red one before doing anything else.</p>
 <p class="ik-note"><em>Try it.</em> On Linux with the pinned Lean and bubblewrap, run the command above. On a Mac, open the newest run on the Actions page and read the step named "The judge's control". <code>state.md</code> records how Lean was installed in a cloud session, where the usual installer could not reach its server.</p>
-<h3 id="s19">19. A check that has been seen to fail</h3>
+<h3 id="s21">21. A check that has been seen to fail</h3>
 <p>A <strong>control</strong>, in the sense this repository uses, is a case whose right answer is known in advance, given to a check in order to test the check. The reasoning is the first of the choices listed in <code>md/docs/ci.md</code>: a check is worth trusting only once it has been seen to fail when it should. A check that has only ever passed might be a check that cannot fail.</p>
 <p>The repository applies this twice, one level above the other.</p>
 <p>The judge's control tests the judge. Four of its five cases are things the judge must refuse, and it does.</p>
 <p>Then the job that runs the control was itself tested. A branch, <code>control/judge-fault</code>, replaces three of the control's files so that the judge's answers come out wrong in each of the three ways an answer can be wrong: a refusal where an acceptance was expected, an acceptance where a refusal was expected, and a refusal for a reason other than the expected one. The job failed on all three. Six lines said <code>WRONG</code>, the three lines that used no replaced file still said <code>ok</code>, and the run was marked failed. The branch is kept as the record and is not for merging.</p>
 <p>Both runs are written up in <code>md/tested/</code>. A <strong>tested report</strong> is one report per run of something that only a run can check: what ran, on what, what was expected, what came out, and, under the heading "Not tested yet", what the run does not show. The two reports there are the pattern for any later one.</p>
-<h3 id="s20">20. What a pass does not tell you</h3>
+<h3 id="s22">22. What a pass does not tell you</h3>
 <p>A green tick on a commit says one thing: on the pinned Lean, on that machine, the judge still accepts an honest proof and still refuses these four ways of cheating. <code>md/docs/ci.md</code> and the two reports list what it does not say.</p>
 <ul>
 <li><strong>Nothing about beatcode.</strong> There are no units, so nothing of the product is judged. From the first accepted statement, the job is also to build the units and run both commands on them.</li>
-<li><strong>Nothing about whether a statement says what its sentence says.</strong> No command can. That is the job of the blind reading (<a class="xref" href="#s22">section 22</a>).</li>
-<li><strong>Nothing about a cheat that is not one of the four.</strong> <a class="xref" href="#s17">section 17</a> tried three more, once.</li>
+<li><strong>Nothing about whether a statement says what its sentence says.</strong> No command can. That is the job of the blind reading (<a class="xref" href="#s24">section 24</a>).</li>
+<li><strong>Nothing about a cheat that is not one of the four.</strong> <a class="xref" href="#s19">section 19</a> tried three more, once.</li>
 <li><strong>Nothing about a Mac.</strong> The judge has not been tried on one.</li>
 <li><strong>Nothing is stopped.</strong> A failed run does not block a push.</li>
 <li><strong>Nothing about a later Lean.</strong> A release that changed what the judge does is what the control is there to catch, and none has been tried.</li>
 </ul>
 <p class="kicker" id="part-4">Part 4</p><h1 id="part-4-from-a-sentence-to-an-accepted-statement">From a sentence to an accepted statement</h1>
 <p>The machine half is now in view. This part is the half that no machine does, and the words POLICY uses to say how strongly a claim is held.</p>
-<h3 id="s21">21. Why sentences</h3>
+<h3 id="s23">23. Why sentences</h3>
 <p>POLICY opens with four rules about statements. Three are here, and the fourth has the next section to itself.</p>
 <p><strong>P1: only the operator accepts a statement.</strong> The reason given is that a sentence other work rests on needs an owner who can be held to it.</p>
 <p><strong>P3: what is accepted is what the statements file says, and nothing else.</strong> Agreement in a discussion accepts nothing. Neither does a commit, a plan, a book or a thread. A thread records how a sentence was reached and adds nothing to it. If what was settled in discussion and what the file says ever differ, the difference is reported to the operator and not quietly added. The reason given: otherwise there are two specifications and no way to tell which one binds.</p>
 <p><strong>P4: a statement is there because the language needs it.</strong> No claim is added in order to have something to prove. Each added sentence is one more thing the operator must read and own.</p>
 <p>Why sentences, and not Lean, and not code? Because of what the operator can own. The analysis that led to the present method says it directly: he does not read Lean or Rust, so most of what waited for his approval in those languages would be stamped and not read. A sentence he can read, question and be held to. Everything under the sentence is then checked by something other than him: the Lean by a fresh reader, once, and the proof by the judge, on every push.</p>
 <p>This is also why exactly one kind of file is kept back from the usual rule of pushing straight to <code>main</code>. A change to a statements file reaches <code>main</code> only through a pull request, and only the operator merges it. An agent opens the pull request and never merges it. The repository calls this arrangement <strong>the gate</strong>.</p>
-<p>Today the gate is a convention. <code>state.md</code> records that nothing on GitHub stops an agent from changing a statements file, and P1 says of its own enforcement: checked by nothing yet. Finding out what would make the gate more than a convention is a step in <code>next.md</code> (<a class="xref" href="#s39">section 39</a>).</p>
+<p>Today the gate is a convention. <code>state.md</code> records that nothing on GitHub stops an agent from changing a statements file, and P1 says of its own enforcement: checked by nothing yet. Finding out what would make the gate more than a convention is a step in <code>next.md</code> (<a class="xref" href="#s46">section 46</a>).</p>
 <p>Every POLICY rule ends that way, with a line that begins <strong>Checked by</strong>. It names the tool that enforces the rule, or says "review", or says "nothing yet". Reading those lines is the quickest way to see which rules a machine holds and which rest on people.</p>
-<h3 id="s22">22. The blind reading</h3>
+<h3 id="s24">24. The blind reading</h3>
 <p><strong>P2: no statement is offered for acceptance without a blind reading.</strong></p>
 <p>The problem it answers is the one no tool touches. The judge can tell whether a proof proves a Lean statement. Nothing can tell, mechanically, whether the Lean statement says what the English sentence says. A twin can be true, and provable, and still leave out something its sentence commits to.</p>
 <p>A <strong>blind reading</strong> is done by a <strong>fresh reader</strong>: an agent that took no part in writing the sentence or the Lean and shares no context with whoever did. PROCEDURE's step 3 fixes what it does, in order.</p>
@@ -867,23 +954,104 @@ Uses axioms: Classical.choice, propext, Quot.sound, Control.lcm_3_4._native.nati
 </ol>
 <p>The reading goes in the pull request. "Not same" sends the statement back to be redrafted, or the sentence back to be settled again.</p>
 <p>The reader must be fresh because an agent that wrote the sentence, or has merely seen it, shares its author's blind spots. <code>AGENTS.md</code> turns that into a rule for agents: never read blind a twin you wrote or a sentence you have seen.</p>
-<p>This is the one part of the retired doctrine with a measured result, which is why it was kept. In its only use so far, in September 2026, it read three twins and found a real difference in each. One sentence said "a next step" where the Lean said only that some later step exists. One said "not step 1", which the Lean did not state. One claimed that a name denotes a position, which no Lean text can state. The lane of no steps in <a class="xref" href="#s6">section 6</a> is a difference of the same family: something the Lean says that the sentence does not.</p>
-<h3 id="s23">23. Accepting: two sentences and a merge</h3>
+<p>This is the one part of the retired doctrine with a measured result, which is why it was kept. In its only use so far, in September 2026, it read three twins and found a real difference in each. One sentence said "a next step" where the Lean said only that some later step exists. One said "not step 1", which the Lean did not state. One claimed that a name denotes a position, which no Lean text can state. The lane of no steps in <a class="xref" href="#s8">section 8</a> is a difference of the same family: something the Lean says that the sentence does not.</p>
+<h3 id="s25">25. Three twins to read blind</h3>
+<p>This section puts its reader in the fresh reader's place. The three statements below are examples written for this tutorial. They are not units, and the sentences they were written for are held back until after the figure. Before reading past it, write down in plain words what each one says. The table at the end of <a class="xref" href="#s8">section 8</a> has every symbol needed, and <code>startsCycle len k</code> says that <code>len</code> divides <code>k</code>.</p>
+<figure class="ik-figure is-example" id="fig-twins"><div class="ik-body"><div class="ex-title">lean/Twins.lean: three statements with their sentences taken away</div><pre><code class="language-lean">theorem a : ∀ i : Nat, ∃ j : Nat, i &lt; j :=
+  fun i =&gt; ⟨i + 1, Nat.lt_succ_self i⟩
+</code></pre>
+<pre><code class="language-lean">theorem b : 13 % 12 &lt; 12 := by
+  decide
+</code></pre>
+<pre><code class="language-lean">theorem c : startsCycle 3 12 ∧ startsCycle 4 12 := by
+  unfold startsCycle
+  decide
+</code></pre>
+</div><figcaption>What follows each <code>:=</code> is its proof and can be ignored.</figcaption></figure>
+<p>These are the sentences.</p>
+<ul>
+<li><strong>a.</strong> Every step has a next step.</li>
+<li><strong>b.</strong> A step always reads an entry the lane has.</li>
+<li><strong>c.</strong> Lanes of 3 and 4 steps start a cycle together again at step 12, and not before.</li>
+</ul>
+<p>And this is what a careful reading finds.</p>
+<ul>
+<li><strong>a is not the same.</strong> The Lean says that for every <code>i</code> there is some <code>j</code> greater than it. That is a later step. "Next" means the one directly after, with nothing between. This is the first of the three differences found in September, rebuilt as an example.</li>
+<li><strong>b is not the same.</strong> The Lean is about one lane, of 12 entries, and one step, 13. The sentence says "always", and the twin binds no variable: the fifth item of the procedure's list.</li>
+<li><strong>c is not the same.</strong> The Lean says 3 divides 12 and 4 divides 12. It leaves out "again" and "not before".</li>
+</ul>
+<p>The fourth item of the procedure's list is the <strong>exclusion test</strong>: name something wrong that the sentence rules out, and see whether the Lean rules it out too. Sentence c rules out step 24, where the lanes do meet, but not for the first time. <code>lean/WrongAnswer.lean</code> writes twin c with 24 in place of 12, and then a corrected twin with 24 in place of 12:</p>
+<figure class="ik-figure is-example" id="fig-wrong-answer"><div class="ik-body"><div class="ex-title">lean/WrongAnswer.lean, and what Lean printed</div><pre><code class="language-lean">theorem c_at_24 : startsCycle 3 24 ∧ startsCycle 4 24 := by
+  unfold startsCycle
+  decide
+</code></pre>
+<pre><code class="language-lean">theorem c'_at_24 : (startsCycle 3 24 ∧ startsCycle 4 24) ∧
+    ∀ k : Nat, k &lt; 24 → 0 &lt; k → ¬ (startsCycle 3 k ∧ startsCycle 4 k) := by
+  unfold startsCycle
+  decide
+</code></pre>
+<pre><code class="language-text">$ lean md/docs/tutorial/lean/WrongAnswer.lean
+WrongAnswer.lean:29:2: error: Tactic `decide` proved that the proposition
+  (3 ∣ 24 ∧ 4 ∣ 24) ∧ ∀ (k : Nat), k &lt; 24 → 0 &lt; k → ¬(3 ∣ k ∧ 4 ∣ k)
+is false
+exit 1
+</code></pre>
+</div><figcaption>The first theorem, twin c's shape with the wrong answer in it, passes without comment. The one error is at the second theorem in the file, the corrected twin with the wrong answer in it.</figcaption></figure>
+<p>So twin c let the wrong answer through, and a twin that says "and not before" does not. These are the corrected twins:</p>
+<figure class="ik-figure is-example" id="fig-twins-fixed"><div class="ik-body"><div class="ex-title">lean/Twins.lean: twins that say what the sentences say</div><pre><code class="language-lean">theorem a' : ∀ i : Nat, i &lt; i + 1 ∧ ∀ j : Nat, i &lt; j → i + 1 ≤ j :=
+  fun i =&gt; ⟨Nat.lt_succ_self i, fun _ h =&gt; h⟩
+
+theorem b' (len i : Nat) (h : 0 &lt; len) : i % len &lt; len :=
+  Nat.mod_lt i h
+
+theorem c' : (startsCycle 3 12 ∧ startsCycle 4 12) ∧
+    ∀ k : Nat, k &lt; 12 → 0 &lt; k → ¬ (startsCycle 3 k ∧ startsCycle 4 k) := by
+  unfold startsCycle
+  decide
+</code></pre>
+</div><figcaption>a' adds that nothing lies between a step and the one after it. b' is about every lane and every step. c' adds that no earlier step past 0 is a multiple of both.</figcaption></figure>
+<p>The test works on a definition as well as on an answer. <code>lean/WrongDefinition.lean</code> takes three statements about which entry of a lane a step reads, and a wrong definition: a lane that reads its first entry at every step.</p>
+<figure class="ik-figure is-example" id="fig-wrong-definition"><div class="ik-body"><div class="ex-title">lean/WrongDefinition.lean, and what Lean printed</div><pre><code class="language-lean">/-- WRONG on purpose: every step reads entry 0. -/
+def entryAt (_len _i : Nat) : Nat := 0
+
+/-- Every step reads an entry the lane has. Still true of the wrong definition. -/
+theorem entry_exists (len i : Nat) (h : 0 &lt; len) : entryAt len i &lt; len := by
+  unfold entryAt
+  exact h
+
+/-- A lane repeats. Still true of the wrong definition. -/
+theorem lane_repeats (len i : Nat) : entryAt len (i + len) = entryAt len i := by
+  rfl
+
+/-- Step 13 of a lane of 12 entries reads entry 1. False of the wrong definition. -/
+theorem step_13_of_12 : entryAt 12 13 = 1 := by
+  decide
+</code></pre>
+<pre><code class="language-text">$ lean md/docs/tutorial/lean/WrongDefinition.lean
+WrongDefinition.lean:30:2: error: Tactic `decide` proved that the proposition
+  entryAt 12 13 = 1
+is false
+exit 1
+</code></pre>
+</div><figcaption>Two of the three statements are still true of the wrong definition, and Lean accepts them. Only the statement about one particular step refuses it.</figcaption></figure>
+<p>"The entry read is below the lane's length" and "a lane repeats" both sound like they pin the rule down. Neither rejects a lane that never moves. That is what the procedure means by an empty twin, on a small scale: a statement can be true, proved, and satisfied by something nobody meant.</p>
+<p class="ik-note"><em>Try it.</em> <code>lean md/docs/tutorial/lean/Twins.lean</code> builds. The two wrong files must fail, each with one error. Change the 24 to 36, or the wrong definition to <code>i % 5</code>, and predict what Lean will say before running it.</p>
+<h3 id="s26">26. Accepting: two sentences and a merge</h3>
 <p>Step 4 is the operator's alone. He reads the sentence and the blind reading side by side. He writes in the pull request, in two sentences of his own, what he takes the statement to mean. He merges. <strong>The merge is the acceptance.</strong></p>
 <p>Three details of that step carry weight.</p>
 <p>If what he writes and what the reader wrote differ, that is a finding, and the statement goes back to step 1. Setting the two accounts side by side is the point of writing anything.</p>
 <p>No agent writes his account, and nothing audits it. <code>AGENTS.md</code> repeats this as a rule and gives the reason: the account and the reading are evidence only while they are independent. For the same reason this tutorial holds no model account of any statement.</p>
 <p>The two sentences are themselves under test. The doctrine had a longer form, a written restatement with an eight-point audit, and it never ran. The short form is kept for the first few statements, to see whether writing it ever changes anything.</p>
 <p>A pull request thus carries the whole life of a proposed statement, and its three states are the three outcomes: open is proposed, merged by the operator is accepted, and closed without merging is rejected.</p>
-<h3 id="s24">24. Proving and comparing</h3>
+<h3 id="s27">27. Proving and comparing</h3>
 <p>After the merge the work is an agent's, and it lands on <code>main</code> without waiting. Step 5 has two halves.</p>
 <p>The proof goes in the unit's proofs file. CI must pass, which from the first unit means that the judge accepts the proof as a proof of the accepted statement.</p>
 <p>The comparison applies to a definition that computes something. Lean definitions can be compiled and run, so the same definitions the proofs are about can serve as a <strong>reference</strong>: a plain second version that is the definition of correct output. The agent adds the definition to a comparison that runs the reference and <code>bc</code> on the same inputs and reports any difference. Running two implementations on many generated inputs and comparing the results is called <strong>differential testing</strong>.</p>
 <p>One trial of this exists, as a research probe and not as a unit. An agent wrote <code>bc</code>'s keyed random number generator as 49 lines of Lean and compared the two. They agreed on all 87 of <code>bc</code>'s frozen vectors and on 100,000 generated inputs. Then a fault was seeded in <code>bc</code>. The frozen vectors and <code>bc</code>'s own 48 tests all still passed, and the comparison caught it. The analysis also states the limits of that result: the fault was one no score can reach today, and the generator is the part of <code>bc</code> easiest to match bit for bit.</p>
 <p>That probe shows what frozen outputs are and are not. A <strong>golden</strong> is a recorded output that an implementation must keep reproducing. Goldens catch a change to any case someone thought to record. A reference can catch a difference on a case nobody recorded.</p>
-<p>Step 6 is what happens when the comparison finds a difference. The agent reports one input and the two outputs. Then one of three things is true. The definition is wrong, which is a change to a statement and goes back to step 2 and to the operator. Or <code>bc</code> is wrong against its own <code>SPEC.md</code>, which is a fix in the Rust repository. Or the two differ on purpose, which is a <strong>departure</strong> that the operator rules on (<a class="xref" href="#s34">section 34</a>).</p>
+<p>Step 6 is what happens when the comparison finds a difference. The agent reports one input and the two outputs. Then one of three things is true. The definition is wrong, which is a change to a statement and goes back to step 2 and to the operator. Or <code>bc</code> is wrong against its own <code>SPEC.md</code>, which is a fix in the Rust repository. Or the two differ on purpose, which is a <strong>departure</strong> that the operator rules on (<a class="xref" href="#s40">section 40</a>).</p>
 <p>P10 states the principle underneath. A proof about one program says nothing about another. <code>bc</code> is a separate implementation, so it gets only the evidence that connects it to the definitions, and that evidence is the comparison. In the policy's words, looking alike transfers no proof.</p>
-<h3 id="s25">25. Five levels</h3>
+<h3 id="s28">28. Five levels</h3>
 <p>P7 requires every claim about a unit to say which <strong>level</strong> holds it, and never a higher one than its evidence gives.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -927,13 +1095,42 @@ Uses axioms: Classical.choice, propext, Quot.sound, Control.lcm_3_4._native.nati
 </tr>
 </tbody>
 </table></div>
-<p>The earlier parts supply an example of each of the upper three. <code>bc</code>'s goldens are examples, frozen: level 2. The probe's comparison of <code>bc</code> with a Lean reference is level 3. A statement whose proof the judge accepts is level 4. And <a class="xref" href="#s11">section 11</a> showed a claim that looks like level 4 and is not: one closed by <code>native_decide</code> is at most level 3, with the compiled code as its reference.</p>
+<p>The earlier parts supply an example of each of the upper three. <code>bc</code>'s goldens are examples, frozen: level 2. The probe's comparison of <code>bc</code> with a Lean reference is level 3. A statement whose proof the judge accepts is level 4. And <a class="xref" href="#s13">section 13</a> showed a claim that looks like level 4 and is not: one closed by <code>native_decide</code> is at most level 3, with the compiled code as its reference.</p>
 <p>Three remarks from the policy.</p>
 <p>Level 0 is the ground the others rest on and is not a goal. The aim is to raise each unit as high as it can reach, and to leave level 1 wherever possible.</p>
 <p>The reason for the scale is in its last column. Tested and proved are different promises, and the higher the level, the less the operator has to read. At level 1 he would have to read code. At level 4 he reads one rule.</p>
 <p>And P8: a unit at level 4 also keeps a test at level 2 or 3. The proof is about the definition, and something must still run the built program.</p>
-<p>The levels measure evidence and nothing else. <a class="xref" href="#s34">section 34</a> meets a second scale, of how closely a component follows a reference, and the policy is explicit that the two are different things.</p>
-<h3 id="s26">26. The trusted list</h3>
+<p>The levels measure evidence and nothing else. <a class="xref" href="#s40">section 40</a> meets a second scale, of how closely a component follows a reference, and the policy is explicit that the two are different things.</p>
+<h3 id="s29">29. One function at three levels</h3>
+<p>Levels 2, 3 and 4 can be seen side by side on one small function. <code>lean/Levels.lean</code> computes which entry of a lane a step reads, three ways. <code>plain</code> is the definition of correct. <code>quick</code> is a second way with a fault put in on purpose, which is called a <strong>seeded fault</strong>: an error planted to see whether the checks find it. <code>sound</code> is a third way with no fault. It is an example for this tutorial and not a unit.</p>
+<figure class="ik-figure is-example" id="fig-levels-code"><div class="ik-body"><div class="ex-title">lean/Levels.lean: three ways to compute one thing</div><pre><code class="language-lean">/-- The definition of correct. -/
+def plain (len i : Nat) : Nat := i % len
+
+/-- A second way to compute it, with a fault: it is right while a lane has
+cycled at most once, and wrong after that. -/
+def quick (len i : Nat) : Nat := if i &lt; len then i else i - len
+
+/-- A third way to compute it: take away as many whole lanes as fit. -/
+def sound (len i : Nat) : Nat := i - len * (i / len)
+</code></pre>
+</div><figcaption><code>quick</code> is right only while a lane has cycled at most once.</figcaption></figure>
+
+<figure class="ik-figure is-example" id="fig-levels-out"><div class="ik-body"><div class="ex-title">What Lean printed</div><pre><code class="language-text">$ lean md/docs/tutorial/lean/Levels.lean
+true
+true
+true
+some (1, 2, 0, 1)
+none
+'Lab5.sound_is_plain' depends on axioms: [propext]
+'Lab5.quick_is_not_plain' does not depend on any axioms
+exit 0
+</code></pre>
+</div><figcaption>Three lines for the examples, two for the comparison, two for the proofs.</figcaption></figure>
+<p>The first three lines are level 2. All three versions pass the eight frozen examples in the file, the faulty one included, because whoever recorded the examples tried nothing past a lane's second cycle.</p>
+<p>The next two are level 3. Run against <code>plain</code> on ten thousand generated inputs, <code>quick</code> differs, and the report names the first input on which it does: a lane of length 1, step 2, where the answer is 0 and <code>quick</code> gives 1. That is the form step 6 of the procedure asks for, one input and the two outputs. <code>sound</code> never differs.</p>
+<p>The last two are level 4. <code>sound_is_plain</code> is a rule, that <code>sound</code> and <code>plain</code> agree for every lane length and every step, with a proof. No test could establish it, since there is no end to the inputs. For <code>quick</code> no such proof can exist, and the file proves that instead.</p>
+<p>This is the probe of <a class="xref" href="#s27">section 27</a> in miniature: frozen examples that all pass, a fault they cannot see, and a second plain version that finds it on an input nobody recorded.</p>
+<h3 id="s30">30. The trusted list</h3>
 <p>P9: what is believed without a check is written down. The <strong>trusted list</strong> is level 0 made explicit:</p>
 <ul>
 <li>Lean's three standard assumptions;</li>
@@ -942,11 +1139,11 @@ Uses axioms: Classical.choice, propext, Quot.sound, Control.lcm_3_4._native.nati
 <li>the operating system and the hardware;</li>
 <li>any library that arrives without proofs;</li>
 <li>plain words in a sentence;</li>
-<li>the agreement of Lean's compiled float operations with the logical model the kernel reads (<a class="xref" href="#s32">section 32</a>).</li>
+<li>the agreement of Lean's compiled float operations with the logical model the kernel reads (<a class="xref" href="#s38">section 38</a>).</li>
 </ul>
 <p>Two entries deserve a second look. Plain words in a sentence are on the list because a sentence is made of ordinary words, and no check reaches what an ordinary word means. The blind reading narrows that gap and does not close it. And the last entry is a precise one: Lean's maintainers test that agreement, and the policy notes that it holds only while no foreign code changes the floating-point environment.</p>
 <p>The draft architecture points out that this position is ordinary. Even a formally verified C compiler keeps a base that it trusts and does not prove. What the policy adds is only that the line is written down.</p>
-<h3 id="s27">27. What is still under test</h3>
+<h3 id="s31">31. What is still under test</h3>
 <p>It would be easy to read <a class="xref" href="#part-4">Part 4</a> as a description of something that happens. It is a description of something written down. PROCEDURE names three things it is still testing:</p>
 <ul>
 <li><strong>Step 4's two sentences,</strong> kept for the first few statements to see whether they ever change anything.</li>
@@ -955,9 +1152,15 @@ Uses axioms: Classical.choice, propext, Quot.sound, Control.lcm_3_4._native.nati
 </ul>
 <p>To those a reader of POLICY can add the rules whose "Checked by" line says nothing yet: P1, P8 and P10. And the eight rules on numbers and libraries, P11 to P17 and P19, are followed and have not had the operator's ruling.</p>
 <p>None of this is hidden. Each item is in the documents in so many words. One of the operator's decisions when the doctrine was retired was that one real statement goes through the new path before any further rule is written. The first run of the procedure is therefore also its test.</p>
+<h3 id="s32">32. Where the method came from</h3>
+<p>The method of this part replaced the doctrine of <a class="xref" href="#s4">section 4</a>, and the way it was chosen explains its shape.</p>
+<p>The doctrine was retired on its record. In two months it carried one unit, over two days in September 2026, through eight attempts. The blind reading found a real difference in each of the three twins it read (<a class="xref" href="#s24">section 24</a>). The doctrine's other readings then found 55 faults over six attempts, all of them in the doctrine's own paperwork, and by the logs' account none changed a sentence or a twin. No unit was ever accepted.</p>
+<p>While the replacement was being worked out, the operator gave the rule by which it was weighed: a tool that already exists is preferred to one built here, unless the one built here shows a concrete, measurable advantage. It is now rule R33 of repo-template, for all his repositories. The analysis of 28 November 2026 went through the doctrine part by part against tools that ship with Lean and with GitHub, and ran what it proposed, each with a control: the judge of <a class="xref" href="#part-3">Part 3</a>, a page of statements in a documentation tool, and the comparison of <a class="xref" href="#s27">section 27</a>.</p>
+<p>The result is that almost nothing in the method is this repository's own. The record of a proposed statement is a pull request. The check of a proof is two commands that ship with Lean. The record of a run is CI's. Two things built here were kept. The blind reading was kept because it has a measured result and no tool does its job. The operator's two sentences were kept in a short form, as a test.</p>
+<p>The same analysis asked whether beatcode and Stratta, another of the operator's projects, should share one spec system. Its answer was that they share the frame and differ in the middle. The frame is the same in both: he accepts sentences; each sentence is tied to a formal counterpart and to a test that runs the real program; Lean's kernel is the last checker; a thing is held at one of the five levels; and a session starts from <code>state.md</code> and <code>next.md</code>. The middle differs because the rules are of different kinds. Stratta's rules are about what may follow what, and a model of sequences suits them. beatcode's are definitions and equalities about numbers, and Lean suits those.</p>
 <p class="kicker" id="part-5">Part 5</p><h1 id="part-5-the-model-and-its-numbers">The model and its numbers</h1>
-<p>Nothing in this part is accepted. It is the subject matter that the first units would define, as the plans and the policy describe it. It contains no Lean, because drafting a statement is step 2 of a procedure that has not begun.</p>
-<h3 id="s28">28. One sample frame at a time</h3>
+<p>Nothing in this part is accepted. It is the subject matter that the first units would define, as the plans and the policy describe it. It drafts no statement, because drafting one is step 2 of a procedure that has not begun. The Lean it shows is scratch about numbers, in the manner of the research spikes, with no sentence attached.</p>
+<h3 id="s33">33. One sample frame at a time</h3>
 <p>Digital audio is a stream of numbers. The <strong>sample rate</strong> is how many of them there are per second of sound. The book's examples are 44,100 and 48,000.</p>
 <p>The repository builds on one particular model of how such a stream is computed. Its source is a book, Wakefield and Taylor's <em>Generating Sound &amp; Organizing Time</em>, and the software the book teaches: <strong>gen~</strong>, a part of the music environment Max in which a program is drawn as boxes joined by cords and runs one sample at a time. The README states the model in four sentences. A <strong>patch</strong> is a wiring diagram with no loops. Every sample frame, the whole diagram is evaluated once. A value crosses from one sample frame to the next only through an explicit memory operator. Every value is one kind of number.</p>
 <p>The <strong>sample frame</strong> is the first thing to be defined, and the one sentence proposed so far is its definition:</p>
@@ -968,7 +1171,7 @@ Uses axioms: Classical.choice, propext, Quot.sound, Control.lcm_3_4._native.nati
 <p>The core-units plan records what the sentence leaves out on purpose: a frame index, a numbering convention, a fixed sample rate, a numeric representation, a sequencer, any signal operator. Each would be a further commitment. It also records that the book uses the term in three more senses that the sentence does not carry: a division of time with a rate, a count of elapsed frames, and a relation between one frame and the next. Whether those are separate terms is part of what the first step of <code>next.md</code> settles.</p>
 <p>The plan carries one warning from the retired process. An earlier draft stood a step on the natural numbers. That is not to be reused for the sample frame without first establishing what it expresses, because facts about the natural numbers do not say what a sample frame is.</p>
 <p>And <code>md/docs/references.md</code> carries a caution about the software. "Every operator updates every sample frame" describes the model. In gen~ as it runs, arithmetic that involves only parameters is evaluated less often. The statements are about the model.</p>
-<h3 id="s29">29. Signals, history and feedback</h3>
+<h3 id="s34">34. Signals, history and feedback</h3>
 <p>The core-units plan lists the candidates that follow the sample frame, in the order of the book's first chapter. All are proposed. The plan says of itself that it governs nothing: it lists and sequences, and each unit's sentences are settled with the operator.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -1019,17 +1222,65 @@ Uses axioms: Classical.choice, propext, Quot.sound, Control.lcm_3_4._native.nati
 <p>A <strong>signal operator</strong>, here, is a box in a patch, such as an adder or a wrap. The word operator alone, in this tutorial as in the governing documents, is the person.</p>
 <p>History is the hinge of the model. Within one sample frame a patch is <strong>loop-free</strong>: no value depends on itself. History is the only path by which a value reaches the next frame, and so it is what makes <strong>feedback</strong> possible, where an output becomes a later input. The book describes many other operators as a history plus arithmetic or logic, and builds the ramp of the next section from a history, an addition and a wrap. So the memory of a patch is all in named places.</p>
 <p>The plan's first decision is to take one unit at a time, in the book's order, and to start a unit only after the units it depends on are accepted. <code>AGENTS.md</code> carries that as a rule and adds its companion: claim no level without the evidence that level needs.</p>
-<h3 id="s30">30. The ramp</h3>
+<h3 id="s35">35. The ramp</h3>
 <p>A <strong>ramp</strong> is a signal that rises steadily from 0 toward 1 and then starts again. A <strong>phasor</strong> is the signal operator that makes one. In the candidate definition it advances each sample frame by the frequency divided by the sample rate, so a phasor at 4 Hz completes four ramps a second.</p>
 <p>The ramp matters because of what the book proposes to build from it. Its first chapter calls ramps "a universal primitive of repeating change", and recommends them over periodic triggers for timing. A <strong>trigger</strong> is a signal that is zero except for a single sample frame, and a stream of periodic triggers is the usual clock. The pages admitted state the recommendation and leave its reasons to the next chapter, which is outside what is admitted.</p>
 <p>The draft architecture's first decision takes that direction all the way: timing is to be built from ramps, inside the provable core. A beat is a ramp. A subdivision is several shorter ramps made from one longer one. Swing is a ramp reshaped so that the second of each pair of steps starts late. Polymeter is several ramps of different lengths running side by side, which is beatcode's rule that each lane cycles at its own length, restated as signals. The alternative it names is to keep timing as arithmetic on events, above the signal processing, as <code>bc</code> does. That would leave time outside the provable core, with two models of time to reconcile.</p>
-<p>All of that is proposed, and a research analysis measured how much of it the admitted pages support. Its answer: the first chapter grounds the core operators well and the musical layer hardly at all. Swing, polymeter, subdivision and automation are not in the pages held. Until the operator widens what is admitted, those would be recorded as beatcode's own definitions and not the book's (<a class="xref" href="#s34">section 34</a>).</p>
+<p>All of that is proposed, and a research analysis measured how much of it the admitted pages support. Its answer: the first chapter grounds the core operators well and the musical layer hardly at all. Swing, polymeter, subdivision and automation are not in the pages held. Until the operator widens what is admitted, those would be recorded as beatcode's own definitions and not the book's (<a class="xref" href="#s40">section 40</a>).</p>
 <p>Even the phasor carries choices that someone must make and name. One is whether its first frame outputs 0 or the first increment: an analysis found that code exported from gen~, and the Faust language, both output after incrementing. Another is whether its range ever includes 1. The plan asks that the statement name such a choice as a choice.</p>
-<h3 id="s31">31. Counting is exact</h3>
+<h3 id="s36">36. Counting is exact</h3>
 <p><strong>P11: counting is exact.</strong> A count of sample frames, a step or an index is an integer, and a float never stands for one. The reasons given are that exact arithmetic can be proved in full, and that a rounded count is a wrong count.</p>
 <p>The time-from-ramps plan proposes to carry this into the ramps themselves. A ramp used for timing would keep its position as an exact fraction and its frame count as an integer, so that the moment it wraps, and hence the time of every event, is exact. A ramp used for sound would be a separate definition in floats, proved to agree with the exact one within a stated bound. The plan says that whether an exact fraction is admissible is settled with its first statement, and the book-grounding analysis notes that the split is beatcode's and not the book's.</p>
 <p>The case against taking time from floats was measured in one of the research spikes: a ramp accumulated in 32-bit floats drifted by up to 683 sample frames over 60 seconds.</p>
-<h3 id="s32">32. Floats: what the kernel can read</h3>
+<p>The cause can be seen in one sum. <code>lean/Numbers.lean</code> adds ten tenths twice: as exact fractions, in Lean's type <code>Rat</code>, and as floats.</p>
+<figure class="ik-figure is-example" id="fig-numbers"><div class="ik-body"><div class="ex-title">lean/Numbers.lean, and what Lean printed</div><pre><code class="language-lean">def tenTenthsExact : Rat := 1/10 + 1/10 + 1/10 + 1/10 + 1/10 + 1/10 + 1/10 + 1/10 + 1/10 + 1/10
+
+-- Ten tenths, as floats.
+def tenTenthsFloat : Float := 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1
+</code></pre>
+<pre><code class="language-text">$ lean md/docs/tutorial/lean/Numbers.lean
+1
+true
+1.000000
+false
+4607182418800017407
+4607182418800017408
+2.000000
+'Lab4.exact_is_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lab4.float_is_not_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lab4.sqrt_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+</code></pre>
+</div><figcaption>In order: ten exact tenths; whether they equal 1; ten float tenths as printed; whether they equal 1; the float's bits as a whole number; the bits of 1; the floor of 2.5; and what three proofs in the file rest on.</figcaption></figure>
+<p>Ten exact tenths are 1. Ten float tenths print as <code>1.000000</code> and are not 1: the comparison says <code>false</code>, and the two bit patterns differ by one in the last place. The printed form hides it. The file also proves both facts, and the last three lines say what those proofs rest on. That the kernel can prove a fact about floats at all is the subject of <a class="xref" href="#s38">section 38</a>.</p>
+<h3 id="s37">37. Which frame an event lands on</h3>
+<p>An <strong>onset</strong> is the exact time at which a hit is meant to sound. An onset rarely falls exactly on a sample frame. The <strong>frame rule</strong> says which frame it is given to, and the two natural rules differ. <code>bc</code> gives an event to the frame that contains its onset: it multiplies the time by the sample rate and drops the fraction. A trigger made from a ramp fires on the first frame at or after the onset, because that is the first frame on which the ramp is seen to have wrapped.</p>
+<p><code>lean/Ramp.lean</code> shows the difference in exact arithmetic. It steps a beat ramp frame by frame, lists the frames on which it wraps, and prints beside them the frames <code>bc</code>'s rule gives. It is scratch in the manner of the research spikes: not a unit, with no statement attached.</p>
+<figure class="ik-figure is-example" id="fig-ramp-code"><div class="ik-body"><div class="ex-title">lean/Ramp.lean: a ramp in whole numbers</div><pre><code class="language-lean">def wrapFrames (num den frames : Nat) : List Nat := Id.run do
+  let mut acc := 0
+  let mut out := []
+  for frame in [1:frames + 1] do
+    acc := acc + num
+    if acc ≥ den then
+      acc := acc - den
+      out := frame :: out
+  return out.reverse
+</code></pre>
+</div><figcaption>The ramp's position is the whole number <code>acc</code> over a fixed denominator <code>den</code>, as <a class="xref" href="#s36">section 36</a> proposes for a timing ramp. Nothing is rounded.</figcaption></figure>
+
+<figure class="ik-figure is-example" id="fig-ramp-out"><div class="ik-body"><div class="ex-title">What Lean printed</div><pre><code class="language-text">$ lean md/docs/tutorial/lean/Ramp.lean
+[26460, 52920, 79380, 105840]
+[26460, 52920, 79380, 105840]
+[30069, 60137, 90205, 120273]
+[30068, 60136, 90204, 120272]
+[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1]
+exit 0
+</code></pre>
+</div><figcaption>The first two lists: at 100 beats a minute the ramp's wraps and <code>bc</code>'s rule agree. The next two: at 88 they differ by one frame. The last: the difference for each of the first twelve beats.</figcaption></figure>
+<p>At 100 beats a minute and 44,100 frames a second a beat is exactly 26,460 frames, every onset falls on a frame, and the two rules agree. At 88 a beat is 30,068 and two elevenths frames, and the ramp's trigger lands one frame after <code>bc</code>'s for ten beats out of every eleven. The research spike that measured real renders found the same: one frame later for most events.</p>
+<p>Neither rule is wrong. They are a choice, and the draft architecture keeps the choice apart from the theorems: statements about time are made about exact times, and the frame rule is a separate decision about which frame an exact time maps to. It is one of the two departures <a class="xref" href="#s45">section 45</a> names.</p>
+<p>Two things the file does not settle. It numbers frames from 0 because a program must, and that numbering is itself one of the things the sample frame's sentence leaves out (<a class="xref" href="#s33">section 33</a>). And <code>bc</code> applies its rule to the performed time after rounding it to a millionth of a second, which the file does not model.</p>
+<h3 id="s38">38. Floats: what the kernel can read</h3>
 <p>Sound itself is not exact. Signals are floating-point numbers, and P12 fixes which: a <strong>float</strong> is Lean's 64-bit <code>Float</code>, used only through the operations its logical model defines.</p>
 <p>The <strong>logical model</strong> is the important idea. Lean defines its basic float operations as ordinary definitions, written out in terms the kernel can read, and swaps in the processor's own operations only when the program is compiled. So a fact about float arithmetic, down to the last bit, can be a theorem that the kernel checks, with no computation taken on trust. That is what makes it conceivable to prove that a renderer gives identical bytes on every machine, which is <code>bc</code>'s central promise.</p>
 <p>The model covers some operations and not others, and the line between them runs through the middle of audio programming.</p>
@@ -1055,6 +1306,18 @@ Uses axioms: Classical.choice, propext, Quot.sound, Control.lcm_3_4._native.nati
 </tbody>
 </table></div>
 <p>An opaque operation is one declared with no definition the kernel can open. The policy's reason for leaving them out is that they are the ones whose results differ between machines. Hence <strong>P13: no definition calls the platform's math library.</strong> A function the model does not define, such as sine or floor, is built here from the operations it does define.</p>
+<p>The line can be seen from both sides. <code>lean/Numbers.lean</code> runs <code>Float.floor 2.5</code>, and the figure in <a class="xref" href="#s36">section 36</a> shows the answer, 2. <code>lean/FloorRefused.lean</code> asks the kernel to check that same fact:</p>
+<figure class="ik-figure is-example" id="fig-floor"><div class="ik-body"><div class="ex-title">lean/FloorRefused.lean, and the start of what Lean printed</div><pre><code class="language-lean">theorem floor_of_two_and_a_half : Float.floor 2.5 = 2.0 := by
+  decide +kernel
+</code></pre>
+<pre><code class="language-text">$ lean md/docs/tutorial/lean/FloorRefused.lean
+FloorRefused.lean:13:2: error: Tactic `decide` failed to reduce
+  @decide (Float.floor 2.5 = 2.0) (instDecidableEqFloat (Float.floor 2.5) 2.0)
+to `true` or `false`.
+
+Reduction got stuck at
+</code></pre>
+</div><figcaption>Running floor works. Checking a fact about it does not: the kernel has a name with nothing behind it.</figcaption></figure>
 <p>The float-model analysis found out what that costs, on the pinned Lean and on every release it read, up to 4.37.0-rc1.</p>
 <ul>
 <li><strong>Waiting is not a plan.</strong> Floor, ceiling and rounding are opaque on every release read.</li>
@@ -1062,16 +1325,16 @@ Uses axioms: Classical.choice, propext, Quot.sound, Control.lcm_3_4._native.nati
 <li><strong>The obvious bound on wrap is false.</strong> Wrap folds a number into a range, and the textbook claim is that the result is at least the low bound and strictly below the high one. The analysis proved in the kernel a case where the result equals the high bound exactly. So before the wrap statement is drafted, the operator decides which bound it claims.</li>
 </ul>
 <p>The last finding is a small picture of the method. A sentence that says "always" was about to be written down, and it was false. The counterexample is itself a theorem the kernel checked: one particular tiny negative input for which wrap returns the high bound.</p>
-<p>The float entry on the trusted list (<a class="xref" href="#s26">section 26</a>) belongs here. The kernel reasons about the model. The compiled program runs the processor's operations. That the two agree is tested by Lean's maintainers and believed here.</p>
-<h3 id="s33">33. The pin</h3>
+<p>The float entry on the trusted list (<a class="xref" href="#s30">section 30</a>) belongs here. The kernel reasons about the model. The compiled program runs the processor's operations. That the two agree is tested by Lean's maintainers and believed here.</p>
+<h3 id="s39">39. The pin</h3>
 <p><strong>P14: the Lean version in <code>lean-toolchain</code> is part of every result.</strong> A result on another version is another result. Changing the <strong>pin</strong> is its own commit, which says what was run again. The reason given: a new Lean changes what the kernel reads.</p>
 <p>The pin has moved once. It was 4.34.1, and it went to 4.35.0 on 28 November 2026 because the judge exists only from that version. The float-model spike had recommended staying on 4.34.1, weighing floats alone, so it was run again on 4.35.0, and its results came out the same. That second run is the record P14 asks for. The other six spikes ran on 4.34.1 and have not been run again, and <code>state.md</code> says so.</p>
 <p>The move brought one new operation into the model: <strong>fused multiply-add</strong>, which multiplies and adds with a single rounding where doing the two separately rounds twice. The second run proved in the kernel that the two give different results on a particular input. P12 as written allows any modeled operation, so it now allows this one, and a definition that used it would not match a reference that did not. Whether it may be used belongs with the operator's ruling on P12.</p>
 <p><code>AGENTS.md</code> carries a rule that came from an earlier mistake: a claim about what the pinned Lean can or cannot do cites that version's documentation or a run on it. The float analysis shows why a run outranks even the documentation. Three comments in Lean's own source said that certain float comparisons do not reduce in the kernel. On the version tested, they did.</p>
-<h3 id="s34">34. References, and four ways to match one</h3>
-<p>In POLICY's last section a reference is a book, a program or documentation that a component draws on. That is wider than the sense of <a class="xref" href="#s24">section 24</a>, and it takes in the book and gen~. The five rules of that section keep references in their place.</p>
+<h3 id="s40">40. References, and four ways to match one</h3>
+<p>In POLICY's last section a reference is a book, a program or documentation that a component draws on. That is wider than the sense of <a class="xref" href="#s27">section 27</a>, and it takes in the book and gen~. The five rules of that section keep references in their place.</p>
 <p><strong>P18: a reference grounds a statement and never adds to it.</strong> The accepted statements say in full what is correct. A reference supplies where an idea came from and something to compare against.</p>
-<p><strong>P22: only material inside the reference boundary is used.</strong> The <strong>reference boundary</strong> is the list, in <code>md/docs/references.md</code>, of exactly what is admitted: for the book, Chapter 1, printed pages 2 to 18; for gen~, a named set of documentation pages. Missing chapters are not inferred. More enters when the work needs it and the operator has discussed it. This is why <a class="xref" href="#s30">section 30</a> could say precisely what the book does and does not support.</p>
+<p><strong>P22: only material inside the reference boundary is used.</strong> The <strong>reference boundary</strong> is the list, in <code>md/docs/references.md</code>, of exactly what is admitted: for the book, Chapter 1, printed pages 2 to 18; for gen~, a named set of documentation pages. Missing chapters are not inferred. More enters when the work needs it and the operator has discussed it. This is why <a class="xref" href="#s35">section 35</a> could say precisely what the book does and does not support.</p>
 <p><strong>P19: a reference implementation is tested and trusted, never proved.</strong> Agreement with gen~, or with any other program, is evidence at level 3 at most.</p>
 <p><strong>P20: a component that draws on a reference says which relation it keeps with it.</strong> There are four.</p>
 <div class="table-wrap"><table>
@@ -1103,7 +1366,7 @@ Uses axioms: Classical.choice, propext, Quot.sound, Control.lcm_3_4._native.nati
 <p>The policy adds two cautions. Closer is not automatically better. And none of these is a level of evidence: the <strong>relation</strong> says in what respect a component matches, and the level says how that is known. The proposed sample-frame sentence, for instance, keeps a conceptual relation to one page of the book. Its wording is this repository's, not a quotation, and since it has no Lean statement there is nothing to compare by running.</p>
 <p><strong>P21: a deliberate departure from a reference is stated with its reason before the statement is accepted.</strong> A departure is a place where beatcode chooses to differ. A difference nobody expected is another matter: it is investigated, not tolerated in silence. The book-grounding analysis lists several departures waiting to be recorded. One is noise keyed by a seed so that it repeats, where the book's noise is a fresh value every frame.</p>
 <p><code>md/docs/references.md</code> also says what a comparison with a reference must record, down to the sample rate and the seeds. One line of it reaches well beyond audio: a comparison that was planned and not run is not a result.</p>
-<h3 id="s35">35. Libraries</h3>
+<h3 id="s41">41. Libraries</h3>
 <p>A Lean <strong>library</strong> is other people's definitions and theorems, brought into a project. Three rules cover them.</p>
 <p><strong>P15.</strong> A library that arrives without proofs goes on the trusted list. One that arrives with proofs adds nothing to it, because Lean checks those proofs when it builds the library.</p>
 <p><strong>P16.</strong> A library is pinned by name, version and the hash of what was fetched.</p>
@@ -1117,7 +1380,7 @@ fun m n =&gt; m * n / m.gcd n
 <p>The control is not a unit, so P17 does not apply to it. For a unit, a declaration like that is what a fresh reader would be given.</p>
 <p class="kicker" id="part-6">Part 6</p><h1 id="part-6-the-direction-and-what-is-next">The direction, and what is next</h1>
 <p>Everything so far is either in force or under test. This part is about what is neither: a direction on paper, and the ordered list of steps toward it.</p>
-<h3 id="s36">36. A draft and four plans</h3>
+<h3 id="s42">42. A draft and four plans</h3>
 <p><code>md/governance/ARCHITECTURE.md</code> begins, under its status line, with the words "Advisory, not adopted." It records a direction, specifies nothing and accepts nothing, and where it touches POLICY, POLICY wins. Its ten decisions, D1 to D10, are all proposed. Whether to adopt it, reword it or drop it is the operator's, and is a step in <code>next.md</code>.</p>
 <p>A <strong>plan</strong> orders work toward that direction. There are four in <code>md/plans/</code>.</p>
 <div class="table-wrap"><table>
@@ -1153,7 +1416,7 @@ fun m n =&gt; m * n / m.gcd n
 </table></div>
 <p>A <strong>spike</strong> is a short investigation that ends in a finding. Each spike's finding is an <strong>analysis</strong> in <code>md/analysis/</code>: a dated record of what was read, what was run, what it showed and what its author recommends. An analysis is not updated afterwards except to fix an error. By that folder's own rules it informs decisions, governs nothing, and is not evidence for any unit.</p>
 <p><code>AGENTS.md</code> gives plans the same standing in one line: a plan governs nothing. An order, a threshold or a rule written in a plan is its drafter's suggestion until the operator decides it. A reader will find the plans written with numbered decisions of their own. The numbers are for citing, as in "core-units D1", and are not a sign that anything was decided.</p>
-<h3 id="s37">37. Layers and two intermediate forms</h3>
+<h3 id="s43">43. Layers and two intermediate forms</h3>
 <p>The draft architecture divides beatcode into five layers.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -1166,7 +1429,7 @@ fun m n =&gt; m * n / m.gcd n
 <tbody>
 <tr>
 <td>A, the core</td>
-<td>the candidates of <a class="xref" href="#s29">section 29</a>: sample frame, signal, history, wrap, phasor and the rest</td>
+<td>the candidates of <a class="xref" href="#s34">section 34</a>: sample frame, signal, history, wrap, phasor and the rest</td>
 <td>Lean, proved</td>
 </tr>
 <tr>
@@ -1191,7 +1454,7 @@ fun m n =&gt; m * n / m.gcd n
 </tr>
 </tbody>
 </table></div>
-<p>Between the score and the outputs it proposes two <strong>intermediate forms</strong>: descriptions of the music that one stage hands to the next as data. The <strong>Signal IR</strong> is a patch as data, the loop-free diagram of <a class="xref" href="#s28">section 28</a>, and it is the patch-as-data candidate of the core-units plan. Outputs that compute sound sample by sample would read it. The <strong>Event IR</strong> is a list of notes, triggers and automation at exact times. Outputs that make their own sound, such as Ableton Live or a MIDI file, would read that.</p>
+<p>Between the score and the outputs it proposes two <strong>intermediate forms</strong>: descriptions of the music that one stage hands to the next as data. The <strong>Signal IR</strong> is a patch as data, the loop-free diagram of <a class="xref" href="#s33">section 33</a>, and it is the patch-as-data candidate of the core-units plan. Outputs that compute sound sample by sample would read it. The <strong>Event IR</strong> is a list of notes, triggers and automation at exact times. Outputs that make their own sound, such as Ableton Live or a MIDI file, would read that.</p>
 <figure class="ik-figure is-diagram" id="fig-flow"><div class="ik-body"><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 408" role="img" aria-labelledby="flow-title">
   <title id="flow-title">The flow the draft architecture proposes, from top to bottom. A score in text is parsed into a Score of voices, lanes and sections, which is layer C. The Score is elaborated into the Signal IR, a loop-free patch as data, evaluated once per sample frame, with memory only through history; these are layers A and B. From the Signal IR two paths lead down. On the left, sample-level targets read it directly: the bc renderer in Rust, which exists today, and Web Audio, Max with gen~ and RNBO, and Faust. On the right, discretization turns each wrap of a ramp into an event at an exact time, giving the Event IR of notes, triggers and automation, which event targets read: Ableton Live, MIDI, and bc&#x27;s event list. All of it is proposed, and none of it is built.</title>
   <defs><marker id="flow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-2)"/></marker><marker id="flow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker><marker id="flow-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--good)"/></marker><marker id="flow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--bad)"/></marker><marker id="flow-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--warm)"/></marker></defs>
@@ -1259,13 +1522,129 @@ fun m n =&gt; m * n / m.gcd n
 </tr>
 </tbody>
 </table></div>
-<h3 id="s38">38. <code>bc</code> and the core</h3>
+<h3 id="s44">44. Five targets and seven spikes</h3>
+<p>The draft architecture and the targets plan say this much about each target. All of it is proposed.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>target</th>
+<th>reads</th>
+<th>what the draft and the research say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>terminal and WAV: <code>bc</code></td>
+<td>the Signal IR, or its own pipeline</td>
+<td>It exists. Its behaviour is fixed by its spec and goldens.</td>
+</tr>
+<tr>
+<td>Web Audio</td>
+<td>Signal IR</td>
+<td>Custom audio code in a browser is called for 128 frames at a time, and inside that call code can step one frame at a time. Its samples are 32-bit, so clocks stay in 64-bit or come from a whole-number frame count.</td>
+</tr>
+<tr>
+<td>Max: gen~ and RNBO</td>
+<td>Signal IR</td>
+<td>The closest target to the core, which is modelled on it, and the natural place for comparisons with a reference.</td>
+</tr>
+<tr>
+<td>Ableton Live</td>
+<td>Event IR</td>
+<td>Live makes its own sound, so it gets notes, through a bridge in another repository. Automation and grooves have no tested path, and the bridge as it now stands has never been loaded in Live.</td>
+</tr>
+<tr>
+<td>a MIDI file</td>
+<td>Event IR</td>
+<td>Exact beat times rounded to the file's resolution: a declared approximation.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The declaration of <a class="xref" href="#s43">section 43</a> has a name, the <strong>capability declaration</strong>, and the plan proposes that a compiler warn on "approximately" and refuse on "not at all" unless told to drop the feature.</p>
+<p>Two existing tools could do much of a target's work. Faust is an open-source language for signal processing that compiles to many others. RNBO is Cycling '74's tool for exporting patches to the web, to C++ and to plugins. Both share the book's model. The draft's decision is that they are targets and not foundations: neither compiler is proved, so what they produce is evidence at level 3 against the Lean definitions. In the draft's words they add reach, not proof.</p>
+<p>The seven spikes of <a class="xref" href="#s42">section 42</a> tested the draft's assumptions. Their answers, from <code>md/analysis/README.md</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>spike</th>
+<th>short answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. The float model</td>
+<td><a class="xref" href="#s38">section 38</a>.</td>
+</tr>
+<tr>
+<td>2. Can Lean run audio?</td>
+<td>Compiled Lean renders a ramp and a sine table about 2,400 times faster than real time, and 64 voices 41 times faster. Fast enough to be the offline reference.</td>
+</tr>
+<tr>
+<td>3. Proved float libraries</td>
+<td>Adopt none now (<a class="xref" href="#s41">section 41</a>).</td>
+</tr>
+<tr>
+<td>4. What the book grounds</td>
+<td>The first chapter grounds the core well and the musical layer hardly at all (<a class="xref" href="#s35">section 35</a>).</td>
+</tr>
+<tr>
+<td>5. Faust as a printer for the Signal IR</td>
+<td>Printing a patch as Faust is mechanical. Use 64-bit numbers. The frame rules differ (<a class="xref" href="#s37">section 37</a>).</td>
+</tr>
+<tr>
+<td>6. gen~ and RNBO as a reference</td>
+<td>Code exported from gen~ runs without Max and may serve as a test reference. Its phasor outputs after incrementing.</td>
+</tr>
+<tr>
+<td>7. What Live accepts</td>
+<td>Notes and clips are verified in Live. Automation, grooves and tempo changes are handled nowhere.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two pieces of that research need the operator's own machine and are steps in <code>next.md</code>: five small gen~ patches to export from Max, and two tests in Live, of which one decides whether swing can be exact there.</p>
+<h3 id="s45">45. <code>bc</code> and the core</h3>
 <p>The relation between the two repositories is the part of the design most easily misread, so it has a section to itself.</p>
 <p>There are two bodies of prose, and they do different jobs. In the Rust repository, <code>SPEC.md</code> and the goldens fix what the program <code>bc</code> does, byte for byte. In this repository, the accepted statements will fix what the language means. <code>AGENTS.md</code> puts the boundary as a working rule: <code>bc</code>'s contract is its <code>SPEC.md</code> and its goldens, and nothing here changes them.</p>
-<p>When a comparison finds the two apart, step 6 of the procedure applies (<a class="xref" href="#s24">section 24</a>). A difference on purpose is written down as a departure for the operator to rule on. The architecture already names two that are coming. One is what swing does to an event that is not on the grid: <code>bc</code> leaves it alone, and a ramp reshaped for swing moves everything inside the pair. The other is which sample frame an event lands on: <code>bc</code> cuts the exact time down to a whole frame, while a trigger from a ramp fires on the first frame at or after the exact time, which is one frame later for most events.</p>
+<p><code>SPEC.md</code> sorts <code>bc</code>'s outputs into three classes by how exactly they are fixed, and the first is the one a comparison with Lean can reach bit for bit.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>class</th>
+<th>what</th>
+<th>the promise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>the event list, the random numbers, what the parser accepts</td>
+<td>the same bytes as the goldens, on any platform</td>
+</tr>
+<tr>
+<td>B</td>
+<td>the audio of an older reference kit</td>
+<td>recorded on one machine, not expected to match</td>
+</tr>
+<tr>
+<td>C</td>
+<td>this implementation's own audio</td>
+<td>identical across machines</td>
+</tr>
+</tbody>
+</table></div>
+<p>With two repositories and many kinds of document, "which one is right when two disagree" has one answer.</p>
+<ol>
+<li>The accepted statements govern what the language means.</li>
+<li>The Lean under each sentence answers to its sentence, through the blind reading. Proofs answer to the Lean statements, through the judge.</li>
+<li><code>SPEC.md</code> and the goldens govern what <code>bc</code> does. Between those two the goldens win: their own README says the implementation conforms to them, not the other way around.</li>
+<li>Where a statement and <code>SPEC.md</code> disagree, neither wins silently. <code>bc</code> keeps following its spec, the core keeps following its statement, and the difference goes to the operator.</li>
+<li>Tests and comparisons are evidence. They are never a source of what should happen.</li>
+<li>The draft architecture, the plans, the analyses, the book, the threads and this tutorial govern nothing.</li>
+</ol>
+<p>When a comparison finds the two apart, step 6 of the procedure applies (<a class="xref" href="#s27">section 27</a>). A difference on purpose is written down as a departure for the operator to rule on. The architecture already names two that are coming. One is what swing does to an event that is not on the grid: <code>bc</code> leaves it alone, and a ramp reshaped for swing moves everything inside the pair. The other is which sample frame an event lands on: <code>bc</code> cuts the exact time down to a whole frame, while a trigger from a ramp fires on the first frame at or after the exact time, which is one frame later for most events (<a class="xref" href="#s37">section 37</a>).</p>
 <p>Two of the architecture's proposed decisions say how the pair would work together. D6: Lean is the specification and the reference, and <code>bc</code> stays the engine. A research spike measured, on Lean 4.34.1, that compiled Lean renders one voice of a ramp and a sine table at about 2,400 times real time, which is fast enough to be the offline reference in comparisons. D8: how <code>bc</code> is tied to the core is open. Differential testing gives level 3. Generating the Rust from the Lean, or proving the Rust against it, would aim at level 4. The choice waits until a unit exists to compare against.</p>
 <p>One early theorem is proposed to tie the two together: that swing built from a ramp gives the same onset as <code>bc</code>'s swing for every event on the grid, at every tempo, subdivision and amount.</p>
-<h3 id="s39">39. <code>next.md</code>, step by step</h3>
+<h3 id="s46">46. <code>next.md</code>, step by step</h3>
 <p><code>next.md</code> is the ordered list of what is next, and nothing else. Each step is marked with whose it is. A step marked <code>(operator)</code> waits for him. A step marked <code>(agent)</code> is done by an agent without asking. A step marked <code>(agent, blocked on operator)</code> is an agent's once something of the operator's is done. Work that is not a step in the list is discussed with the operator before it is started.</p>
 <p>The step numbers below are looked up in <code>next.md</code> when these pages are built, so they follow the file when a step is added or moved.</p>
 <div class="table-wrap"><table>
@@ -1282,299 +1661,333 @@ fun m n =&gt; m * n / m.gcd n
 <td>1</td>
 <td>operator, with agent</td>
 <td>Settle the sample frame's Lean statement, then take it through the procedure. It is the procedure's first run, and it settles where a unit's files go. The agent brings the sentence, what it leaves out, and candidate Lean statements to choose between.</td>
-<td><a class="xref" href="#part-2">Part 2</a>, <a class="xref" href="#part-4">Part 4</a>, <a class="xref" href="#s28">section 28</a></td>
+<td><a class="xref" href="#part-2">Part 2</a>, <a class="xref" href="#part-4">Part 4</a>, <a class="xref" href="#s33">section 33</a></td>
 </tr>
 <tr>
 <td>2</td>
 <td>agent</td>
 <td>Find out what would make the gate of P1 more than a convention, and file the options as an analysis for the operator to choose from.</td>
-<td><a class="xref" href="#s16">section 16</a>, <a class="xref" href="#s21">section 21</a></td>
+<td><a class="xref" href="#s18">section 18</a>, <a class="xref" href="#s23">section 23</a></td>
 </tr>
 <tr>
 <td>3</td>
 <td>operator</td>
 <td>Rule on P11 to P17 and P19: keep, reword or strike each. Say whether the gen~ tutorials stay inside the reference boundary.</td>
-<td><a class="xref" href="#s31">section 31</a>, <a class="xref" href="#s32">section 32</a>, <a class="xref" href="#s33">section 33</a>, <a class="xref" href="#s34">section 34</a>, <a class="xref" href="#s35">section 35</a></td>
+<td><a class="xref" href="#s36">section 36</a>, <a class="xref" href="#s38">section 38</a>, <a class="xref" href="#s39">section 39</a>, <a class="xref" href="#s40">section 40</a>, <a class="xref" href="#s41">section 41</a></td>
 </tr>
 <tr>
 <td>4</td>
 <td>operator</td>
 <td>Read the draft architecture and the analyses, then adopt it, reword it or drop it.</td>
-<td><a class="xref" href="#s36">section 36</a>, <a class="xref" href="#s37">section 37</a>, <a class="xref" href="#s38">section 38</a></td>
+<td><a class="xref" href="#s42">section 42</a>, <a class="xref" href="#s43">section 43</a>, <a class="xref" href="#s45">section 45</a></td>
 </tr>
 <tr>
 <td>5</td>
 <td>operator</td>
 <td>Approve adding the signal operators that the first chapter needs and the candidates lack, and moving accum ahead of phasor.</td>
-<td><a class="xref" href="#s29">section 29</a>, <a class="xref" href="#s30">section 30</a></td>
+<td><a class="xref" href="#s34">section 34</a>, <a class="xref" href="#s35">section 35</a></td>
 </tr>
 <tr>
 <td>6</td>
 <td>operator, on the Mac</td>
 <td>Export five small gen~ patches from Max, before any unit cites gen~. They settle the phasor's first frame and the edge cases of wrap for the installed version.</td>
-<td><a class="xref" href="#s30">section 30</a>, <a class="xref" href="#s34">section 34</a></td>
+<td><a class="xref" href="#s35">section 35</a>, <a class="xref" href="#s40">section 40</a></td>
 </tr>
 <tr>
 <td>7</td>
 <td>agent, blocked on operator</td>
 <td>The core units, each through the procedure, after the sample frame is settled.</td>
-<td><a class="xref" href="#s29">section 29</a>, <a class="xref" href="#s32">section 32</a></td>
+<td><a class="xref" href="#s34">section 34</a>, <a class="xref" href="#s38">section 38</a></td>
 </tr>
 <tr>
 <td>8</td>
 <td>operator, in Live</td>
 <td>Load the Ableton bridge and run two tests from the Live spike. It is independent of the steps above.</td>
-<td><a class="xref" href="#s37">section 37</a></td>
+<td><a class="xref" href="#s43">section 43</a></td>
 </tr>
 <tr>
 <td>9</td>
 <td>agent, blocked on operator</td>
 <td>Time from ramps, after the phasor is accepted, starting with the decision on the reference boundary.</td>
-<td><a class="xref" href="#s30">section 30</a>, <a class="xref" href="#s31">section 31</a>, <a class="xref" href="#s34">section 34</a></td>
+<td><a class="xref" href="#s35">section 35</a>, <a class="xref" href="#s36">section 36</a>, <a class="xref" href="#s40">section 40</a></td>
 </tr>
 <tr>
 <td>10</td>
 <td>agent, blocked on operator</td>
 <td>The targets, after discretization and the beat ramp.</td>
-<td><a class="xref" href="#s37">section 37</a>, <a class="xref" href="#s38">section 38</a></td>
+<td><a class="xref" href="#s37">section 37</a>, <a class="xref" href="#s43">section 43</a>, <a class="xref" href="#s44">section 44</a>, <a class="xref" href="#s45">section 45</a></td>
 </tr>
 <tr>
 <td>11</td>
 <td>operator</td>
 <td>On his own machine, create <code>LOCAL.md</code> with one line naming the private repository that holds the book's pages.</td>
-<td><a class="xref" href="#s4">section 4</a></td>
+<td><a class="xref" href="#s6">section 6</a></td>
 </tr>
 </tbody>
 </table></div>
 <p>Seven of the eleven steps are the operator's, three more wait on him, and one, the gate, is an agent's to start now.</p>
 <p>The first step is the one that turns the method from something written into something run. <code>next.md</code> says how to begin it: open a thread in this repository and say you want to settle the sample frame.</p>
-<h3 id="s40">40. What this tutorial did not check</h3>
+<h3 id="s47">47. What this tutorial did not check</h3>
 <ul>
 <li><strong>Nothing was run on a Mac.</strong> Every run here was on Linux, in a cloud session. Whether the judge runs on a Mac is not known.</li>
 <li><strong>The procedure has not been run,</strong> by anyone, on any statement. <a class="xref" href="#part-4">Part 4</a> describes a document.</li>
-<li><strong>The comparison with <code>bc</code> was not run for this tutorial.</strong> The figures in <a class="xref" href="#s24">section 24</a> are from the analysis that ran it.</li>
+<li><strong>The comparison with <code>bc</code> was not run for this tutorial.</strong> The figures in <a class="xref" href="#s27">section 27</a> are from the analysis that ran it.</li>
 <li><strong>The research analyses were read and not run again.</strong> The figures quoted from them in <a class="xref" href="#part-5">Part 5</a> and <a class="xref" href="#part-6">Part 6</a> are theirs. Six of the seven spikes ran on Lean 4.34.1.</li>
 <li><strong>The book was not read.</strong> Everything said about it is from <code>md/docs/references.md</code> and the book-grounding analysis. The gen~ documentation was not read either.</li>
-<li><strong><code>bc</code> was not read or run.</strong> What is said of it is what this repository's documents say.</li>
-<li><strong>CI's logs were not read.</strong> The two runs of <a class="xref" href="#s19">section 19</a> are described from their reports in <code>md/tested/</code>.</li>
-<li><strong>The three extra cases of <a class="xref" href="#s17">section 17</a> ran once each,</strong> on one machine.</li>
-<li><strong>Lean's reference manual was not consulted.</strong> Fetching it needed an approval that nobody was present to give. What <a class="xref" href="#s9">section 9</a> says about the elaborator, the proof term and the kernel is general knowledge of how Lean is built, given without a citation. What <a class="xref" href="#s10">section 10</a> and <a class="xref" href="#s11">section 11</a> say about the three axioms, <code>sorry</code> and the two tactics is from the documentation comments in the sources of Lean 4.35.0, and from the runs.</li>
-<li><strong>What <code>lake check</code> counts</strong> in its line of axioms was not established (<a class="xref" href="#s14">section 14</a>).</li>
+<li><strong><code>bc</code> was not built or run.</strong> Read, at commit <code>d7d3254</code> of its repository: its README, the opening of <code>SPEC.md</code> and its sections 1, 2, 4, 6.1 to 6.5 and 9.1, <code>examples/poly.bc</code>, the first lines of that score's golden, and the goldens' README. <a class="xref" href="#s2">Section 2</a> and <a class="xref" href="#s3">section 3</a> rest on those. Everything else said of <code>bc</code> is what this repository's documents say.</li>
+<li><strong>CI's logs were not read.</strong> The two runs of <a class="xref" href="#s21">section 21</a> are described from their reports in <code>md/tested/</code>.</li>
+<li><strong>The three extra cases of <a class="xref" href="#s19">section 19</a> ran once each,</strong> on one machine.</li>
+<li><strong>The examples of <a class="xref" href="#s25">section 25</a>, <a class="xref" href="#s29">section 29</a>, <a class="xref" href="#s36">section 36</a> and <a class="xref" href="#s37">section 37</a> are the authors' own.</strong> They ran on one machine, CI does not run them, and no fresh reader has read them.</li>
+<li><strong>One thing the reading turned up.</strong> In the core-units plan, the table says the phasor depends on both history and wrap, while the step for the phasor says it depends on history alone and avoids wrap by subtracting.</li>
+<li><strong>Lean's reference manual was not consulted.</strong> Fetching it needed an approval that nobody was present to give. What <a class="xref" href="#s11">section 11</a> says about the elaborator, the proof term and the kernel is general knowledge of how Lean is built, given without a citation. What <a class="xref" href="#s12">section 12</a> and <a class="xref" href="#s13">section 13</a> say about the three axioms, <code>sorry</code> and the two tactics is from the documentation comments in the sources of Lean 4.35.0, and from the runs.</li>
+<li><strong>What <code>lake check</code> counts</strong> in its line of axioms was not established (<a class="xref" href="#s16">section 16</a>).</li>
 <li><strong>The step numbers and the status words will age.</strong> <code>state.md</code> and <code>next.md</code> are the present. This text is a reading of them at one commit.</li>
 </ul>
 <section><h1 id="glossary">Glossary</h1>
 <p>Every technical term this tutorial uses, A to Z, with the section that introduces it. Built from <code>source/glossary.md</code>; the site check confirms that each term appears in <strong>bold</strong> in the section named here.</p>
-<p><strong>Jump to:</strong> <a href="#gl-a">A</a> · <a href="#gl-b">B</a> · <a href="#gl-c">C</a> · <a href="#gl-d">D</a> · <a href="#gl-e">E</a> · <a href="#gl-f">F</a> · <a href="#gl-g">G</a> · <a href="#gl-h">H</a> · <a href="#gl-i">I</a> · <a href="#gl-j">J</a> · <a href="#gl-k">K</a> · <a href="#gl-l">L</a> · <a href="#gl-m">M</a> · <a href="#gl-n">N</a> · <a href="#gl-o">O</a> · <a href="#gl-p">P</a> · <a href="#gl-r">R</a> · <a href="#gl-s">S</a> · <a href="#gl-t">T</a> · <a href="#gl-u">U</a></p>
+<p><strong>Jump to:</strong> <a href="#gl-a">A</a> · <a href="#gl-b">B</a> · <a href="#gl-c">C</a> · <a href="#gl-d">D</a> · <a href="#gl-e">E</a> · <a href="#gl-f">F</a> · <a href="#gl-g">G</a> · <a href="#gl-h">H</a> · <a href="#gl-i">I</a> · <a href="#gl-j">J</a> · <a href="#gl-k">K</a> · <a href="#gl-l">L</a> · <a href="#gl-m">M</a> · <a href="#gl-n">N</a> · <a href="#gl-o">O</a> · <a href="#gl-p">P</a> · <a href="#gl-r">R</a> · <a href="#gl-s">S</a> · <a href="#gl-t">T</a> · <a href="#gl-u">U</a> · <a href="#gl-v">V</a></p>
 <h4 id="gl-a" class="gl-letter">A</h4>
 <h4 id="g-acceptance">Acceptance</h4>
-<p>The operator's merge of a pull request that changes a <a href="#g-statements-file">statements file</a>. Nothing else accepts a <a href="#g-statement">statement</a>: not agreement in discussion, a commit, a plan or a thread (POLICY P1, P3). <em>Introduced in section <a href="#s23">23</a>.</em></p>
+<p>The operator's merge of a pull request that changes a <a href="#g-statements-file">statements file</a>. Nothing else accepts a <a href="#g-statement">statement</a>: not agreement in discussion, a commit, a plan or a thread (POLICY P1, P3). <em>Introduced in section <a href="#s26">26</a>.</em></p>
 <h4 id="g-agent">Agent</h4>
 <p>An AI model working in a session on the repository, such as Claude Code or Codex. Agents draft statements, read them blind, write proofs and run comparisons. They accept nothing. <em>Introduced in section <a href="#s1">1</a>.</em></p>
 <h4 id="g-analysis">Analysis</h4>
-<p>A dated record in <code>md/analysis/</code> of what was read, what was run, what it showed and what its author recommends. It informs decisions, governs nothing, and is not evidence for any unit. <em>Introduced in section <a href="#s36">36</a>.</em></p>
+<p>A dated record in <code>md/analysis/</code> of what was read, what was run, what it showed and what its author recommends. It informs decisions, governs nothing, and is not evidence for any unit. <em>Introduced in section <a href="#s42">42</a>.</em></p>
 <h4 id="g-assumption">Assumption</h4>
-<p>POLICY's word for an <a href="#g-axiom">axiom</a>. <em>Introduced in section <a href="#s10">10</a>.</em></p>
+<p>POLICY's word for an <a href="#g-axiom">axiom</a>. <em>Introduced in section <a href="#s12">12</a>.</em></p>
 <h4 id="g-axiom">Axiom</h4>
-<p>A claim that Lean accepts with no proof. Lean's logic has three (<a href="#g-three-standard-assumptions">the three standard assumptions</a>), and the keyword <code>axiom</code> adds another. <code>#print axioms</code> lists every axiom a theorem rests on. <em>Introduced in section <a href="#s10">10</a>.</em></p>
+<p>A claim that Lean accepts with no proof. Lean's logic has three (<a href="#g-three-standard-assumptions">the three standard assumptions</a>), and the keyword <code>axiom</code> adds another. <code>#print axioms</code> lists every axiom a theorem rests on. <em>Introduced in section <a href="#s12">12</a>.</em></p>
 <h4 id="gl-b" class="gl-letter">B</h4>
 <h4 id="g-bc"><code>bc</code></h4>
 <p>The Rust program, in the <code>beatcode</code> repository, that already compiles and renders beatcode scores. Its contract is its own <code>SPEC.md</code> and <a href="#g-golden">goldens</a>, and nothing in this repository changes them. <em>Introduced in section <a href="#s1">1</a>.</em></p>
 <h4 id="g-beatcode">beatcode</h4>
 <p>An offline, deterministic music compiler and renderer: a plain-text <a href="#g-score">score</a> in, a list of timed <a href="#g-event">events</a> and an audio file out. <em>Introduced in section <a href="#s1">1</a>.</em></p>
 <h4 id="g-blind-reading">Blind reading</h4>
-<p>The check that a <a href="#g-twin">twin</a> says what its sentence says. A <a href="#g-fresh-reader">fresh reader</a> is shown the Lean alone, writes what it says, and only then sees the sentence (POLICY P2; PROCEDURE step 3). <em>Introduced in section <a href="#s22">22</a>.</em></p>
+<p>The check that a <a href="#g-twin">twin</a> says what its sentence says. A <a href="#g-fresh-reader">fresh reader</a> is shown the Lean alone, writes what it says, and only then sees the sentence (POLICY P2; PROCEDURE step 3). <em>Introduced in section <a href="#s24">24</a>.</em></p>
 <h4 id="g-bubblewrap">bubblewrap</h4>
-<p>A Linux tool, run as <code>bwrap</code>, that makes the <a href="#g-sandbox">sandbox</a> in which <a href="#g-judge">the judge</a> builds a project. It is why the judge needs Linux. <em>Introduced in section <a href="#s12">12</a>.</em></p>
+<p>A Linux tool, run as <code>bwrap</code>, that makes the <a href="#g-sandbox">sandbox</a> in which <a href="#g-judge">the judge</a> builds a project. It is why the judge needs Linux. <em>Introduced in section <a href="#s14">14</a>.</em></p>
 <h4 id="gl-c" class="gl-letter">C</h4>
+<h4 id="g-capability-declaration">Capability declaration</h4>
+<p>What a target says about each feature of the core: supported exactly, approximately with a stated error, or not at all. <em>Introduced in section <a href="#s44">44</a>.</em></p>
 <h4 id="g-challenge">Challenge</h4>
-<p>In the judge's control, the file that plays the part of a <a href="#g-statements-file">statements file</a>: definitions and statements with <code>sorry</code> for each proof. <code>lake comparator</code> holds the <a href="#g-solution">solution</a> to it. <em>Introduced in section <a href="#s13">13</a>.</em></p>
+<p>In the judge's control, the file that plays the part of a <a href="#g-statements-file">statements file</a>: definitions and statements with <code>sorry</code> for each proof. <code>lake comparator</code> holds the <a href="#g-solution">solution</a> to it. <em>Introduced in section <a href="#s15">15</a>.</em></p>
 <h4 id="g-cheat">Cheat</h4>
-<p>A solution that Lean builds without an error and that should still not count. The control has four: a changed definition, an added assumption, a missing proof, and native evaluation. <em>Introduced in section <a href="#s15">15</a>.</em></p>
+<p>A solution that Lean builds without an error and that should still not count. The control has four: a changed definition, an added assumption, a missing proof, and native evaluation. <em>Introduced in section <a href="#s17">17</a>.</em></p>
 <h4 id="g-checked-by">Checked by</h4>
-<p>The line that ends each POLICY rule. It names the tool that enforces the rule, or says "review", or says "nothing yet". <em>Introduced in section <a href="#s21">21</a>.</em></p>
+<p>The line that ends each POLICY rule. It names the tool that enforces the rule, or says "review", or says "nothing yet". <em>Introduced in section <a href="#s23">23</a>.</em></p>
 <h4 id="g-ci">CI</h4>
-<p>Continuous integration: a service that runs a check on every push. Here it is one job that runs the judge's <a href="#g-control">control</a>. A failed run stops nothing; whoever pushed reads it and fixes it first. <em>Introduced in section <a href="#s18">18</a>.</em></p>
+<p>Continuous integration: a service that runs a check on every push. Here it is one job that runs the judge's <a href="#g-control">control</a>. A failed run stops nothing; whoever pushed reads it and fixes it first. <em>Introduced in section <a href="#s20">20</a>.</em></p>
 <h4 id="g-control">Control</h4>
-<p>A case whose right answer is known in advance, given to a check in order to test the check. The judge's control is one honest solution and four <a href="#g-cheat">cheats</a>, in <code>tests/judge-control/</code>. <em>Introduced in section <a href="#s19">19</a>.</em></p>
+<p>A case whose right answer is known in advance, given to a check in order to test the check. The judge's control is one honest solution and four <a href="#g-cheat">cheats</a>, in <code>tests/judge-control/</code>. <em>Introduced in section <a href="#s21">21</a>.</em></p>
 <h4 id="gl-d" class="gl-letter">D</h4>
 <h4 id="g-decide"><code>decide</code></h4>
-<p>A <a href="#g-tactic">tactic</a> that settles a claim by computing the answer, by reduction the <a href="#g-kernel">kernel</a> checks. A claim closed this way rests on no added axiom. <em>Introduced in section <a href="#s11">11</a>.</em></p>
+<p>A <a href="#g-tactic">tactic</a> that settles a claim by computing the answer, by reduction the <a href="#g-kernel">kernel</a> checks. A claim closed this way rests on no added axiom. <em>Introduced in section <a href="#s13">13</a>.</em></p>
 <h4 id="g-definition">Definition</h4>
-<p>A name and what it stands for, begun with <code>def</code>. A statement comes with the definitions it needs, and the judge refuses a proof about a definition that was changed. <em>Introduced in section <a href="#s5">5</a>.</em></p>
+<p>A name and what it stands for, begun with <code>def</code>. A statement comes with the definitions it needs, and the judge refuses a proof about a definition that was changed. <em>Introduced in section <a href="#s7">7</a>.</em></p>
 <h4 id="g-departure">Departure</h4>
-<p>A place where beatcode differs from a <a href="#g-reference">reference</a> or from <code>bc</code> on purpose. It is stated with its reason before the statement is accepted, and the operator rules on it (POLICY P21). <em>Introduced in section <a href="#s24">24</a>.</em></p>
+<p>A place where beatcode differs from a <a href="#g-reference">reference</a> or from <code>bc</code> on purpose. It is stated with its reason before the statement is accepted, and the operator rules on it (POLICY P21). <em>Introduced in section <a href="#s27">27</a>.</em></p>
 <h4 id="g-deterministic">Deterministic</h4>
 <p>The same score gives exactly the same bytes on any machine. <em>Introduced in section <a href="#s1">1</a>.</em></p>
 <h4 id="g-differential-testing">Differential testing</h4>
-<p>Running two implementations on many generated inputs and comparing the results. Here: the compiled Lean definitions against <code>bc</code>. It is evidence at <a href="#g-level">level</a> 3. <em>Introduced in section <a href="#s24">24</a>.</em></p>
+<p>Running two implementations on many generated inputs and comparing the results. Here: the compiled Lean definitions against <code>bc</code>. It is evidence at <a href="#g-level">level</a> 3. <em>Introduced in section <a href="#s27">27</a>.</em></p>
 <h4 id="g-discretization">Discretization</h4>
-<p>In the draft architecture, a function from a <a href="#g-ramp">ramp</a> to the exact times at which it wraps. It joins the <a href="#g-signal-ir">Signal IR</a> to the <a href="#g-event-ir">Event IR</a>. Proposed. <em>Introduced in section <a href="#s37">37</a>.</em></p>
+<p>In the draft architecture, a function from a <a href="#g-ramp">ramp</a> to the exact times at which it wraps. It joins the <a href="#g-signal-ir">Signal IR</a> to the <a href="#g-event-ir">Event IR</a>. Proposed. <em>Introduced in section <a href="#s43">43</a>.</em></p>
 <h4 id="g-doc-comment">Doc comment</h4>
-<p>Documentation between <code>/--</code> and <code>-/</code> that Lean attaches to the declaration under it. A statement's sentence is kept there. <em>Introduced in section <a href="#s5">5</a>.</em></p>
+<p>Documentation between <code>/--</code> and <code>-/</code> that Lean attaches to the declaration under it. A statement's sentence is kept there. <em>Introduced in section <a href="#s7">7</a>.</em></p>
 <h4 id="gl-e" class="gl-letter">E</h4>
 <h4 id="g-elaborator">Elaborator</h4>
-<p>The part of Lean that reads what was typed and fills in what was left unsaid. <a href="#g-tactic">Tactics</a> run inside it. It does not have to be trusted, because the <a href="#g-kernel">kernel</a> checks what it produces. <em>Introduced in section <a href="#s9">9</a>.</em></p>
+<p>The part of Lean that reads what was typed and fills in what was left unsaid. <a href="#g-tactic">Tactics</a> run inside it. It does not have to be trusted, because the <a href="#g-kernel">kernel</a> checks what it produces. <em>Introduced in section <a href="#s11">11</a>.</em></p>
 <h4 id="g-event">Event</h4>
 <p>One timed entry in beatcode's output: which voice, which step, at what time. <em>Introduced in section <a href="#s1">1</a>.</em></p>
 <h4 id="g-event-ir">Event IR</h4>
-<p>In the draft architecture, the <a href="#g-intermediate-form">intermediate form</a> for outputs that make their own sound: notes, triggers and automation at exact times. Proposed. <em>Introduced in section <a href="#s37">37</a>.</em></p>
+<p>In the draft architecture, the <a href="#g-intermediate-form">intermediate form</a> for outputs that make their own sound: notes, triggers and automation at exact times. Proposed. <em>Introduced in section <a href="#s43">43</a>.</em></p>
+<h4 id="g-exclusion-test">Exclusion test</h4>
+<p>Part of the blind reading. The reader names something wrong that the sentence rules out, and checks whether the Lean rules it out too. A twin that rejects no wrong definition is empty. <em>Introduced in section <a href="#s25">25</a>.</em></p>
 <h4 id="gl-f" class="gl-letter">F</h4>
 <h4 id="g-feedback">Feedback</h4>
-<p>An output becoming a later input. In the model it is possible only through <a href="#g-history">history</a>. <em>Introduced in section <a href="#s29">29</a>.</em></p>
+<p>An output becoming a later input. In the model it is possible only through <a href="#g-history">history</a>. <em>Introduced in section <a href="#s34">34</a>.</em></p>
 <h4 id="g-float">Float</h4>
-<p>Lean's 64-bit <code>Float</code>, used only through the operations its <a href="#g-logical-model">logical model</a> defines (POLICY P12). <em>Introduced in section <a href="#s32">32</a>.</em></p>
+<p>Lean's 64-bit <code>Float</code>, used only through the operations its <a href="#g-logical-model">logical model</a> defines (POLICY P12). <em>Introduced in section <a href="#s38">38</a>.</em></p>
+<h4 id="g-frame-rule">Frame rule</h4>
+<p>The rule that says which sample frame an onset is given to. <code>bc</code> uses the frame that contains the onset. A trigger from a ramp fires on the first frame at or after it. Which one beatcode keeps is the operator's to decide. <em>Introduced in section <a href="#s37">37</a>.</em></p>
 <h4 id="g-fresh-reader">Fresh reader</h4>
-<p>An agent that took no part in writing the sentence or the Lean and shares no context with whoever did. It does the <a href="#g-blind-reading">blind reading</a>. <em>Introduced in section <a href="#s22">22</a>.</em></p>
+<p>An agent that took no part in writing the sentence or the Lean and shares no context with whoever did. It does the <a href="#g-blind-reading">blind reading</a>. <em>Introduced in section <a href="#s24">24</a>.</em></p>
 <h4 id="g-fused-multiply-add">Fused multiply-add</h4>
-<p>A float operation that multiplies and adds with a single rounding. It joined the <a href="#g-logical-model">logical model</a> in Lean 4.35.0 and gives a different result from multiplying and then adding. <em>Introduced in section <a href="#s33">33</a>.</em></p>
+<p>A float operation that multiplies and adds with a single rounding. It joined the <a href="#g-logical-model">logical model</a> in Lean 4.35.0 and gives a different result from multiplying and then adding. <em>Introduced in section <a href="#s39">39</a>.</em></p>
 <h4 id="gl-g" class="gl-letter">G</h4>
 <h4 id="g-gate">Gate</h4>
-<p>The arrangement of POLICY P1: a change to a <a href="#g-statements-file">statements file</a> reaches <code>main</code> only through a pull request that the operator merges. Today it is a convention that nothing on GitHub enforces. <em>Introduced in section <a href="#s21">21</a>.</em></p>
+<p>The arrangement of POLICY P1: a change to a <a href="#g-statements-file">statements file</a> reaches <code>main</code> only through a pull request that the operator merges. Today it is a convention that nothing on GitHub enforces. <em>Introduced in section <a href="#s23">23</a>.</em></p>
+<h4 id="g-gate-lane">Gate lane</h4>
+<p>The lane that says where a voice plays: <code>x</code> for a hit, <code>X</code> for an accented hit, <code>.</code> for a rest. Not to be confused with the gate of P1. <em>Introduced in section <a href="#s2">2</a>.</em></p>
 <h4 id="g-gen">gen~</h4>
-<p>The part of the music environment Max in which a program is drawn as boxes joined by cords and runs one sample at a time. With the book that teaches it, it is the <a href="#g-reference">reference</a> for the model. <em>Introduced in section <a href="#s28">28</a>.</em></p>
+<p>The part of the music environment Max in which a program is drawn as boxes joined by cords and runs one sample at a time. With the book that teaches it, it is the <a href="#g-reference">reference</a> for the model. <em>Introduced in section <a href="#s33">33</a>.</em></p>
 <h4 id="g-golden">Golden</h4>
-<p>A recorded output that an implementation must keep reproducing. <code>bc</code>'s goldens are evidence at <a href="#g-level">level</a> 2. <em>Introduced in section <a href="#s24">24</a>.</em></p>
+<p>A recorded output that an implementation must keep reproducing. <code>bc</code>'s goldens are evidence at <a href="#g-level">level</a> 2. <em>Introduced in section <a href="#s27">27</a>.</em></p>
+<h4 id="g-grid">Grid</h4>
+<p>Where a hit sits on the page, as an exact fraction of a beat from the start. <em>Introduced in section <a href="#s3">3</a>.</em></p>
 <h4 id="gl-h" class="gl-letter">H</h4>
 <h4 id="g-handoff">Handoff</h4>
-<p><code>state.md</code> and <code>next.md</code>. A session starts by reading them and ends by rewriting them. <em>Introduced in section <a href="#s4">4</a>.</em></p>
+<p><code>state.md</code> and <code>next.md</code>. A session starts by reading them and ends by rewriting them. <em>Introduced in section <a href="#s6">6</a>.</em></p>
 <h4 id="g-history">History</h4>
-<p>A candidate unit: the input value is the output one <a href="#g-sample-frame">sample frame</a> later, from a stated initial value. It is the only path by which a value crosses from one frame to the next. Proposed. <em>Introduced in section <a href="#s29">29</a>.</em></p>
+<p>A candidate unit: the input value is the output one <a href="#g-sample-frame">sample frame</a> later, from a stated initial value. It is the only path by which a value crosses from one frame to the next. Proposed. <em>Introduced in section <a href="#s34">34</a>.</em></p>
+<h4 id="g-humanize">Humanize</h4>
+<p>Moving each hit by a small amount that looks random and is computed from the seed, the voice and the step. <em>Introduced in section <a href="#s3">3</a>.</em></p>
 <h4 id="gl-i" class="gl-letter">I</h4>
 <h4 id="g-in-force">In force</h4>
-<p>The status of POLICY: its rules bind now. <em>Introduced in section <a href="#s2">2</a>.</em></p>
+<p>The status of POLICY: its rules bind now. <em>Introduced in section <a href="#s4">4</a>.</em></p>
 <h4 id="g-intermediate-form">Intermediate form</h4>
-<p>A description of the music that one stage of a compiler hands to the next as data. The draft architecture proposes two, the <a href="#g-signal-ir">Signal IR</a> and the <a href="#g-event-ir">Event IR</a>. <em>Introduced in section <a href="#s37">37</a>.</em></p>
+<p>A description of the music that one stage of a compiler hands to the next as data. The draft architecture proposes two, the <a href="#g-signal-ir">Signal IR</a> and the <a href="#g-event-ir">Event IR</a>. <em>Introduced in section <a href="#s43">43</a>.</em></p>
 <h4 id="gl-j" class="gl-letter">J</h4>
 <h4 id="g-judge">Judge</h4>
-<p>The repository's name for two commands that ship with Lean from 4.35.0, <a href="#g-lake-comparator"><code>lake comparator</code></a> and <a href="#g-lake-check"><code>lake check</code></a>. POLICY P5 and P6 rest on them. <em>Introduced in section <a href="#s12">12</a>.</em></p>
+<p>The repository's name for two commands that ship with Lean from 4.35.0, <a href="#g-lake-comparator"><code>lake comparator</code></a> and <a href="#g-lake-check"><code>lake check</code></a>. POLICY P5 and P6 rest on them. <em>Introduced in section <a href="#s14">14</a>.</em></p>
 <h4 id="gl-k" class="gl-letter">K</h4>
 <h4 id="g-kernel">Kernel</h4>
-<p>The small part of Lean that checks a <a href="#g-proof-term">proof term</a> against its statement by the fixed rules of the logic. A proof counts only if the kernel accepts it (POLICY P5). It is on the <a href="#g-trusted-list">trusted list</a>. <em>Introduced in section <a href="#s9">9</a>.</em></p>
+<p>The small part of Lean that checks a <a href="#g-proof-term">proof term</a> against its statement by the fixed rules of the logic. A proof counts only if the kernel accepts it (POLICY P5). It is on the <a href="#g-trusted-list">trusted list</a>. <em>Introduced in section <a href="#s11">11</a>.</em></p>
+<h4 id="g-keyed-random-number-generator">Keyed random number generator</h4>
+<p>A way of producing random-looking numbers in which each value is computed from what it is for, so the same question always has the same answer. It is the one part of <code>bc</code> that has been compared with Lean (<a class="xref" href="#s27">section 27</a>). <em>Introduced in section <a href="#s3">3</a>.</em></p>
 <h4 id="gl-l" class="gl-letter">L</h4>
 <h4 id="g-lake">Lake</h4>
-<p>Lean's build tool. The judge's two commands belong to it. <em>Introduced in section <a href="#s12">12</a>.</em></p>
+<p>Lean's build tool. The judge's two commands belong to it. <em>Introduced in section <a href="#s14">14</a>.</em></p>
 <h4 id="g-lake-check"><code>lake check</code></h4>
-<p>Builds a project, replays it through the kernel, and fails on any axiom outside the three standard ones. It is told nothing about what was to be proved, so it accepts a proof about a changed definition. <em>Introduced in section <a href="#s12">12</a>.</em></p>
+<p>Builds a project, replays it through the kernel, and fails on any axiom outside the three standard ones. It is told nothing about what was to be proved, so it accepts a proof about a changed definition. <em>Introduced in section <a href="#s14">14</a>.</em></p>
 <h4 id="g-lake-comparator"><code>lake comparator</code></h4>
-<p>Judges a <a href="#g-solution">solution</a> against a <a href="#g-challenge">challenge</a>: the same statements, about the same definitions, on the permitted axioms only, accepted by the kernel. It is the only check that holds a proof to the statement that was accepted. <em>Introduced in section <a href="#s12">12</a>.</em></p>
+<p>Judges a <a href="#g-solution">solution</a> against a <a href="#g-challenge">challenge</a>: the same statements, about the same definitions, on the permitted axioms only, accepted by the kernel. It is the only check that holds a proof to the statement that was accepted. <em>Introduced in section <a href="#s14">14</a>.</em></p>
 <h4 id="g-lane">Lane</h4>
 <p>A pattern in a score that cycles at its own length. The control's statements are about lanes. <em>Introduced in section <a href="#s1">1</a>.</em></p>
 <h4 id="g-lean">Lean</h4>
 <p>A programming language and <a href="#g-proof-assistant">proof assistant</a>. The version in <code>lean-toolchain</code>, 4.35.0, is part of every result here. <em>Introduced in section <a href="#s1">1</a>.</em></p>
 <h4 id="g-level">Level</h4>
-<p>How strongly a claim is held, from 0 (trusted) through 1 (reviewed), 2 (checked against examples) and 3 (checked against a reference) to 4 (proved). Every claim about a unit says its level (POLICY P7). <em>Introduced in section <a href="#s25">25</a>.</em></p>
+<p>How strongly a claim is held, from 0 (trusted) through 1 (reviewed), 2 (checked against examples) and 3 (checked against a reference) to 4 (proved). Every claim about a unit says its level (POLICY P7). <em>Introduced in section <a href="#s28">28</a>.</em></p>
 <h4 id="g-library">Library</h4>
-<p>Other people's definitions and theorems, brought into a Lean project. Each declaration a unit uses from one gets a <a href="#g-blind-reading">blind reading</a> first (POLICY P15 to P17). None is adopted. <em>Introduced in section <a href="#s35">35</a>.</em></p>
+<p>Other people's definitions and theorems, brought into a Lean project. Each declaration a unit uses from one gets a <a href="#g-blind-reading">blind reading</a> first (POLICY P15 to P17). None is adopted. <em>Introduced in section <a href="#s41">41</a>.</em></p>
 <h4 id="g-logical-model">Logical model</h4>
-<p>Lean's definitions of its basic float operations, in terms the kernel can read. It is what lets a fact about float arithmetic be a theorem. <em>Introduced in section <a href="#s32">32</a>.</em></p>
+<p>Lean's definitions of its basic float operations, in terms the kernel can read. It is what lets a fact about float arithmetic be a theorem. <em>Introduced in section <a href="#s38">38</a>.</em></p>
 <h4 id="g-loop-free">Loop-free</h4>
-<p>Within one <a href="#g-sample-frame">sample frame</a>, no value in a <a href="#g-patch">patch</a> depends on itself. <em>Introduced in section <a href="#s29">29</a>.</em></p>
+<p>Within one <a href="#g-sample-frame">sample frame</a>, no value in a <a href="#g-patch">patch</a> depends on itself. <em>Introduced in section <a href="#s34">34</a>.</em></p>
 <h4 id="gl-m" class="gl-letter">M</h4>
 <h4 id="g-modeled">Modeled</h4>
-<p>Said of a float operation the <a href="#g-logical-model">logical model</a> defines: addition, subtraction, multiplication, division, square root, negation, absolute value, comparison, conversion, and from Lean 4.35.0 fused multiply-add. <em>Introduced in section <a href="#s32">32</a>.</em></p>
+<p>Said of a float operation the <a href="#g-logical-model">logical model</a> defines: addition, subtraction, multiplication, division, square root, negation, absolute value, comparison, conversion, and from Lean 4.35.0 fused multiply-add. <em>Introduced in section <a href="#s38">38</a>.</em></p>
 <h4 id="gl-n" class="gl-letter">N</h4>
 <h4 id="g-namespace">Namespace</h4>
-<p>A prefix on names. Inside <code>namespace Control</code>, <code>startsCycle</code> is <code>Control.startsCycle</code>. <em>Introduced in section <a href="#s5">5</a>.</em></p>
+<p>A prefix on names. Inside <code>namespace Control</code>, <code>startsCycle</code> is <code>Control.startsCycle</code>. <em>Introduced in section <a href="#s7">7</a>.</em></p>
 <h4 id="g-native-decide"><code>native_decide</code></h4>
-<p>A <a href="#g-tactic">tactic</a> that settles a claim by compiling it and running the result. Lean records an axiom with <code>_native</code> in its name. A claim closed this way is not proved (POLICY P6). <em>Introduced in section <a href="#s11">11</a>.</em></p>
+<p>A <a href="#g-tactic">tactic</a> that settles a claim by compiling it and running the result. Lean records an axiom with <code>_native</code> in its name. A claim closed this way is not proved (POLICY P6). <em>Introduced in section <a href="#s13">13</a>.</em></p>
 <h4 id="gl-o" class="gl-letter">O</h4>
+<h4 id="g-onset">Onset</h4>
+<p>The exact time at which a hit is meant to sound. <em>Introduced in section <a href="#s37">37</a>.</em></p>
 <h4 id="g-opaque">Opaque</h4>
-<p>Said of an operation declared with no definition the kernel can open. Floor, ceiling, rounding and the transcendental functions are opaque on every Lean release read. <em>Introduced in section <a href="#s32">32</a>.</em></p>
+<p>Said of an operation declared with no definition the kernel can open. Floor, ceiling, rounding and the transcendental functions are opaque on every Lean release read. <em>Introduced in section <a href="#s38">38</a>.</em></p>
 <h4 id="g-operator">Operator</h4>
 <p>The person who owns the repository and the only one who accepts a statement. A box in a patch is a <a href="#g-signal-operator">signal operator</a>. <em>Introduced in section <a href="#s1">1</a>.</em></p>
 <h4 id="gl-p" class="gl-letter">P</h4>
 <h4 id="g-parameter">Parameter</h4>
-<p>A named input of a theorem or a definition. In a theorem, parameters read "for every". <em>Introduced in section <a href="#s6">6</a>.</em></p>
+<p>A named input of a theorem or a definition. In a theorem, parameters read "for every". <em>Introduced in section <a href="#s8">8</a>.</em></p>
 <h4 id="g-patch">Patch</h4>
-<p>A wiring diagram of <a href="#g-signal-operator">signal operators</a> with no loops, evaluated once every <a href="#g-sample-frame">sample frame</a>. <em>Introduced in section <a href="#s28">28</a>.</em></p>
+<p>A wiring diagram of <a href="#g-signal-operator">signal operators</a> with no loops, evaluated once every <a href="#g-sample-frame">sample frame</a>. <em>Introduced in section <a href="#s33">33</a>.</em></p>
+<h4 id="g-performed-time">Performed time</h4>
+<p>When a hit sounds, in seconds, after swing, the time lane and humanize have moved it. <em>Introduced in section <a href="#s3">3</a>.</em></p>
 <h4 id="g-phasor">Phasor</h4>
-<p>The <a href="#g-signal-operator">signal operator</a> that makes a <a href="#g-ramp">ramp</a>. A candidate unit. Proposed. <em>Introduced in section <a href="#s30">30</a>.</em></p>
+<p>The <a href="#g-signal-operator">signal operator</a> that makes a <a href="#g-ramp">ramp</a>. A candidate unit. Proposed. <em>Introduced in section <a href="#s35">35</a>.</em></p>
 <h4 id="g-pin">Pin</h4>
-<p>The Lean version named in <code>lean-toolchain</code>. A result on another version is another result, and moving the pin is its own commit (POLICY P14). <em>Introduced in section <a href="#s33">33</a>.</em></p>
+<p>The Lean version named in <code>lean-toolchain</code>. A result on another version is another result, and moving the pin is its own commit (POLICY P14). <em>Introduced in section <a href="#s39">39</a>.</em></p>
 <h4 id="g-plan">Plan</h4>
-<p>A document in <code>md/plans/</code> that orders work. It governs nothing: what it says is its drafter's suggestion until the operator decides it. <em>Introduced in section <a href="#s36">36</a>.</em></p>
+<p>A document in <code>md/plans/</code> that orders work. It governs nothing: what it says is its drafter's suggestion until the operator decides it. <em>Introduced in section <a href="#s42">42</a>.</em></p>
+<h4 id="g-polymeter">Polymeter</h4>
+<p>Two cycles of different lengths running together. In beatcode it is what happens when lanes of different lengths are read by step number. <em>Introduced in section <a href="#s2">2</a>.</em></p>
 <h4 id="g-proof-assistant">Proof assistant</h4>
 <p>A program in which you write definitions and claims about them, and which checks a proof of each claim mechanically. <em>Introduced in section <a href="#s1">1</a>.</em></p>
 <h4 id="g-proof-term">Proof term</h4>
-<p>The complete, explicit object that a proof becomes, with every step spelled out. It is what the <a href="#g-kernel">kernel</a> checks. <em>Introduced in section <a href="#s9">9</a>.</em></p>
+<p>The complete, explicit object that a proof becomes, with every step spelled out. It is what the <a href="#g-kernel">kernel</a> checks. <em>Introduced in section <a href="#s11">11</a>.</em></p>
 <h4 id="g-proposed">Proposed</h4>
-<p>Written in a plan, an analysis or the draft architecture, and decided by no one. <em>Introduced in section <a href="#s2">2</a>.</em></p>
+<p>Written in a plan, an analysis or the draft architecture, and decided by no one. <em>Introduced in section <a href="#s4">4</a>.</em></p>
 <h4 id="g-proposition">Proposition</h4>
-<p>A claim that may be true or false. In Lean its type is <code>Prop</code>. <em>Introduced in section <a href="#s5">5</a>.</em></p>
+<p>A claim that may be true or false. In Lean its type is <code>Prop</code>. <em>Introduced in section <a href="#s7">7</a>.</em></p>
 <h4 id="gl-r" class="gl-letter">R</h4>
 <h4 id="g-ramp">Ramp</h4>
-<p>A signal that rises steadily from 0 toward 1 and then starts again. The draft architecture proposes to build musical time from ramps. <em>Introduced in section <a href="#s30">30</a>.</em></p>
+<p>A signal that rises steadily from 0 toward 1 and then starts again. The draft architecture proposes to build musical time from ramps. <em>Introduced in section <a href="#s35">35</a>.</em></p>
 <h4 id="g-reference">Reference</h4>
-<p>A second, plain version that is the definition of correct output, such as the compiled Lean definitions compared with <code>bc</code>. In POLICY's last section the word is wider: a book, a program or documentation that a component draws on. <em>Introduced in section <a href="#s24">24</a>.</em></p>
+<p>A second, plain version that is the definition of correct output, such as the compiled Lean definitions compared with <code>bc</code>. In POLICY's last section the word is wider: a book, a program or documentation that a component draws on. <em>Introduced in section <a href="#s27">27</a>.</em></p>
 <h4 id="g-reference-boundary">Reference boundary</h4>
-<p>The list in <code>md/docs/references.md</code> of exactly which outside material is admitted. Only what is inside it is used (POLICY P22). <em>Introduced in section <a href="#s34">34</a>.</em></p>
+<p>The list in <code>md/docs/references.md</code> of exactly which outside material is admitted. Only what is inside it is used (POLICY P22). <em>Introduced in section <a href="#s40">40</a>.</em></p>
 <h4 id="g-relation">Relation</h4>
-<p>The respect in which a component matches a <a href="#g-reference">reference</a>: conceptual, observable behaviour, numerical, or representation (POLICY P20). It is not a <a href="#g-level">level</a> of evidence. <em>Introduced in section <a href="#s34">34</a>.</em></p>
+<p>The respect in which a component matches a <a href="#g-reference">reference</a>: conceptual, observable behaviour, numerical, or representation (POLICY P20). It is not a <a href="#g-level">level</a> of evidence. <em>Introduced in section <a href="#s40">40</a>.</em></p>
 <h4 id="g-repo-template">repo-template</h4>
-<p>A public repository of rules that the operator's repositories share, cited as R1, R2 and so on. This repository's layout follows it. <em>Introduced in section <a href="#s4">4</a>.</em></p>
+<p>A public repository of rules that the operator's repositories share, cited as R1, R2 and so on. This repository's layout follows it. <em>Introduced in section <a href="#s6">6</a>.</em></p>
 <h4 id="gl-s" class="gl-letter">S</h4>
 <h4 id="g-sample-frame">Sample frame</h4>
-<p>The first thing to be defined. The one proposed sentence: a sample frame is one discrete update of the signal-processing system. It is not accepted and has no Lean statement. <em>Introduced in section <a href="#s28">28</a>.</em></p>
+<p>The first thing to be defined. The one proposed sentence: a sample frame is one discrete update of the signal-processing system. It is not accepted and has no Lean statement. <em>Introduced in section <a href="#s33">33</a>.</em></p>
 <h4 id="g-sample-rate">Sample rate</h4>
-<p>How many numbers there are per second of digital audio. <em>Introduced in section <a href="#s28">28</a>.</em></p>
+<p>How many numbers there are per second of digital audio. <em>Introduced in section <a href="#s33">33</a>.</em></p>
 <h4 id="g-sandbox">Sandbox</h4>
-<p>A closed-off environment that limits what a project's code can write to and reach. The judge builds the project it judges inside one. <em>Introduced in section <a href="#s12">12</a>.</em></p>
+<p>A closed-off environment that limits what a project's code can write to and reach. The judge builds the project it judges inside one. <em>Introduced in section <a href="#s14">14</a>.</em></p>
 <h4 id="g-score">Score</h4>
 <p>The plain-text input to beatcode: a tempo, a number of bars, and voices with their patterns. <em>Introduced in section <a href="#s1">1</a>.</em></p>
+<h4 id="g-seeded-fault">Seeded fault</h4>
+<p>An error put into a program on purpose, to see whether the checks find it. <em>Introduced in section <a href="#s29">29</a>.</em></p>
 <h4 id="g-signal">Signal</h4>
-<p>A candidate unit: one number per <a href="#g-sample-frame">sample frame</a>. Proposed. <em>Introduced in section <a href="#s29">29</a>.</em></p>
+<p>A candidate unit: one number per <a href="#g-sample-frame">sample frame</a>. Proposed. <em>Introduced in section <a href="#s34">34</a>.</em></p>
 <h4 id="g-signal-ir">Signal IR</h4>
-<p>In the draft architecture, the <a href="#g-intermediate-form">intermediate form</a> for outputs that compute sound sample by sample: a <a href="#g-patch">patch</a> as data. Proposed. <em>Introduced in section <a href="#s37">37</a>.</em></p>
+<p>In the draft architecture, the <a href="#g-intermediate-form">intermediate form</a> for outputs that compute sound sample by sample: a <a href="#g-patch">patch</a> as data. Proposed. <em>Introduced in section <a href="#s43">43</a>.</em></p>
 <h4 id="g-signal-operator">Signal operator</h4>
-<p>A box in a <a href="#g-patch">patch</a>, such as an adder or a wrap. The governing documents call it an operator; this tutorial keeps that word for the person. <em>Introduced in section <a href="#s29">29</a>.</em></p>
+<p>A box in a <a href="#g-patch">patch</a>, such as an adder or a wrap. The governing documents call it an operator; this tutorial keeps that word for the person. <em>Introduced in section <a href="#s34">34</a>.</em></p>
 <h4 id="g-solution">Solution</h4>
-<p>In the judge's control, the file that plays the part an agent writes: the challenge's definitions and statements, with the proofs. <em>Introduced in section <a href="#s13">13</a>.</em></p>
+<p>In the judge's control, the file that plays the part an agent writes: the challenge's definitions and statements, with the proofs. <em>Introduced in section <a href="#s15">15</a>.</em></p>
 <h4 id="g-sorry"><code>sorry</code></h4>
-<p>A placeholder that Lean accepts in place of any proof, with a warning. It leaves the axiom <a href="#g-sorryax"><code>sorryAx</code></a> behind. <em>Introduced in section <a href="#s7">7</a>.</em></p>
+<p>A placeholder that Lean accepts in place of any proof, with a warning. It leaves the axiom <a href="#g-sorryax"><code>sorryAx</code></a> behind. <em>Introduced in section <a href="#s9">9</a>.</em></p>
 <h4 id="g-sorryax"><code>sorryAx</code></h4>
-<p>The axiom that every <code>sorry</code> rests on. It shows in <code>#print axioms</code>, and the judge refuses it. <em>Introduced in section <a href="#s11">11</a>.</em></p>
+<p>The axiom that every <code>sorry</code> rests on. It shows in <code>#print axioms</code>, and the judge refuses it. <em>Introduced in section <a href="#s13">13</a>.</em></p>
 <h4 id="g-spike">Spike</h4>
-<p>A short investigation that ends in a finding. Seven were run in November 2026, and each finding is an <a href="#g-analysis">analysis</a>. <em>Introduced in section <a href="#s36">36</a>.</em></p>
+<p>A short investigation that ends in a finding. Seven were run in November 2026, and each finding is an <a href="#g-analysis">analysis</a>. <em>Introduced in section <a href="#s42">42</a>.</em></p>
 <h4 id="g-statement">Statement</h4>
-<p>One sentence in plain language, written above the Lean statement that says the same thing, together with the definitions it needs (POLICY P1). <em>Introduced in section <a href="#s6">6</a>.</em></p>
+<p>One sentence in plain language, written above the Lean statement that says the same thing, together with the definitions it needs (POLICY P1). <em>Introduced in section <a href="#s8">8</a>.</em></p>
 <h4 id="g-statements-file">Statements file</h4>
-<p>A file that holds definitions and statements and no proofs. It is the one kind of file that waits for the operator's merge. <em>Introduced in section <a href="#s7">7</a>.</em></p>
+<p>A file that holds definitions and statements and no proofs. It is the one kind of file that waits for the operator's merge. <em>Introduced in section <a href="#s9">9</a>.</em></p>
+<h4 id="g-step">Step</h4>
+<p>One character of a gate lane. Unless the voice says otherwise it lasts a sixteenth note. <em>Introduced in section <a href="#s2">2</a>.</em></p>
+<h4 id="g-swing">Swing</h4>
+<p>Delaying every second subdivision. <em>Introduced in section <a href="#s3">3</a>.</em></p>
 <h4 id="gl-t" class="gl-letter">T</h4>
 <h4 id="g-tactic">Tactic</h4>
-<p>An instruction that tells Lean how to build part of a proof. Nobody has to read tactics, because the <a href="#g-kernel">kernel</a> checks what they produce. <em>Introduced in section <a href="#s8">8</a>.</em></p>
+<p>An instruction that tells Lean how to build part of a proof. Nobody has to read tactics, because the <a href="#g-kernel">kernel</a> checks what they produce. <em>Introduced in section <a href="#s10">10</a>.</em></p>
 <h4 id="g-target">Target</h4>
-<p>One output of beatcode. The draft architecture names five: the terminal and WAV file, Web Audio, Max, Ableton Live, and MIDI. <em>Introduced in section <a href="#s37">37</a>.</em></p>
+<p>One output of beatcode. The draft architecture names five: the terminal and WAV file, Web Audio, Max, Ableton Live, and MIDI. <em>Introduced in section <a href="#s43">43</a>.</em></p>
 <h4 id="g-tested-report">Tested report</h4>
-<p>One report in <code>md/tested/</code> per run of something that only a run can check, ending with what the run does not show. <em>Introduced in section <a href="#s19">19</a>.</em></p>
+<p>One report in <code>md/tested/</code> per run of something that only a run can check, ending with what the run does not show. <em>Introduced in section <a href="#s21">21</a>.</em></p>
 <h4 id="g-three-standard-assumptions">Three standard assumptions</h4>
-<p><code>propext</code>, <code>Quot.sound</code> and <code>Classical.choice</code>, the axioms Lean's logic comes with. A proof may rest on these and no others (POLICY P5). <em>Introduced in section <a href="#s10">10</a>.</em></p>
+<p><code>propext</code>, <code>Quot.sound</code> and <code>Classical.choice</code>, the axioms Lean's logic comes with. A proof may rest on these and no others (POLICY P5). <em>Introduced in section <a href="#s12">12</a>.</em></p>
 <h4 id="g-trigger">Trigger</h4>
-<p>A signal that is zero except for a single <a href="#g-sample-frame">sample frame</a>. <em>Introduced in section <a href="#s30">30</a>.</em></p>
+<p>A signal that is zero except for a single <a href="#g-sample-frame">sample frame</a>. <em>Introduced in section <a href="#s35">35</a>.</em></p>
 <h4 id="g-trusted-list">Trusted list</h4>
-<p>What is believed without a check, written down: <a href="#g-level">level</a> 0 made explicit (POLICY P9). <em>Introduced in section <a href="#s26">26</a>.</em></p>
+<p>What is believed without a check, written down: <a href="#g-level">level</a> 0 made explicit (POLICY P9). <em>Introduced in section <a href="#s30">30</a>.</em></p>
 <h4 id="g-twin">Twin</h4>
-<p>The Lean statement that says the same thing as a sentence. <em>Introduced in section <a href="#s6">6</a>.</em></p>
+<p>The Lean statement that says the same thing as a sentence. <em>Introduced in section <a href="#s8">8</a>.</em></p>
 <h4 id="g-type">Type</h4>
-<p>What kind of thing a value is. <code>Nat</code> is the type of the natural numbers. <em>Introduced in section <a href="#s5">5</a>.</em></p>
+<p>What kind of thing a value is. <code>Nat</code> is the type of the natural numbers. <em>Introduced in section <a href="#s7">7</a>.</em></p>
 <h4 id="gl-u" class="gl-letter">U</h4>
 <h4 id="g-under-test">Under test</h4>
-<p>The status of PROCEDURE: written down and to be followed, and not yet run. <em>Introduced in section <a href="#s2">2</a>.</em></p>
+<p>The status of PROCEDURE: written down and to be followed, and not yet run. <em>Introduced in section <a href="#s4">4</a>.</em></p>
 <h4 id="g-unit">Unit</h4>
-<p>The smallest set of statements that stands on its own. A unit is not started before the units it depends on are accepted. <em>Introduced in section <a href="#s6">6</a>.</em></p>
+<p>The smallest set of statements that stands on its own. A unit is not started before the units it depends on are accepted. <em>Introduced in section <a href="#s8">8</a>.</em></p>
+<h4 id="gl-v" class="gl-letter">V</h4>
+<h4 id="g-voice">Voice</h4>
+<p>One instrument in a score: a name, a sound, and its lanes. <em>Introduced in section <a href="#s2">2</a>.</em></p>
 <h2 id="sources">Sources</h2>
 <p>This tutorial was written by an AI model (Claude) on 29 November 2026, at the request of the repository's owner, from the documents in the beatcode-lean repository and from runs on the pinned Lean. What follows says what each part rests on. The commands and their output are in <code>research/verify/</code>, and <code>research/source-checks.md</code> lists the checks.</p>
 <p><strong>The repository.</strong> <code>markreveley/beatcode-lean</code>, main branch at commit <code>9895e55</code> (28 November 2026), cloned and read directly. Read in full: <code>README.md</code>, <code>AGENTS.md</code>, <code>state.md</code>, <code>next.md</code>, the three files of <code>md/governance/</code>, the four of <code>md/docs/</code>, the four plans, both reports in <code>md/tested/</code>, every file in <code>tests/judge-control/</code>, and <code>.github/workflows/ci.yml</code>. Of the nine analyses, three were read through: the spec and verification architecture, the book grounding, and the float model run again on 4.35.0. In the book grounding the longest rows of its tables were read only in part. Read in part: the float-model analysis (its sources, short answer, the tables of modeled and opaque operations, and its recommendations). The other five analyses are cited only through their one-line answers in <code>md/analysis/README.md</code> and through what the draft architecture and the plans say of them.</p>
-<p><strong>The Lean shown.</strong> Every piece of Lean on these pages is cut by the build from a file, and every piece of terminal output is cut from a transcript. Nothing is retyped. The repository's own files are cut from <code>tests/judge-control/</code>. The tutorial's own are in <code>lean/</code>: <code>Reading.lean</code>, <code>Refused.lean</code>, <code>Axioms.lean</code> and three solutions in <code>lean/cases/</code>. They are examples for reading. None is a unit of beatcode, and none proposes one.</p>
+<p><strong>The Lean shown.</strong> Every piece of Lean on these pages is cut by the build from a file, and every piece of terminal output is cut from a transcript. Nothing is retyped. The repository's own files are cut from <code>tests/judge-control/</code>. The tutorial's own are in <code>lean/</code>: <code>Reading.lean</code>, <code>Refused.lean</code>, <code>Axioms.lean</code>, three solutions in <code>lean/cases/</code>, and seven examples to read and predict (<code>Twins.lean</code>, <code>Levels.lean</code>, <code>Numbers.lean</code>, <code>Ramp.lean</code>, and three that are wrong on purpose). They are examples for reading. None is a unit of beatcode, and none proposes one.</p>
 <p><strong>The runs.</strong> All on 29 November 2026, in a cloud session on Linux (x86-64, two cores), with Lean 4.35.0 at commit <code>eb6cafb</code>, from the release archive <code>lean-4.35.0-linux.tar.zst</code> on GitHub. Its sha256, computed there, was <code>7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d</code>, the same figure the repository's analysis of 28 November records. bubblewrap was 0.9.0.</p>
 <ul>
 <li><code>sh tests/judge-control/run.sh</code>, the judge's control, unchanged: <code>research/verify/judge-control.txt</code>, with the judge's full output for four of its lines in <code>judge-output.txt</code>. Nine lines of nine, in 6 minutes 11 seconds.</li>
-<li><code>sh md/docs/tutorial/lean/run.sh --slow</code>, which runs everything in <code>lean/</code>: <code>reading.txt</code>, <code>refused.txt</code>, <code>statements-build.txt</code>, <code>axioms.txt</code>, <code>extra-cases.txt</code> and <code>extra-check.txt</code>. The script checks each result against what the text says and fails if one differs.</li>
-<li><code>lake help comparator</code> and <code>lake help check</code>: <code>lake-help.txt</code>. <a class="xref" href="#s12">Section 12</a> and <a class="xref" href="#s13">section 13</a> describe the two commands from that text.</li>
+<li><code>sh md/docs/tutorial/lean/run.sh --slow</code>, which runs everything in <code>lean/</code>: <code>reading.txt</code>, <code>refused.txt</code>, <code>statements-build.txt</code>, <code>axioms.txt</code>, <code>extra-cases.txt</code>, <code>extra-check.txt</code>, and one transcript for each of the seven examples. The script checks each result against what the text says and fails if one differs.</li>
+<li><code>lake help comparator</code> and <code>lake help check</code>: <code>lake-help.txt</code>. <a class="xref" href="#s14">Section 14</a> and <a class="xref" href="#s15">section 15</a> describe the two commands from that text.</li>
 </ul>
-<p><strong>Lean itself.</strong> What <a class="xref" href="#s10">section 10</a> and <a class="xref" href="#s11">section 11</a> say about <code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>, <code>sorryAx</code>, <code>decide</code> and <code>native_decide</code> is from the documentation comments on those declarations in the sources shipped with Lean 4.35.0 (<code>src/lean/Init/Core.lean</code>, <code>Init/Prelude.lean</code> and <code>Init/Tactics.lean</code>), and from the runs above. What <a class="xref" href="#s9">section 9</a> says about the elaborator, the proof term and the kernel is general knowledge of how Lean is built and has no citation here. Lean's reference manual was not consulted: fetching it needed an approval that nobody was present to give.</p>
-<p><strong>Figures from the analyses.</strong> The differential probe in <a class="xref" href="#s24">section 24</a> (49 lines, 87 vectors, 100,000 inputs, 48 tests) is section 5.3 of <code>md/analysis/2026-11-28-spec-and-verification-architecture/</code>. The three differences found by the blind reading in <a class="xref" href="#s22">section 22</a> are section 3 of the same analysis. The float findings in <a class="xref" href="#s32">section 32</a> and <a class="xref" href="#s33">section 33</a> are from <code>md/analysis/2026-11-27-lean-float-model/</code> and <code>md/analysis/2026-11-28-float-model-on-4.35.0/</code>. The drift of 683 frames in <a class="xref" href="#s31">section 31</a> is cited by the time-from-ramps plan from the Faust analysis. The render speed in <a class="xref" href="#s38">section 38</a> is cited by the draft architecture from the speed analysis. What the book's pages do and do not support, in <a class="xref" href="#s28">section 28</a> to <a class="xref" href="#s30">section 30</a> and <a class="xref" href="#s34">section 34</a>, is from <code>md/docs/references.md</code> and <code>md/analysis/2026-11-27-book-grounding/</code>. None of these was run again or checked against its own sources.</p>
-<p><strong>The quotations.</strong> One phrase of the book is quoted in <a class="xref" href="#s30">section 30</a>, as the draft architecture and the book-grounding analysis quote it. The proposed sentence for the sample frame is quoted in <a class="xref" href="#s28">section 28</a> from the core-units plan.</p>
-<p><strong>Not read.</strong> The book. The gen~ documentation. The Rust repository. The logs of the CI runs. The operator's thread archive. <a class="xref" href="#s40">Section 40</a> lists what follows from that.</p>
+<p><strong>Lean itself.</strong> What <a class="xref" href="#s12">section 12</a> and <a class="xref" href="#s13">section 13</a> say about <code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>, <code>sorryAx</code>, <code>decide</code> and <code>native_decide</code> is from the documentation comments on those declarations in the sources shipped with Lean 4.35.0 (<code>src/lean/Init/Core.lean</code>, <code>Init/Prelude.lean</code> and <code>Init/Tactics.lean</code>), and from the runs above. What <a class="xref" href="#s11">section 11</a> says about the elaborator, the proof term and the kernel is general knowledge of how Lean is built and has no citation here. Lean's reference manual was not consulted: fetching it needed an approval that nobody was present to give.</p>
+<p><strong>Figures from the analyses.</strong> The differential probe in <a class="xref" href="#s27">section 27</a> (49 lines, 87 vectors, 100,000 inputs, 48 tests) is section 5.3 of <code>md/analysis/2026-11-28-spec-and-verification-architecture/</code>. The three differences found by the blind reading in <a class="xref" href="#s24">section 24</a> are section 3 of the same analysis. The float findings in <a class="xref" href="#s38">section 38</a> and <a class="xref" href="#s39">section 39</a> are from <code>md/analysis/2026-11-27-lean-float-model/</code> and <code>md/analysis/2026-11-28-float-model-on-4.35.0/</code>. The drift of 683 frames in <a class="xref" href="#s36">section 36</a> is cited by the time-from-ramps plan from the Faust analysis. The render speed in <a class="xref" href="#s45">section 45</a> is cited by the draft architecture from the speed analysis. What the book's pages do and do not support, in <a class="xref" href="#s33">section 33</a> to <a class="xref" href="#s35">section 35</a> and <a class="xref" href="#s40">section 40</a>, is from <code>md/docs/references.md</code> and <code>md/analysis/2026-11-27-book-grounding/</code>. None of these was run again or checked against its own sources.</p>
+<p><strong>The quotations.</strong> One phrase of the book is quoted in <a class="xref" href="#s35">section 35</a>, as the draft architecture and the book-grounding analysis quote it. The proposed sentence for the sample frame is quoted in <a class="xref" href="#s33">section 33</a> from the core-units plan.</p>
+<p><strong><code>bc</code>.</strong> <code>markreveley/beatcode</code>, main branch at commit <code>d7d3254</code> (23 September 2026). Read: <code>README.md</code>; <code>SPEC.md</code>, its opening and sections 1, 2, 4, 6.1 to 6.5 and 9.1; <code>examples/poly.bc</code>; the first five lines of <code>goldens/events/poly.events.jsonl</code>; and <code>goldens/README.md</code>. <a class="xref" href="#s2">Section 2</a>, <a class="xref" href="#s3">section 3</a> and the class table in <a class="xref" href="#s45">section 45</a> rest on those. It was not built or run.</p>
+<p><strong>The operator's thread archive.</strong> Read there, in the folder for 28 November 2026: its manifest, the summary of the second thread, and the page on what is the same and what differs across Stratta and beatcode. They agree with this repository's analysis of that day and with <code>retired-doctrine.md</code>, and <a class="xref" href="#s32">section 32</a> rests on those two and not on the archive alone. Rule R33 is from repo-template's README at commit <code>00d1651</code>.</p>
+<p><strong>Two authors.</strong> This text is a merge of two tutorials written the same night by two sessions of the same model, neither knowing of the other, and joined at the operator's request. The first is the base. <a class="xref" href="#s2">Section 2</a>, <a class="xref" href="#s3">section 3</a>, <a class="xref" href="#s25">section 25</a>, <a class="xref" href="#s29">section 29</a>, <a class="xref" href="#s32">section 32</a>, <a class="xref" href="#s37">section 37</a> and <a class="xref" href="#s44">section 44</a> and their examples came from the second, as did the Markdown edition.</p>
+<p><strong>Not read.</strong> The book. The gen~ documentation. The logs of the CI runs. <a class="xref" href="#s47">Section 47</a> lists what follows from that.</p>
 <p><strong>The form.</strong> The build script, the page skeleton and the stylesheet are those of an earlier tutorial by the same author for another repository of the operator's, with the titles changed.</p></section>
 <footer class="site-footer"><p class="ik-note">Generated from <code>source/tutorial.md</code> on 29 Nov 2026 by <code>scripts/build.py</code>. The pages need no network to be read; the one thing they ask for from outside is their fonts.</p></footer>
 </main>

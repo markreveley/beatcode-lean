@@ -14,7 +14,7 @@
 <main class="prose">
 <p class="kicker">Part 6</p><h1 id="part-6-the-direction-and-what-is-next">The direction, and what is next</h1>
 <p>Everything so far is either in force or under test. This part is about what is neither: a direction on paper, and the ordered list of steps toward it.</p>
-<h3 id="s36">36. A draft and four plans</h3>
+<h3 id="s42">42. A draft and four plans</h3>
 <p><code>md/governance/ARCHITECTURE.md</code> begins, under its status line, with the words "Advisory, not adopted." It records a direction, specifies nothing and accepts nothing, and where it touches POLICY, POLICY wins. Its ten decisions, D1 to D10, are all proposed. Whether to adopt it, reword it or drop it is the operator's, and is a step in <code>next.md</code>.</p>
 <p>A <strong>plan</strong> orders work toward that direction. There are four in <code>md/plans/</code>.</p>
 <div class="table-wrap"><table>
@@ -50,7 +50,7 @@
 </table></div>
 <p>A <strong>spike</strong> is a short investigation that ends in a finding. Each spike's finding is an <strong>analysis</strong> in <code>md/analysis/</code>: a dated record of what was read, what was run, what it showed and what its author recommends. An analysis is not updated afterwards except to fix an error. By that folder's own rules it informs decisions, governs nothing, and is not evidence for any unit.</p>
 <p><code>AGENTS.md</code> gives plans the same standing in one line: a plan governs nothing. An order, a threshold or a rule written in a plan is its drafter's suggestion until the operator decides it. A reader will find the plans written with numbered decisions of their own. The numbers are for citing, as in "core-units D1", and are not a sign that anything was decided.</p>
-<h3 id="s37">37. Layers and two intermediate forms</h3>
+<h3 id="s43">43. Layers and two intermediate forms</h3>
 <p>The draft architecture divides beatcode into five layers.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -63,7 +63,7 @@
 <tbody>
 <tr>
 <td>A, the core</td>
-<td>the candidates of <a class="xref" href="part5.html#s29">section 29</a>: sample frame, signal, history, wrap, phasor and the rest</td>
+<td>the candidates of <a class="xref" href="part5.html#s34">section 34</a>: sample frame, signal, history, wrap, phasor and the rest</td>
 <td>Lean, proved</td>
 </tr>
 <tr>
@@ -88,7 +88,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Between the score and the outputs it proposes two <strong>intermediate forms</strong>: descriptions of the music that one stage hands to the next as data. The <strong>Signal IR</strong> is a patch as data, the loop-free diagram of <a class="xref" href="part5.html#s28">section 28</a>, and it is the patch-as-data candidate of the core-units plan. Outputs that compute sound sample by sample would read it. The <strong>Event IR</strong> is a list of notes, triggers and automation at exact times. Outputs that make their own sound, such as Ableton Live or a MIDI file, would read that.</p>
+<p>Between the score and the outputs it proposes two <strong>intermediate forms</strong>: descriptions of the music that one stage hands to the next as data. The <strong>Signal IR</strong> is a patch as data, the loop-free diagram of <a class="xref" href="part5.html#s33">section 33</a>, and it is the patch-as-data candidate of the core-units plan. Outputs that compute sound sample by sample would read it. The <strong>Event IR</strong> is a list of notes, triggers and automation at exact times. Outputs that make their own sound, such as Ableton Live or a MIDI file, would read that.</p>
 <figure class="ik-figure is-diagram" id="fig-flow"><div class="ik-body"><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 408" role="img" aria-labelledby="flow-title">
   <title id="flow-title">The flow the draft architecture proposes, from top to bottom. A score in text is parsed into a Score of voices, lanes and sections, which is layer C. The Score is elaborated into the Signal IR, a loop-free patch as data, evaluated once per sample frame, with memory only through history; these are layers A and B. From the Signal IR two paths lead down. On the left, sample-level targets read it directly: the bc renderer in Rust, which exists today, and Web Audio, Max with gen~ and RNBO, and Faust. On the right, discretization turns each wrap of a ramp into an event at an exact time, giving the Event IR of notes, triggers and automation, which event targets read: Ableton Live, MIDI, and bc&#x27;s event list. All of it is proposed, and none of it is built.</title>
   <defs><marker id="flow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-2)"/></marker><marker id="flow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker><marker id="flow-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--good)"/></marker><marker id="flow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--bad)"/></marker><marker id="flow-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--warm)"/></marker></defs>
@@ -156,13 +156,129 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="s38">38. <code>bc</code> and the core</h3>
+<h3 id="s44">44. Five targets and seven spikes</h3>
+<p>The draft architecture and the targets plan say this much about each target. All of it is proposed.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>target</th>
+<th>reads</th>
+<th>what the draft and the research say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>terminal and WAV: <code>bc</code></td>
+<td>the Signal IR, or its own pipeline</td>
+<td>It exists. Its behaviour is fixed by its spec and goldens.</td>
+</tr>
+<tr>
+<td>Web Audio</td>
+<td>Signal IR</td>
+<td>Custom audio code in a browser is called for 128 frames at a time, and inside that call code can step one frame at a time. Its samples are 32-bit, so clocks stay in 64-bit or come from a whole-number frame count.</td>
+</tr>
+<tr>
+<td>Max: gen~ and RNBO</td>
+<td>Signal IR</td>
+<td>The closest target to the core, which is modelled on it, and the natural place for comparisons with a reference.</td>
+</tr>
+<tr>
+<td>Ableton Live</td>
+<td>Event IR</td>
+<td>Live makes its own sound, so it gets notes, through a bridge in another repository. Automation and grooves have no tested path, and the bridge as it now stands has never been loaded in Live.</td>
+</tr>
+<tr>
+<td>a MIDI file</td>
+<td>Event IR</td>
+<td>Exact beat times rounded to the file's resolution: a declared approximation.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The declaration of <a class="xref" href="part6.html#s43">section 43</a> has a name, the <strong>capability declaration</strong>, and the plan proposes that a compiler warn on "approximately" and refuse on "not at all" unless told to drop the feature.</p>
+<p>Two existing tools could do much of a target's work. Faust is an open-source language for signal processing that compiles to many others. RNBO is Cycling '74's tool for exporting patches to the web, to C++ and to plugins. Both share the book's model. The draft's decision is that they are targets and not foundations: neither compiler is proved, so what they produce is evidence at level 3 against the Lean definitions. In the draft's words they add reach, not proof.</p>
+<p>The seven spikes of <a class="xref" href="part6.html#s42">section 42</a> tested the draft's assumptions. Their answers, from <code>md/analysis/README.md</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>spike</th>
+<th>short answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. The float model</td>
+<td><a class="xref" href="part5.html#s38">section 38</a>.</td>
+</tr>
+<tr>
+<td>2. Can Lean run audio?</td>
+<td>Compiled Lean renders a ramp and a sine table about 2,400 times faster than real time, and 64 voices 41 times faster. Fast enough to be the offline reference.</td>
+</tr>
+<tr>
+<td>3. Proved float libraries</td>
+<td>Adopt none now (<a class="xref" href="part5.html#s41">section 41</a>).</td>
+</tr>
+<tr>
+<td>4. What the book grounds</td>
+<td>The first chapter grounds the core well and the musical layer hardly at all (<a class="xref" href="part5.html#s35">section 35</a>).</td>
+</tr>
+<tr>
+<td>5. Faust as a printer for the Signal IR</td>
+<td>Printing a patch as Faust is mechanical. Use 64-bit numbers. The frame rules differ (<a class="xref" href="part5.html#s37">section 37</a>).</td>
+</tr>
+<tr>
+<td>6. gen~ and RNBO as a reference</td>
+<td>Code exported from gen~ runs without Max and may serve as a test reference. Its phasor outputs after incrementing.</td>
+</tr>
+<tr>
+<td>7. What Live accepts</td>
+<td>Notes and clips are verified in Live. Automation, grooves and tempo changes are handled nowhere.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two pieces of that research need the operator's own machine and are steps in <code>next.md</code>: five small gen~ patches to export from Max, and two tests in Live, of which one decides whether swing can be exact there.</p>
+<h3 id="s45">45. <code>bc</code> and the core</h3>
 <p>The relation between the two repositories is the part of the design most easily misread, so it has a section to itself.</p>
 <p>There are two bodies of prose, and they do different jobs. In the Rust repository, <code>SPEC.md</code> and the goldens fix what the program <code>bc</code> does, byte for byte. In this repository, the accepted statements will fix what the language means. <code>AGENTS.md</code> puts the boundary as a working rule: <code>bc</code>'s contract is its <code>SPEC.md</code> and its goldens, and nothing here changes them.</p>
-<p>When a comparison finds the two apart, step 6 of the procedure applies (<a class="xref" href="part4.html#s24">section 24</a>). A difference on purpose is written down as a departure for the operator to rule on. The architecture already names two that are coming. One is what swing does to an event that is not on the grid: <code>bc</code> leaves it alone, and a ramp reshaped for swing moves everything inside the pair. The other is which sample frame an event lands on: <code>bc</code> cuts the exact time down to a whole frame, while a trigger from a ramp fires on the first frame at or after the exact time, which is one frame later for most events.</p>
+<p><code>SPEC.md</code> sorts <code>bc</code>'s outputs into three classes by how exactly they are fixed, and the first is the one a comparison with Lean can reach bit for bit.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>class</th>
+<th>what</th>
+<th>the promise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>the event list, the random numbers, what the parser accepts</td>
+<td>the same bytes as the goldens, on any platform</td>
+</tr>
+<tr>
+<td>B</td>
+<td>the audio of an older reference kit</td>
+<td>recorded on one machine, not expected to match</td>
+</tr>
+<tr>
+<td>C</td>
+<td>this implementation's own audio</td>
+<td>identical across machines</td>
+</tr>
+</tbody>
+</table></div>
+<p>With two repositories and many kinds of document, "which one is right when two disagree" has one answer.</p>
+<ol>
+<li>The accepted statements govern what the language means.</li>
+<li>The Lean under each sentence answers to its sentence, through the blind reading. Proofs answer to the Lean statements, through the judge.</li>
+<li><code>SPEC.md</code> and the goldens govern what <code>bc</code> does. Between those two the goldens win: their own README says the implementation conforms to them, not the other way around.</li>
+<li>Where a statement and <code>SPEC.md</code> disagree, neither wins silently. <code>bc</code> keeps following its spec, the core keeps following its statement, and the difference goes to the operator.</li>
+<li>Tests and comparisons are evidence. They are never a source of what should happen.</li>
+<li>The draft architecture, the plans, the analyses, the book, the threads and this tutorial govern nothing.</li>
+</ol>
+<p>When a comparison finds the two apart, step 6 of the procedure applies (<a class="xref" href="part4.html#s27">section 27</a>). A difference on purpose is written down as a departure for the operator to rule on. The architecture already names two that are coming. One is what swing does to an event that is not on the grid: <code>bc</code> leaves it alone, and a ramp reshaped for swing moves everything inside the pair. The other is which sample frame an event lands on: <code>bc</code> cuts the exact time down to a whole frame, while a trigger from a ramp fires on the first frame at or after the exact time, which is one frame later for most events (<a class="xref" href="part5.html#s37">section 37</a>).</p>
 <p>Two of the architecture's proposed decisions say how the pair would work together. D6: Lean is the specification and the reference, and <code>bc</code> stays the engine. A research spike measured, on Lean 4.34.1, that compiled Lean renders one voice of a ramp and a sine table at about 2,400 times real time, which is fast enough to be the offline reference in comparisons. D8: how <code>bc</code> is tied to the core is open. Differential testing gives level 3. Generating the Rust from the Lean, or proving the Rust against it, would aim at level 4. The choice waits until a unit exists to compare against.</p>
 <p>One early theorem is proposed to tie the two together: that swing built from a ramp gives the same onset as <code>bc</code>'s swing for every event on the grid, at every tempo, subdivision and amount.</p>
-<h3 id="s39">39. <code>next.md</code>, step by step</h3>
+<h3 id="s46">46. <code>next.md</code>, step by step</h3>
 <p><code>next.md</code> is the ordered list of what is next, and nothing else. Each step is marked with whose it is. A step marked <code>(operator)</code> waits for him. A step marked <code>(agent)</code> is done by an agent without asking. A step marked <code>(agent, blocked on operator)</code> is an agent's once something of the operator's is done. Work that is not a step in the list is discussed with the operator before it is started.</p>
 <p>The step numbers below are looked up in <code>next.md</code> when these pages are built, so they follow the file when a step is added or moved.</p>
 <div class="table-wrap"><table>
@@ -179,84 +295,86 @@
 <td>1</td>
 <td>operator, with agent</td>
 <td>Settle the sample frame's Lean statement, then take it through the procedure. It is the procedure's first run, and it settles where a unit's files go. The agent brings the sentence, what it leaves out, and candidate Lean statements to choose between.</td>
-<td><a class="xref" href="part2.html">Part 2</a>, <a class="xref" href="part4.html">Part 4</a>, <a class="xref" href="part5.html#s28">section 28</a></td>
+<td><a class="xref" href="part2.html">Part 2</a>, <a class="xref" href="part4.html">Part 4</a>, <a class="xref" href="part5.html#s33">section 33</a></td>
 </tr>
 <tr>
 <td>2</td>
 <td>agent</td>
 <td>Find out what would make the gate of P1 more than a convention, and file the options as an analysis for the operator to choose from.</td>
-<td><a class="xref" href="part3.html#s16">section 16</a>, <a class="xref" href="part4.html#s21">section 21</a></td>
+<td><a class="xref" href="part3.html#s18">section 18</a>, <a class="xref" href="part4.html#s23">section 23</a></td>
 </tr>
 <tr>
 <td>3</td>
 <td>operator</td>
 <td>Rule on P11 to P17 and P19: keep, reword or strike each. Say whether the gen~ tutorials stay inside the reference boundary.</td>
-<td><a class="xref" href="part5.html#s31">section 31</a>, <a class="xref" href="part5.html#s32">section 32</a>, <a class="xref" href="part5.html#s33">section 33</a>, <a class="xref" href="part5.html#s34">section 34</a>, <a class="xref" href="part5.html#s35">section 35</a></td>
+<td><a class="xref" href="part5.html#s36">section 36</a>, <a class="xref" href="part5.html#s38">section 38</a>, <a class="xref" href="part5.html#s39">section 39</a>, <a class="xref" href="part5.html#s40">section 40</a>, <a class="xref" href="part5.html#s41">section 41</a></td>
 </tr>
 <tr>
 <td>4</td>
 <td>operator</td>
 <td>Read the draft architecture and the analyses, then adopt it, reword it or drop it.</td>
-<td><a class="xref" href="part6.html#s36">section 36</a>, <a class="xref" href="part6.html#s37">section 37</a>, <a class="xref" href="part6.html#s38">section 38</a></td>
+<td><a class="xref" href="part6.html#s42">section 42</a>, <a class="xref" href="part6.html#s43">section 43</a>, <a class="xref" href="part6.html#s45">section 45</a></td>
 </tr>
 <tr>
 <td>5</td>
 <td>operator</td>
 <td>Approve adding the signal operators that the first chapter needs and the candidates lack, and moving accum ahead of phasor.</td>
-<td><a class="xref" href="part5.html#s29">section 29</a>, <a class="xref" href="part5.html#s30">section 30</a></td>
+<td><a class="xref" href="part5.html#s34">section 34</a>, <a class="xref" href="part5.html#s35">section 35</a></td>
 </tr>
 <tr>
 <td>6</td>
 <td>operator, on the Mac</td>
 <td>Export five small gen~ patches from Max, before any unit cites gen~. They settle the phasor's first frame and the edge cases of wrap for the installed version.</td>
-<td><a class="xref" href="part5.html#s30">section 30</a>, <a class="xref" href="part5.html#s34">section 34</a></td>
+<td><a class="xref" href="part5.html#s35">section 35</a>, <a class="xref" href="part5.html#s40">section 40</a></td>
 </tr>
 <tr>
 <td>7</td>
 <td>agent, blocked on operator</td>
 <td>The core units, each through the procedure, after the sample frame is settled.</td>
-<td><a class="xref" href="part5.html#s29">section 29</a>, <a class="xref" href="part5.html#s32">section 32</a></td>
+<td><a class="xref" href="part5.html#s34">section 34</a>, <a class="xref" href="part5.html#s38">section 38</a></td>
 </tr>
 <tr>
 <td>8</td>
 <td>operator, in Live</td>
 <td>Load the Ableton bridge and run two tests from the Live spike. It is independent of the steps above.</td>
-<td><a class="xref" href="part6.html#s37">section 37</a></td>
+<td><a class="xref" href="part6.html#s43">section 43</a></td>
 </tr>
 <tr>
 <td>9</td>
 <td>agent, blocked on operator</td>
 <td>Time from ramps, after the phasor is accepted, starting with the decision on the reference boundary.</td>
-<td><a class="xref" href="part5.html#s30">section 30</a>, <a class="xref" href="part5.html#s31">section 31</a>, <a class="xref" href="part5.html#s34">section 34</a></td>
+<td><a class="xref" href="part5.html#s35">section 35</a>, <a class="xref" href="part5.html#s36">section 36</a>, <a class="xref" href="part5.html#s40">section 40</a></td>
 </tr>
 <tr>
 <td>10</td>
 <td>agent, blocked on operator</td>
 <td>The targets, after discretization and the beat ramp.</td>
-<td><a class="xref" href="part6.html#s37">section 37</a>, <a class="xref" href="part6.html#s38">section 38</a></td>
+<td><a class="xref" href="part5.html#s37">section 37</a>, <a class="xref" href="part6.html#s43">section 43</a>, <a class="xref" href="part6.html#s44">section 44</a>, <a class="xref" href="part6.html#s45">section 45</a></td>
 </tr>
 <tr>
 <td>11</td>
 <td>operator</td>
 <td>On his own machine, create <code>LOCAL.md</code> with one line naming the private repository that holds the book's pages.</td>
-<td><a class="xref" href="part1.html#s4">section 4</a></td>
+<td><a class="xref" href="part1.html#s6">section 6</a></td>
 </tr>
 </tbody>
 </table></div>
 <p>Seven of the eleven steps are the operator's, three more wait on him, and one, the gate, is an agent's to start now.</p>
 <p>The first step is the one that turns the method from something written into something run. <code>next.md</code> says how to begin it: open a thread in this repository and say you want to settle the sample frame.</p>
-<h3 id="s40">40. What this tutorial did not check</h3>
+<h3 id="s47">47. What this tutorial did not check</h3>
 <ul>
 <li><strong>Nothing was run on a Mac.</strong> Every run here was on Linux, in a cloud session. Whether the judge runs on a Mac is not known.</li>
 <li><strong>The procedure has not been run,</strong> by anyone, on any statement. <a class="xref" href="part4.html">Part 4</a> describes a document.</li>
-<li><strong>The comparison with <code>bc</code> was not run for this tutorial.</strong> The figures in <a class="xref" href="part4.html#s24">section 24</a> are from the analysis that ran it.</li>
+<li><strong>The comparison with <code>bc</code> was not run for this tutorial.</strong> The figures in <a class="xref" href="part4.html#s27">section 27</a> are from the analysis that ran it.</li>
 <li><strong>The research analyses were read and not run again.</strong> The figures quoted from them in <a class="xref" href="part5.html">Part 5</a> and <a class="xref" href="part6.html">Part 6</a> are theirs. Six of the seven spikes ran on Lean 4.34.1.</li>
 <li><strong>The book was not read.</strong> Everything said about it is from <code>md/docs/references.md</code> and the book-grounding analysis. The gen~ documentation was not read either.</li>
-<li><strong><code>bc</code> was not read or run.</strong> What is said of it is what this repository's documents say.</li>
-<li><strong>CI's logs were not read.</strong> The two runs of <a class="xref" href="part3.html#s19">section 19</a> are described from their reports in <code>md/tested/</code>.</li>
-<li><strong>The three extra cases of <a class="xref" href="part3.html#s17">section 17</a> ran once each,</strong> on one machine.</li>
-<li><strong>Lean's reference manual was not consulted.</strong> Fetching it needed an approval that nobody was present to give. What <a class="xref" href="part2.html#s9">section 9</a> says about the elaborator, the proof term and the kernel is general knowledge of how Lean is built, given without a citation. What <a class="xref" href="part2.html#s10">section 10</a> and <a class="xref" href="part2.html#s11">section 11</a> say about the three axioms, <code>sorry</code> and the two tactics is from the documentation comments in the sources of Lean 4.35.0, and from the runs.</li>
-<li><strong>What <code>lake check</code> counts</strong> in its line of axioms was not established (<a class="xref" href="part3.html#s14">section 14</a>).</li>
+<li><strong><code>bc</code> was not built or run.</strong> Read, at commit <code>d7d3254</code> of its repository: its README, the opening of <code>SPEC.md</code> and its sections 1, 2, 4, 6.1 to 6.5 and 9.1, <code>examples/poly.bc</code>, the first lines of that score's golden, and the goldens' README. <a class="xref" href="part1.html#s2">Section 2</a> and <a class="xref" href="part1.html#s3">section 3</a> rest on those. Everything else said of <code>bc</code> is what this repository's documents say.</li>
+<li><strong>CI's logs were not read.</strong> The two runs of <a class="xref" href="part3.html#s21">section 21</a> are described from their reports in <code>md/tested/</code>.</li>
+<li><strong>The three extra cases of <a class="xref" href="part3.html#s19">section 19</a> ran once each,</strong> on one machine.</li>
+<li><strong>The examples of <a class="xref" href="part4.html#s25">section 25</a>, <a class="xref" href="part4.html#s29">section 29</a>, <a class="xref" href="part5.html#s36">section 36</a> and <a class="xref" href="part5.html#s37">section 37</a> are the authors' own.</strong> They ran on one machine, CI does not run them, and no fresh reader has read them.</li>
+<li><strong>One thing the reading turned up.</strong> In the core-units plan, the table says the phasor depends on both history and wrap, while the step for the phasor says it depends on history alone and avoids wrap by subtracting.</li>
+<li><strong>Lean's reference manual was not consulted.</strong> Fetching it needed an approval that nobody was present to give. What <a class="xref" href="part2.html#s11">section 11</a> says about the elaborator, the proof term and the kernel is general knowledge of how Lean is built, given without a citation. What <a class="xref" href="part2.html#s12">section 12</a> and <a class="xref" href="part2.html#s13">section 13</a> say about the three axioms, <code>sorry</code> and the two tactics is from the documentation comments in the sources of Lean 4.35.0, and from the runs.</li>
+<li><strong>What <code>lake check</code> counts</strong> in its line of axioms was not established (<a class="xref" href="part3.html#s16">section 16</a>).</li>
 <li><strong>The step numbers and the status words will age.</strong> <code>state.md</code> and <code>next.md</code> are the present. This text is a reading of them at one commit.</li>
 </ul>
 <nav class="pager"><a class="prev" href="part5.html"><small>Previous</small>Part 5. The model and its numbers</a><a class="next" href="glossary.html"><small>Next</small>Glossary and sources</a></nav>

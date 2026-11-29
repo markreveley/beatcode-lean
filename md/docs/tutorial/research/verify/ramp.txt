@@ -1,0 +1,11 @@
+Lean:   Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Repo:   0d394b8 2026-11-29
+Run:    2026-11-29, Linux x86_64
+
+$ lean md/docs/tutorial/lean/Ramp.lean
+[26460, 52920, 79380, 105840]
+[26460, 52920, 79380, 105840]
+[30069, 60137, 90205, 120273]
+[30068, 60136, 90204, 120272]
+[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1]
+exit 0

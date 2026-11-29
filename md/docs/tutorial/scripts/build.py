@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the web edition of the tutorial from source/.
 
-    python3 scripts/build.py            # writes index.html, part1..6.html, glossary.html, single.html
+    python3 scripts/build.py            # writes index.html, part1..6.html, glossary.html, single.html, tutorial.md
 
 Inputs
     source/tutorial.md      the text: a start page and six parts
@@ -409,6 +409,113 @@ def contents(parts, single):
     return "\n".join(out)
 
 
+# ---------------------------------------------------------------- the Markdown edition
+
+def gh_slug(text):
+    """The anchor GitHub gives a heading."""
+    text = re.sub(r"[`*]", "", text).strip().lower()
+    text = re.sub(r"[^a-z0-9 _-]", "", text)
+    return text.replace(" ", "-")
+
+
+def markdown_edition(start, parts, terms):
+    """tutorial.md: the same text as one Markdown file that GitHub renders, with the code cut in."""
+    sec_title = {}
+    for p in parts:
+        for anchor, text in p.sections:
+            if re.match(r"s\d+$", anchor):
+                sec_title[int(anchor[1:])] = text
+    part_head = {p.n: "Part %d. %s" % (p.n, p.title) for p in parts}
+
+    def refs(text):
+        text = re.sub(r"\[\[([sS])(\d+)\]\]", lambda m: "[%s %s](#%s)" % (
+            "Section" if m.group(1) == "S" else "section", m.group(2), gh_slug(sec_title[int(m.group(2))])), text)
+        text = re.sub(r"\[\[n(\d+)\]\]", lambda m: "[%s](#%s)" % (m.group(1), gh_slug(sec_title[int(m.group(1))])), text)
+        text = re.sub(r"\[\[p(\d+)\]\]", lambda m: "[Part %s](#%s)" % (m.group(1), gh_slug(part_head[int(m.group(1))])), text)
+        return re.sub(r"\[\[g:([a-z0-9-]+)\|([^\]]+)\]\]", r"\2", text)
+
+    def body(lines):
+        out, k = [], 0
+        while k < len(lines):
+            line = lines[k]
+            if line.startswith("::: example"):
+                title = cap = ""
+                blocks = []
+                k += 1
+                while lines[k].strip() != ":::":
+                    cur = lines[k]
+                    if cur.startswith("title:"):
+                        title = cur[6:].strip()
+                    elif cur.startswith("caption:"):
+                        cap = cur[8:].strip()
+                    elif cur.startswith("@file"):
+                        lang, code, _ = cut(cur)
+                        blocks.append((lang, textwrap.dedent(code)))
+                    elif cur.startswith("```"):
+                        lang = cur[3:].strip() or "text"
+                        k += 1
+                        code = []
+                        while not lines[k].startswith("```"):
+                            code.append(lines[k])
+                            k += 1
+                        blocks.append((lang, "\n".join(code)))
+                    elif cur.strip():
+                        die("the Markdown edition does not know this line of an example: " + cur)
+                    k += 1
+                out.append("**%s**" % refs(title))
+                for lang, code in blocks:
+                    out += ["", "```%s" % lang, code, "```"]
+                out += ["", "*%s*" % refs(cap)]
+            elif line.startswith("::: note"):
+                k += 1
+                while lines[k].strip() != ":::":
+                    out.append("> " + refs(lines[k]))
+                    k += 1
+            elif line.startswith("::: diagram"):
+                name = re.search(r"file=(\S+)", line).group(1)
+                cap = []
+                k += 1
+                while lines[k].strip() != ":::":
+                    cap.append(lines[k].strip())
+                    k += 1
+                out += ["![%s](assets/diagrams/%s)" % (name[:-4], name), "", "*%s*" % refs(" ".join(cap))]
+            elif line.startswith(":::"):
+                die("the Markdown edition does not know this directive: " + line)
+            elif line.startswith('<p class="kicker">'):
+                pass
+            elif line.strip() == "@@contents":
+                for p in parts:
+                    out.append("- **[%s](#%s)** (%s)" % (part_head[p.n], gh_slug(part_head[p.n]), p.blurb))
+                    for anchor, text in p.sections:
+                        if re.match(r"s\d+$", anchor):
+                            out.append("    - [%s](#%s)" % (text, gh_slug(text)))
+                out.append("- [Glossary](#glossary) and [Sources](#sources)")
+            else:
+                out.append(refs(line))
+            k += 1
+        return out
+
+    out = ["<!-- Generated from source/ by scripts/build.py. Edit source/, not this file. -->", ""]
+    out += body(start)
+    for p in parts:
+        out += ["", "## %s" % part_head[p.n], "", "*%s.*" % (p.blurb[0].upper() + p.blurb[1:])]
+        out += body(p.lines)
+    out += ["", "## Glossary", "",
+            "Every technical term this tutorial uses, A to Z, with the section that introduces it.", ""]
+    for t in terms:
+        text = refs(" ".join(l.strip() for l in t["text"] if l.strip()))
+        out += ["**%s.** %s *Section %d.*" % (t["term"], text, t["section"]), ""]
+    out += ["## Sources", ""] + body(read("source", "sources.md").split("\n"))
+    text = "\n".join(out).rstrip("\n") + "\n"
+    heads = set(gh_slug(m) for m in re.findall(r"^#{1,3} (.+)$", text, flags=re.M))
+    for target in re.findall(r"\]\(#([^)]+)\)", text):
+        if target not in heads:
+            die("the Markdown edition links to a heading that is not there: #" + target)
+    if "[[" in text:
+        die("the Markdown edition has an unresolved reference")
+    return text
+
+
 def build():
     today = datetime.date.today().strftime("%-d %b %Y")
     start, parts = parse_tutorial()
@@ -453,6 +560,7 @@ def build():
                                         + "\n" + footer(today))
         counts = dict(STATS, terms=len(terms), sections=len(SECTION_PART))
 
+    written["tutorial.md"] = markdown_edition(start, parts, terms)
     for name, text in written.items():
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
             f.write(text)

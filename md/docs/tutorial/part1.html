@@ -18,10 +18,47 @@
 <p>A program that does all of this already exists. It is <strong><code>bc</code></strong>, written in Rust, in the public <code>beatcode</code> repository, with its own <code>SPEC.md</code> and a set of frozen outputs it must keep reproducing. The draft architecture gives the reason for a second repository: <code>bc</code> grew feature by feature, and its design began to drift faster than it could be checked. This repository rebuilds from first principles, defining each piece before anything uses it.</p>
 <p>The rebuild is in <strong>Lean</strong>. Lean is a programming language and also a <strong>proof assistant</strong>: a program in which you write definitions and claims about them, and which checks a proof of each claim mechanically. The README states the aim in one line: every part is held by the strongest evidence it can reach, and says which, proved where it can be and tested where it cannot.</p>
 <p>Three kinds of party work here. The <strong>operator</strong> is the person who owns the repository, and he is the only one who accepts a statement. An <strong>agent</strong> is an AI model working in a session, such as Claude Code or Codex. The third is Lean itself, which builds the files and refuses what does not check. <code>AGENTS.md</code> holds the working rules for agents and people alike.</p>
-<h3 id="s2">2. What exists today, and what does not</h3>
+<h3 id="s2">2. A score, line by line</h3>
+<p>The language being defined is easiest to hold in mind from one score. <code>bc</code>'s repository has four examples. This one, <code>examples/poly.bc</code>, shows the idea the language is built on.</p>
+<figure class="ik-figure is-example" id="fig-poly"><div class="ik-body"><div class="ex-title"><code>examples/poly.bc</code>, from the <code>beatcode</code> repository</div><pre><code class="language-text">tempo 100
+bars 4
+seed 13
+
+voice kick sample=kick
+  gate x...x...x...x...
+
+voice clap sample=clap gain=0.7 pan=-0.2
+  gate ....x...........
+
+voice hat sample=hat gain=0.5 pan=0.35
+  gate x.xx.x.xx.x.
+  vel [100 55 80 62 91]
+  hum 1.5
+
+voice bass synth=pluck gain=0.85
+  gate x.x..xx..x.x..x.
+  pitch [a1 a1 c2 g1 e2] div=1/8
+</code></pre>
+</div><figcaption>A score with four voices. The file's opening comment is left out.</figcaption></figure>
+<p><code>tempo 100</code> is beats per minute. <code>bars 4</code> is the length of the whole pattern, in bars of four beats. <code>seed 13</code> is a number that fixes every random-looking choice, so that the same seed gives the same result.</p>
+<p>A <strong>voice</strong> is one instrument: a name, a sound, and a few lines that say what it plays. Each of those lines is a lane.</p>
+<p>The <strong>gate lane</strong> says where the voice plays. <code>x</code> is a hit, <code>X</code> an accented hit and <code>.</code> a rest. Each character is one <strong>step</strong>. Unless a voice says otherwise, a step lasts a sixteenth note, so a bar has sixteen steps and this pattern has sixty-four.</p>
+<p>The kick's gate lane is sixteen characters long, exactly one bar. The hat's is twelve. Nothing pads it to sixteen. Step <code>i</code> of a voice reads character <code>i mod 12</code> of that lane, so the hat's pattern starts again every twelve steps while the bar starts again every sixteen, and the two line up only every forty-eight steps, which is three bars. The hat's <code>vel</code> lane (how hard each hit is) has five entries and the bass's <code>pitch</code> lane has five, and each cycles at its own length too.</p>
+<p><code>bc</code>'s documents call lanes the load-bearing idea: every lane cycles at its own length, so lanes of different lengths drift against each other and make patterns longer than any of them. Musicians call two cycles of different lengths running together <strong>polymeter</strong>. Here it costs nothing: it is what happens when two lists of different lengths are both read by step number. It is also what the control's borrowed statement in <a class="xref" href="part1.html#s5">section 5</a> is about.</p>
+<h3 id="s3">3. One event, and its two clocks</h3>
+<p><code>bc events poly.bc</code> prints the compiled events, one per line. This is the fourth line of the frozen copy in <code>goldens/events/poly.events.jsonl</code>:</p>
+<figure class="ik-figure is-example" id="fig-event"><div class="ik-body"><div class="ex-title">One event of <code>poly.bc</code></div><pre><code class="language-text">{"gain":0.5,"grid":"1/2","hum_ms":-0.737,"kind":"hat","lane_ms":0.0,"pan":0.35,"performed_s":0.299263,"step":2,"swing_ms":0.0,"vel":80,"voice":"hat"}
+</code></pre>
+</div><figcaption>The hat's hit on its step 2.</figcaption></figure>
+<p>Read it as a sentence: the voice <code>hat</code> plays its sound on its step 2, at velocity 80, and here is when.</p>
+<p>"When" is given twice, and <code>bc</code>'s specification keeps the two apart on purpose. The <strong>grid</strong> time, <code>"1/2"</code>, is where the hit sits on the page: half a beat after the start, as an exact fraction of a beat. The <strong>performed time</strong>, <code>performed_s</code>, is when it sounds, in seconds, after everything that moves a hit off the page has been applied. At 100 beats a minute a beat lasts 0.6 seconds, so half a beat is 0.3 seconds. The hit sounds at 0.299263 because <code>hum_ms</code> moved it 0.737 milliseconds early.</p>
+<p>Three things can move a hit, and each is itemized on the event. <strong>Swing</strong> delays every second subdivision. A <code>time</code> lane moves hits by amounts the score writes out. <strong>Humanize</strong>, the <code>hum</code> line, moves each hit by a small random-looking amount.</p>
+<p>"Random-looking" is exact. A program that must give the same bytes every time cannot roll dice. <code>bc</code> uses a <strong>keyed random number generator</strong>: each value is computed from what it is for. The hat's jitter at step 2 is computed from the seed, the voice's name, the word <code>hum</code> and the number 2. The same question always has the same answer, and adding a voice elsewhere in the score changes nothing here.</p>
+<p>All arithmetic on the grid uses fractions, and decimal numbers appear only at the last step. That separation returns in <a class="xref" href="part5.html#s36">section 36</a> as a rule of this repository, and the generator returns in <a class="xref" href="part4.html#s27">section 27</a> as the one part of <code>bc</code> that has been compared with Lean.</p>
+<h3 id="s4">4. What exists today, and what does not</h3>
 <p>The README says it plainly: none of the product is built here yet. <code>state.md</code> says what is true now, and a reader should go there first, because this section will age. At the commit this tutorial describes:</p>
 <ul>
-<li><strong>No Lean code of the product exists, and nothing is accepted.</strong> One sentence is proposed, for the sample frame (<a class="xref" href="part5.html#s28">section 28</a>). It has no Lean statement.</li>
+<li><strong>No Lean code of the product exists, and nothing is accepted.</strong> One sentence is proposed, for the sample frame (<a class="xref" href="part5.html#s33">section 33</a>). It has no Lean statement.</li>
 <li><strong>The rules are <code>md/governance/POLICY.md</code>,</strong> numbered P1 to P22 so that they can be cited. Eight of them, P11 to P17 and P19, were drafted at the operator's direction and are followed while his ruling on each waits as a step in <code>next.md</code>.</li>
 <li><strong>The method is <code>md/governance/PROCEDURE.md</code>:</strong> how one sentence becomes an accepted statement. It has not been run.</li>
 <li><strong><code>md/governance/ARCHITECTURE.md</code> is a draft,</strong> version 2, of a target. The operator has not adopted it.</li>
@@ -67,7 +104,7 @@
 </tbody>
 </table></div>
 <p>One more fact explains much of the wording a reader will meet. Until 28 November 2026 the repository was governed by a longer doctrine of matters, units, attempts and lenses. After two months it had one proposed sentence to show and no Lean, and the operator retired it. <code>md/docs/retired-doctrine.md</code> says what became of each part. An older analysis or thread that says "matter m0001" or "attempt 8" is speaking that retired language, and the old text is readable at commit <code>4c57075</code>.</p>
-<h3 id="s3">3. One statement followed from sentence to proof</h3>
+<h3 id="s5">5. One statement followed from sentence to proof</h3>
 <p>No statement of beatcode has gone down this path yet, so the example is borrowed. The judge's control holds a small definition and two statements about lanes. They are not a unit of beatcode, and the file says so. They are shaped exactly like one, which is why they serve here. This is the first of them, as it stands in the repository:</p>
 <figure class="ik-figure is-example" id="fig-statement-first"><div class="ik-body"><div class="ex-title">Repository: tests/judge-control/Challenge.lean</div><pre><code class="language-lean">/-- Two lanes start a cycle together exactly at the multiples of the least common
 multiple of their lengths. -/
@@ -82,7 +119,7 @@ theorem realign (m n k : Nat) :
 <li><strong>Read it blind.</strong> A fresh reader, an agent that has seen neither the sentence nor the discussion, is shown the Lean alone and writes in plain words what it says. Only then is it shown the sentence, and it says whether the two are the same.</li>
 <li><strong>Accept.</strong> The operator reads the sentence beside that reading, writes in two sentences of his own what he takes the statement to mean, and merges the pull request. The merge is the acceptance.</li>
 <li><strong>Prove and compare.</strong> An agent writes the proof in a second file and pushes it straight to <code>main</code>. Lean's judge accepts it only if it proves the accepted statement. Where a definition computes something, the agent also compares it with <code>bc</code>.</li>
-<li><strong>When <code>bc</code> and the definitions disagree,</strong> the agent reports one input and the two outputs, and the difference is sorted into one of three kinds (<a class="xref" href="part4.html#s24">section 24</a>).</li>
+<li><strong>When <code>bc</code> and the definitions disagree,</strong> the agent reports one input and the two outputs, and the difference is sorted into one of three kinds (<a class="xref" href="part4.html#s27">section 27</a>).</li>
 </ol>
 <figure class="ik-figure is-diagram" id="fig-path"><div class="ik-body"><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" role="img" aria-labelledby="path-title">
   <title id="path-title">The path of one statement, in six steps from left to right. 1: the operator and an agent settle the sentence. 2: a drafting agent drafts the Lean statement and opens a pull request. 3: a fresh reader reads the Lean alone and writes what it says, then compares that with the sentence. 4: the operator reads the sentence beside the reading, writes two sentences of his own, and merges; the merge is the acceptance. 5: an agent writes the proof, which the judge holds to the accepted statement, and compares a definition that computes with bc. 6: if bc and the definitions disagree, the agent reports one input and the two outputs. Steps 1 to 4 wait for the operator. Steps 5 and 6 land on main without him. Today steps 1 to 4 have not been run on any statement, and the judge&#x27;s half of step 5 runs on every push, on the control.</title>
@@ -134,8 +171,8 @@ theorem realign (m n k : Nat) :
 </div></div><figcaption>The path of one statement. Steps 1 to 4 are the only ones that wait for the operator. Steps 5 and 6 land without him, held by the judge.</figcaption></figure>
 <p>Two things about this path are worth holding on to.</p>
 <p>The first is where a person is needed. The steps divide at the merge. Before it, everything waits for the operator, and what he reads is a sentence and a second reader's account of the Lean. After it, nothing waits for him, because from then on a machine can do the checking: the statement is fixed, and whoever writes the proof cannot change what is being proved. <a class="xref" href="part3.html">Part 3</a> shows that the machine does refuse such changes. <a class="xref" href="part4.html">Part 4</a> explains why the part before the merge cannot be handed to a machine.</p>
-<p>The second is how much of it has happened. Today none of steps 1 to 4 has been run on any statement, which is why the procedure's status is under test. The machine half of step 5 runs on every push, on the control's borrowed statements. The comparison with <code>bc</code> was tried once, as a research probe on one small part (<a class="xref" href="part4.html#s24">section 24</a>).</p>
-<h3 id="s4">4. Where things are</h3>
+<p>The second is how much of it has happened. Today none of steps 1 to 4 has been run on any statement, which is why the procedure's status is under test. The machine half of step 5 runs on every push, on the control's borrowed statements. The comparison with <code>bc</code> was tried once, as a research probe on one small part (<a class="xref" href="part4.html#s27">section 27</a>).</p>
+<h3 id="s6">6. Where things are</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -202,7 +239,7 @@ theorem realign (m n k : Nat) :
 </tr>
 </tbody>
 </table></div>
-<p>The layout is not this repository's own. It follows <strong>repo-template</strong>, a public repository of rules that the operator's repositories share, cited as R1, R2 and so on. Two of those rules explain how work lands here. <code>state.md</code> and <code>next.md</code> are the <strong>handoff</strong>: a session starts by reading them and ends by rewriting them, and finished steps are deleted, because git has the history. And an agent commits and pushes straight to <code>main</code>, with no pull request, unless <code>AGENTS.md</code> says otherwise. Here it says otherwise for exactly one kind of file (<a class="xref" href="part4.html#s21">section 21</a>).</p>
+<p>The layout is not this repository's own. It follows <strong>repo-template</strong>, a public repository of rules that the operator's repositories share, cited as R1, R2 and so on. Two of those rules explain how work lands here. <code>state.md</code> and <code>next.md</code> are the <strong>handoff</strong>: a session starts by reading them and ends by rewriting them, and finished steps are deleted, because git has the history. And an agent commits and pushes straight to <code>main</code>, with no pull request, unless <code>AGENTS.md</code> says otherwise. Here it says otherwise for exactly one kind of file (<a class="xref" href="part4.html#s23">section 23</a>).</p>
 <p>The repository is public and some of the material it draws on is private, so tracked files name no private project. That is why the book's pages are described as "a private repository of the operator's" and never by name.</p>
 <nav class="pager"><a class="prev" href="index.html"><small>Previous</small>Start here</a><a class="next" href="part2.html"><small>Next</small>Part 2. Reading a statement</a></nav>
 <footer class="site-footer"><p class="ik-note">Generated from <code>source/tutorial.md</code> on 29 Nov 2026 by <code>scripts/build.py</code>. The pages need no network to be read; the one thing they ask for from outside is their fonts.</p></footer>

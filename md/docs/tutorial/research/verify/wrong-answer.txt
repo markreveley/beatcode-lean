@@ -1,0 +1,9 @@
+Lean:   Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Repo:   0d394b8 2026-11-29
+Run:    2026-11-29, Linux x86_64
+
+$ lean md/docs/tutorial/lean/WrongAnswer.lean
+WrongAnswer.lean:29:2: error: Tactic `decide` proved that the proposition
+  (3 ∣ 24 ∧ 4 ∣ 24) ∧ ∀ (k : Nat), k < 24 → 0 < k → ¬(3 ∣ k ∧ 4 ∣ k)
+is false
+exit 1

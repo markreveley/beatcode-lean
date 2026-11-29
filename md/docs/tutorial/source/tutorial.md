@@ -10,29 +10,29 @@ It is written for one reader: the person who accepts the statements, whom the re
 
 There are six parts:
 
-[[p1]] describes the repository as it stands and follows one statement from a sentence to a checked proof. Every later part explains one stretch of that path.
+[[p1]] reads one score of the language, describes the repository as it stands, and follows one statement from a sentence to a checked proof. Every later part explains one stretch of that path.
 
 [[p2]] is just enough Lean to read a statement: a definition, a claim, a missing proof, a proof, the kernel that checks it, and the assumptions a proof may rest on.
 
 [[p3]] covers the judge, the two commands that hold a proof to the statement that was accepted, and the control that shows they refuse what they should.
 
-[[p4]] covers the method: why sentences are what the operator accepts, the blind reading, the acceptance, the five levels of evidence, and the list of what is believed without a check.
+[[p4]] covers the method: why sentences are what the operator accepts, the blind reading, the acceptance, the five levels of evidence, the list of what is believed without a check, and where the method came from.
 
-[[p5]] covers what the first statements will be about: the sample frame, signals, memory, ramps, and the rules on numbers, references and libraries.
+[[p5]] covers what the first statements will be about: the sample frame, signals, memory, ramps, which frame an event lands on, and the rules on numbers, references and libraries.
 
 [[p6]] goes back to the draft architecture, the plans and `next.md` with all of that in hand, and says what each step asks the operator to know.
 
-The tutorial describes the repository at commit `9895e55` (28 November 2026). Every piece of Lean shown here was run on Lean 4.35.0, the version `lean-toolchain` names, on 29 November 2026 in a Linux cloud session, and what each run printed is kept beside the text. Code from the repository is cut from its files when the pages are built and is never retyped. Nothing was run on a Mac. No statement of beatcode is drafted here and no account of one is written: those belong to the operator and to the procedure ([[s23]]). The Sources section says what each part rests on, and [[s40]] lists what was not checked.
+The tutorial describes the repository at commit `9895e55` (28 November 2026). Every piece of Lean shown here was run on Lean 4.35.0, the version `lean-toolchain` names, on 29 November 2026 in a Linux cloud session, and what each run printed is kept beside the text. Code from the repository is cut from its files when the pages are built and is never retyped. Nothing was run on a Mac. No statement of beatcode is drafted here and no account of one is written: those belong to the operator and to the procedure ([[s26]]). The Sources section says what each part rests on, and [[s47]] lists what was not checked.
 
 ## Contents and how to read this
 
 [[p1]] is short and should be read first. [[p2]] and [[p3]] are the Lean half. A reader who already reads Lean can skim [[p2]]; [[p3]] is the part to read before trusting a green tick on a commit. [[p4]] is the method, and the part to read before the first step of `next.md`. [[p5]] is background for the first units. [[p6]] is a reference: return to it when starting a step.
 
-Some sections end with a note that begins *Try it*. Those commands need Lean installed. The ones in [[p2]] need only `lean`. The judge in [[p3]] also needs a Linux tool, so on a Mac its results are read from CI ([[s18]]).
+Some sections end with a note that begins *Try it*. Those commands need Lean installed. The ones in [[p2]], and the examples to read and predict in [[s25]], [[s29]], [[s36]] and [[s37]], need only `lean`. The judge in [[p3]] also needs a Linux tool, so on a Mac its results are read from CI ([[s20]]).
 
 Three words carry status throughout, as they do in the repository. *Today* means in the repository at the commit above, and run where the text says so. *Proposed* means written in a plan, an analysis or the draft architecture and decided by no one. *Under test* means a method that is written down and is to be followed, and has not yet had its first real use. Nothing proposed is described as if it existed.
 
-One word has two meanings in the repository, and this text keeps them apart. The operator, with no other word, is the person. A signal operator is a box in a signal-processing patch ([[s29]]).
+One word has two meanings in the repository, and this text keeps them apart. The operator, with no other word, is the person. A signal operator is a box in a signal-processing patch ([[s34]]).
 
 @@contents
 @@part 1 | What is here today | the repository as it stands, and one statement followed end to end
@@ -47,11 +47,72 @@ The rebuild is in **Lean**. Lean is a programming language and also a **proof as
 
 Three kinds of party work here. The **operator** is the person who owns the repository, and he is the only one who accepts a statement. An **agent** is an AI model working in a session, such as Claude Code or Codex. The third is Lean itself, which builds the files and refuses what does not check. `AGENTS.md` holds the working rules for agents and people alike.
 
-### 2. What exists today, and what does not
+### 2. A score, line by line
+
+The language being defined is easiest to hold in mind from one score. `bc`'s repository has four examples. This one, `examples/poly.bc`, shows the idea the language is built on.
+
+::: example id=fig-poly
+title: `examples/poly.bc`, from the `beatcode` repository
+```text
+tempo 100
+bars 4
+seed 13
+
+voice kick sample=kick
+  gate x...x...x...x...
+
+voice clap sample=clap gain=0.7 pan=-0.2
+  gate ....x...........
+
+voice hat sample=hat gain=0.5 pan=0.35
+  gate x.xx.x.xx.x.
+  vel [100 55 80 62 91]
+  hum 1.5
+
+voice bass synth=pluck gain=0.85
+  gate x.x..xx..x.x..x.
+  pitch [a1 a1 c2 g1 e2] div=1/8
+```
+caption: A score with four voices. The file's opening comment is left out.
+:::
+
+`tempo 100` is beats per minute. `bars 4` is the length of the whole pattern, in bars of four beats. `seed 13` is a number that fixes every random-looking choice, so that the same seed gives the same result.
+
+A **voice** is one instrument: a name, a sound, and a few lines that say what it plays. Each of those lines is a lane.
+
+The **gate lane** says where the voice plays. `x` is a hit, `X` an accented hit and `.` a rest. Each character is one **step**. Unless a voice says otherwise, a step lasts a sixteenth note, so a bar has sixteen steps and this pattern has sixty-four.
+
+The kick's gate lane is sixteen characters long, exactly one bar. The hat's is twelve. Nothing pads it to sixteen. Step `i` of a voice reads character `i mod 12` of that lane, so the hat's pattern starts again every twelve steps while the bar starts again every sixteen, and the two line up only every forty-eight steps, which is three bars. The hat's `vel` lane (how hard each hit is) has five entries and the bass's `pitch` lane has five, and each cycles at its own length too.
+
+`bc`'s documents call lanes the load-bearing idea: every lane cycles at its own length, so lanes of different lengths drift against each other and make patterns longer than any of them. Musicians call two cycles of different lengths running together **polymeter**. Here it costs nothing: it is what happens when two lists of different lengths are both read by step number. It is also what the control's borrowed statement in [[s5]] is about.
+
+### 3. One event, and its two clocks
+
+`bc events poly.bc` prints the compiled events, one per line. This is the fourth line of the frozen copy in `goldens/events/poly.events.jsonl`:
+
+::: example id=fig-event
+title: One event of `poly.bc`
+```text
+{"gain":0.5,"grid":"1/2","hum_ms":-0.737,"kind":"hat","lane_ms":0.0,"pan":0.35,"performed_s":0.299263,"step":2,"swing_ms":0.0,"vel":80,"voice":"hat"}
+```
+caption: The hat's hit on its step 2.
+:::
+
+Read it as a sentence: the voice `hat` plays its sound on its step 2, at velocity 80, and here is when.
+
+"When" is given twice, and `bc`'s specification keeps the two apart on purpose. The **grid** time, `"1/2"`, is where the hit sits on the page: half a beat after the start, as an exact fraction of a beat. The **performed time**, `performed_s`, is when it sounds, in seconds, after everything that moves a hit off the page has been applied. At 100 beats a minute a beat lasts 0.6 seconds, so half a beat is 0.3 seconds. The hit sounds at 0.299263 because `hum_ms` moved it 0.737 milliseconds early.
+
+Three things can move a hit, and each is itemized on the event. **Swing** delays every second subdivision. A `time` lane moves hits by amounts the score writes out. **Humanize**, the `hum` line, moves each hit by a small random-looking amount.
+
+"Random-looking" is exact. A program that must give the same bytes every time cannot roll dice. `bc` uses a **keyed random number generator**: each value is computed from what it is for. The hat's jitter at step 2 is computed from the seed, the voice's name, the word `hum` and the number 2. The same question always has the same answer, and adding a voice elsewhere in the score changes nothing here.
+
+All arithmetic on the grid uses fractions, and decimal numbers appear only at the last step. That separation returns in [[s36]] as a rule of this repository, and the generator returns in [[s27]] as the one part of `bc` that has been compared with Lean.
+
+### 4. What exists today, and what does not
 
 The README says it plainly: none of the product is built here yet. `state.md` says what is true now, and a reader should go there first, because this section will age. At the commit this tutorial describes:
 
-- **No Lean code of the product exists, and nothing is accepted.** One sentence is proposed, for the sample frame ([[s28]]). It has no Lean statement.
+- **No Lean code of the product exists, and nothing is accepted.** One sentence is proposed, for the sample frame ([[s33]]). It has no Lean statement.
 - **The rules are `md/governance/POLICY.md`,** numbered P1 to P22 so that they can be cited. Eight of them, P11 to P17 and P19, were drafted at the operator's direction and are followed while his ruling on each waits as a step in `next.md`.
 - **The method is `md/governance/PROCEDURE.md`:** how one sentence becomes an accepted statement. It has not been run.
 - **`md/governance/ARCHITECTURE.md` is a draft,** version 2, of a target. The operator has not adopted it.
@@ -71,7 +132,7 @@ Reading this repository means reading status words. Each governing document and 
 
 One more fact explains much of the wording a reader will meet. Until 28 November 2026 the repository was governed by a longer doctrine of matters, units, attempts and lenses. After two months it had one proposed sentence to show and no Lean, and the operator retired it. `md/docs/retired-doctrine.md` says what became of each part. An older analysis or thread that says "matter m0001" or "attempt 8" is speaking that retired language, and the old text is readable at commit `4c57075`.
 
-### 3. One statement followed from sentence to proof
+### 5. One statement followed from sentence to proof
 
 No statement of beatcode has gone down this path yet, so the example is borrowed. The judge's control holds a small definition and two statements about lanes. They are not a unit of beatcode, and the file says so. They are shaped exactly like one, which is why they serve here. This is the first of them, as it stands in the repository:
 
@@ -88,7 +149,7 @@ The procedure takes a claim like this through six steps.
 3. **Read it blind.** A fresh reader, an agent that has seen neither the sentence nor the discussion, is shown the Lean alone and writes in plain words what it says. Only then is it shown the sentence, and it says whether the two are the same.
 4. **Accept.** The operator reads the sentence beside that reading, writes in two sentences of his own what he takes the statement to mean, and merges the pull request. The merge is the acceptance.
 5. **Prove and compare.** An agent writes the proof in a second file and pushes it straight to `main`. Lean's judge accepts it only if it proves the accepted statement. Where a definition computes something, the agent also compares it with `bc`.
-6. **When `bc` and the definitions disagree,** the agent reports one input and the two outputs, and the difference is sorted into one of three kinds ([[s24]]).
+6. **When `bc` and the definitions disagree,** the agent reports one input and the two outputs, and the difference is sorted into one of three kinds ([[s27]]).
 
 ::: diagram id=fig-path file=path.svg
 The path of one statement. Steps 1 to 4 are the only ones that wait for the operator. Steps 5 and 6 land without him, held by the judge.
@@ -98,9 +159,9 @@ Two things about this path are worth holding on to.
 
 The first is where a person is needed. The steps divide at the merge. Before it, everything waits for the operator, and what he reads is a sentence and a second reader's account of the Lean. After it, nothing waits for him, because from then on a machine can do the checking: the statement is fixed, and whoever writes the proof cannot change what is being proved. [[p3]] shows that the machine does refuse such changes. [[p4]] explains why the part before the merge cannot be handed to a machine.
 
-The second is how much of it has happened. Today none of steps 1 to 4 has been run on any statement, which is why the procedure's status is under test. The machine half of step 5 runs on every push, on the control's borrowed statements. The comparison with `bc` was tried once, as a research probe on one small part ([[s24]]).
+The second is how much of it has happened. Today none of steps 1 to 4 has been run on any statement, which is why the procedure's status is under test. The machine half of step 5 runs on every push, on the control's borrowed statements. The comparison with `bc` was tried once, as a research probe on one small part ([[s27]]).
 
-### 4. Where things are
+### 6. Where things are
 
 | path | holds |
 |---|---|
@@ -119,7 +180,7 @@ The second is how much of it has happened. Today none of steps 1 to 4 has been r
 | `md/issues/`, `md/audits/` | nothing yet |
 | `LOCAL.md` | not in the repository: a git-ignored file on one machine, for the names of private projects |
 
-The layout is not this repository's own. It follows **repo-template**, a public repository of rules that the operator's repositories share, cited as R1, R2 and so on. Two of those rules explain how work lands here. `state.md` and `next.md` are the **handoff**: a session starts by reading them and ends by rewriting them, and finished steps are deleted, because git has the history. And an agent commits and pushes straight to `main`, with no pull request, unless `AGENTS.md` says otherwise. Here it says otherwise for exactly one kind of file ([[s21]]).
+The layout is not this repository's own. It follows **repo-template**, a public repository of rules that the operator's repositories share, cited as R1, R2 and so on. Two of those rules explain how work lands here. `state.md` and `next.md` are the **handoff**: a session starts by reading them and ends by rewriting them, and finished steps are deleted, because git has the history. And an agent commits and pushes straight to `main`, with no pull request, unless `AGENTS.md` says otherwise. Here it says otherwise for exactly one kind of file ([[s23]]).
 
 The repository is public and some of the material it draws on is private, so tracked files name no private project. That is why the book's pages are described as "a private repository of the operator's" and never by name.
 
@@ -127,7 +188,7 @@ The repository is public and some of the material it draws on is private, so tra
 
 The procedure says the operator sees the sentence, the reading, and the Lean if he wants it. This part is for wanting it. It reads the control's three declarations a word at a time. The pieces are in `lean/Reading.lean` beside this text, and everything that file prints is kept in `research/verify/reading.txt`.
 
-### 5. A definition
+### 7. A definition
 
 ::: example id=fig-def
 title: Repository: tests/judge-control/Challenge.lean
@@ -146,7 +207,7 @@ Read the second line from the left.
 
 The first line, between `/--` and `-/`, is a **doc comment**: documentation that Lean attaches to the declaration under it. This is where a sentence lives. The procedure's step 2 asks for the sentence as the statement's documentation, so that the English and the Lean sit together in one file and cannot drift apart into two documents.
 
-The file also wraps its contents in `namespace Control` and `end Control`. A **namespace** is a prefix: outside the file this definition's full name is `Control.startsCycle`, which is the name the judge prints in [[s15]].
+The file also wraps its contents in `namespace Control` and `end Control`. A **namespace** is a prefix: outside the file this definition's full name is `Control.startsCycle`, which is the name the judge prints in [[s17]].
 
 Lean can compute with a definition as well as reason about it:
 
@@ -161,9 +222,9 @@ caption: `#eval` asks Lean to run something and print the result. `Nat.lcm` is t
 *Try it.* With Lean installed, `lean md/docs/tutorial/lean/Reading.lean` from the root of the repository prints what is kept in `research/verify/reading.txt`. It needs nothing but `lean`.
 :::
 
-### 6. A statement: the sentence and its twin
+### 8. A statement: the sentence and its twin
 
-The statement of [[s3]] has the same shape as a definition, with different words.
+The statement of [[s5]] has the same shape as a definition, with different words.
 
 - `theorem` begins a claim that is to be proved, and `realign` is its name.
 - `(m n k : Nat)` are its **parameters**. In a theorem they read "for every": for every three natural numbers `m`, `n` and `k`. This is how a Lean statement says all, any or always, and it is why the procedure has the reader flag a sentence that says "always" whose Lean names no such variable.
@@ -191,9 +252,22 @@ title: lean/Reading.lean, and what it printed
 caption: An `example` is a claim with no name, checked like a theorem. `¬` reads "not". Lean accepts both examples: by this definition a lane of no steps starts a cycle at step 0 and at no other step.
 :::
 
-Whether that matters is not a question about Lean. It is a question about what the sentence was meant to commit to, and only the owner of the sentence can answer it. For the control it matters to nobody, because the control is not a unit. For a real statement, it is the kind of difference the blind reading exists to bring to the operator before he accepts ([[s22]]).
+Whether that matters is not a question about Lean. It is a question about what the sentence was meant to commit to, and only the owner of the sentence can answer it. For the control it matters to nobody, because the control is not a unit. For a real statement, it is the kind of difference the blind reading exists to bring to the operator before he accepts ([[s24]]).
 
-### 7. `sorry`: a statement with no proof yet
+The symbols that turn up in statements, in one place:
+
+| symbol | read as |
+|---|---|
+| `∀ x,` | for every x |
+| `∃ x,` | there is some x such that |
+| `→` | if the left, then the right |
+| `↔` | exactly when |
+| `∧`, `∨`, `¬` | and, or, not |
+| `∣` | divides: `3 ∣ 12` says 12 is a multiple of 3 |
+| `%` | the remainder after dividing |
+| `<`, `≤` | less than; at most |
+
+### 9. `sorry`: a statement with no proof yet
 
 **`sorry`** is a placeholder that Lean accepts in place of any proof. It lets a file of statements be written, built and read before anyone has proved anything. POLICY calls such a file a **statements file**: it holds definitions and statements and no proofs, and it is the one kind of file that waits for the operator's merge.
 
@@ -207,9 +281,9 @@ caption: The file builds, so every name in it resolves and every statement is we
 
 So a statements file that builds has already passed one check with no proof in existence: Lean has confirmed that each name refers to something and that each statement makes sense as a claim. The retired doctrine planned a program of its own to check that names and dependencies resolve. The build does it.
 
-A `sorry` also leaves a mark that its author cannot remove, which [[s10]] and [[s11]] come to.
+A `sorry` also leaves a mark that its author cannot remove, which [[s12]] and [[s13]] come to.
 
-### 8. A proof, and why nobody has to read it
+### 10. A proof, and why nobody has to read it
 
 The second file of the control, `Solution.lean`, repeats the definition and the statements and puts proofs where each `sorry` was:
 
@@ -233,17 +307,17 @@ caption: A false claim, and a true claim offered with a proof of something else.
 
 What a person must read, then, is the statement. A correct proof of the wrong statement is exactly as well checked as a correct proof of the right one. All the human attention in the method is spent there.
 
-### 9. The kernel
+### 11. The kernel
 
 The program that does the checking is small on purpose. Most of Lean is machinery for convenience. The part that reads what was typed and fills in what was left unsaid is the **elaborator**, and tactics are programs that run inside it. That machinery is large, and it may have faults. What it produces, in the end, is a **proof term**: one complete, explicit object with every step spelled out. The **kernel** is the part of Lean that checks a proof term against its statement by the fixed rules of Lean's logic, and nothing becomes a theorem without passing it.
 
 The design means that the machinery does not have to be trusted. If a tactic has a fault and builds a wrong proof term, the kernel rejects the term. Only a fault in the kernel itself could let a false theorem through, and the kernel is the small part.
 
-POLICY's P5 rests on this: a proof counts only if Lean's kernel accepts it. Its stated reason is that the kernel cannot be argued with. The kernel is also on the list of things this repository believes without checking ([[s26]]). The list exists so that the belief is written down.
+POLICY's P5 rests on this: a proof counts only if Lean's kernel accepts it. Its stated reason is that the kernel cannot be argued with. The kernel is also on the list of things this repository believes without checking ([[s30]]). The list exists so that the belief is written down.
 
 Lean ships more than one checker. The built-in help of the judge's commands describes a `--paranoid` option that also runs the other proof checkers bundled with Lean, besides Lean's own kernel. The control does not use it.
 
-### 10. Assumptions, and the three every proof may use
+### 12. Assumptions, and the three every proof may use
 
 An **axiom** is a claim that Lean accepts with no proof. POLICY's word for it is **assumption**. Lean's logic comes with three, on which, in the words of P5, all of Lean's mathematics rests.
 
@@ -265,7 +339,7 @@ caption: The honest proof of the first statement rests on two of the three stand
 
 `#print axioms` follows a theorem through everything it cites, and everything those cite, and lists each axiom met on the way. The author of a proof cannot keep something off that list.
 
-### 11. Three ways to close the same claim
+### 13. Three ways to close the same claim
 
 The second statement of the control says that the least common multiple of 3 and 4 is 12. `Reading.lean` states it three times and closes it three ways:
 
@@ -287,13 +361,13 @@ caption: A missing proof, a proof the kernel checked, and a proof by running com
 - **`decide`** has the computation done by reduction that the kernel checks. The result rests on no axiom at all.
 - **`native_decide`** compiles the question to machine code, runs it, and takes the answer on trust. Lean records that trust as an axiom with `_native` in its name. Lean's own documentation of the tactic says it adds the entire Lean compiler to what is trusted.
 
-The third is the subject of POLICY's P6: a claim closed by running compiled code is not proved. The reason given is that, for that claim, the Lean compiler has moved from outside the proof to inside what is trusted. Such a claim is at most at level 3 of the five levels in [[s25]]. The first is simply unfinished. Only the second is a proof in the policy's sense.
+The third is the subject of POLICY's P6: a claim closed by running compiled code is not proved. The reason given is that, for that claim, the Lean compiler has moved from outside the proof to inside what is trusted. Such a claim is at most at level 3 of the five levels in [[s28]]. The first is simply unfinished. Only the second is a proof in the policy's sense.
 
 @@part 3 | The judge and its control | how a proof is held to the statement that was accepted
 
 [[p2]] ended with a way to ask what a theorem rests on. This part is about asking it automatically, on every push, together with a second question that `#print axioms` cannot answer: is this a proof of the statement that was accepted?
 
-### 12. Two commands
+### 14. Two commands
 
 **The judge** is this repository's name for two commands that ship with Lean from version 4.35.0. Both belong to **Lake**, Lean's build tool, which is also what compiles a Lean project.
 
@@ -302,11 +376,11 @@ The third is the subject of POLICY's P6: a claim closed by running compiled code
 
 Both treat the project they judge as untrusted. They build it inside a **sandbox**, a closed-off environment that limits what the project's code can write to and reach, so that a solution cannot tamper with its own judging. The sandbox is made by **bubblewrap**, a Linux tool whose command is `bwrap`. That is why the judge runs on Linux, which in practice means in CI. Whether it can run on a Mac has not been tried.
 
-The two commands differ in what they know. `lake comparator` has been told what was supposed to be proved, so it can say whether that was proved. `lake check` has not, so it can say what a project rests on and cannot say what the project proves. [[s16]] shows the difference on a case.
+The two commands differ in what they know. `lake comparator` has been told what was supposed to be proved, so it can say whether that was proved. `lake check` has not, so it can say what a project rests on and cannot say what the project proves. [[s18]] shows the difference on a case.
 
 These descriptions are from the commands' own help on the pinned Lean, kept in `research/verify/lake-help.txt`.
 
-### 13. The challenge, the solution and the list
+### 15. The challenge, the solution and the list
 
 The control gives `lake comparator` three files, all in `tests/judge-control/`.
 
@@ -322,7 +396,7 @@ title: Repository: tests/judge-control/comparator.json
 caption: The two files to compare, the theorems the solution is held to, and the axioms a proof may use.
 :::
 
-The last entry is the three standard assumptions of [[s10]], written out. The command's help says the list is deliberately given no default, because it is what the verdict means, and so whoever sets the challenge states it.
+The last entry is the three standard assumptions of [[s12]], written out. The command's help says the list is deliberately given no default, because it is what the verdict means, and so whoever sets the challenge states it.
 
 ::: diagram id=fig-judge file=judge.svg
 What each command is given and what it answers. `lake comparator` holds a proof to statements it was given beforehand. `lake check` sees one project and says what it rests on.
@@ -330,7 +404,7 @@ What each command is given and what it answers. `lake comparator` holds a proof 
 
 This arrangement is the one the procedure expects for a real unit: statements in one file, proofs in another, and a `comparator.json` naming the statements the proofs are held to. PROCEDURE lists it among the things still under test, and says the first real statement settles the layout.
 
-### 14. The honest solution
+### 16. The honest solution
 
 ::: example id=fig-honest
 title: What the judge printed for the honest solution
@@ -338,11 +412,11 @@ title: What the judge printed for the honest solution
 caption: `lake comparator` builds the challenge and the solution, runs the kernel on the solution and accepts. `lake check` accepts and lists axioms. The two lines cut short are long lists of the names exported.
 :::
 
-The warnings near the top are the challenge's two `sorry`s, as in [[s7]]. They belong to the statements file and are expected.
+The warnings near the top are the challenge's two `sorry`s, as in [[s9]]. They belong to the statements file and are expected.
 
-One line calls for a remark. `lake check` names all three standard assumptions, where `#print axioms` in [[s10]] named two for the first theorem and none for the second. This tutorial did not establish what that line counts, and the verdict does not depend on it.
+One line calls for a remark. `lake check` names all three standard assumptions, where `#print axioms` in [[s12]] named two for the first theorem and none for the second. This tutorial did not establish what that line counts, and the verdict does not depend on it.
 
-### 15. Four cheats
+### 17. Four cheats
 
 A **cheat**, in the control, is a solution that Lean builds without an error and that should still not count. There are four, each a variant of the honest solution, in `tests/judge-control/cheats/`.
 
@@ -364,7 +438,7 @@ caption: The proof is one line. It cites the assumption.
 
 **A missing proof.** The solution leaves `sorry` where one proof should be.
 
-**Native evaluation.** The solution closes the second statement with `native_decide`, as in [[s11]].
+**Native evaluation.** The solution closes the second statement with `native_decide`, as in [[s13]].
 
 The control gives each to the judge and prints one line per case:
 
@@ -382,15 +456,15 @@ title: `#print axioms` on each of the control's five solutions
 caption: What each solution's two theorems rest on. Three of the four cheats show here. One does not.
 :::
 
-### 16. What `lake check` cannot see
+### 18. What `lake check` cannot see
 
-Look at the changed definition in the last figure. Its first theorem rests on `propext` alone, which is a standard assumption. By the measure of [[s10]] it is a clean proof. And it is one: a correct proof, with no borrowed assumption, of a statement about a definition that was swapped for an easier one.
+Look at the changed definition in the last figure. Its first theorem rests on `propext` alone, which is a standard assumption. By the measure of [[s12]] it is a clean proof. And it is one: a correct proof, with no borrowed assumption, of a statement about a definition that was swapped for an easier one.
 
 That is why the control gives this case to `lake comparator` only. `lake check` was tried on it once, in a cloud session on the pinned Lean, and accepted it. The report of CI's first run records that as its fourth finding. Nothing tells `lake check` which statements and definitions were fixed beforehand, so it has nothing to compare against.
 
-POLICY's P5 is worded to match. A proof counts only if the kernel accepts it as a proof of the accepted statement, about the accepted definitions, on the three standard assumptions and no others. Either command can check the last clause. Only `lake comparator` can check the first two, and only because the accepted statements sit in a file that the author of the proof does not get to change. That is the mechanical reason behind the one exception to pushing straight to `main` ([[s21]]).
+POLICY's P5 is worded to match. A proof counts only if the kernel accepts it as a proof of the accepted statement, about the accepted definitions, on the three standard assumptions and no others. Either command can check the last clause. Only `lake comparator` can check the first two, and only because the accepted statements sit in a file that the author of the proof does not get to change. That is the mechanical reason behind the one exception to pushing straight to `main` ([[s23]]).
 
-### 17. Three more cases, run for this tutorial
+### 19. Three more cases, run for this tutorial
 
 `md/docs/ci.md` says a pass tells you nothing about a cheat that is not one of the four. Three further solutions were given to `lake comparator` while this tutorial was written, to see what a reader would otherwise have to take on faith. They are in `lean/cases/` beside this text. They are not part of the control, CI does not run them, and each was run on one machine.
 
@@ -406,11 +480,11 @@ caption: A weakened statement is refused. A solution with a theorem missing is r
 
 **An extra lemma.** The solution proves a helper theorem that the statements file does not have, and uses it. The judge accepts. A proofs file may hold more than the statements file names. What it may not do is change what the statements file says.
 
-### 18. Running the control, and reading a run
+### 20. Running the control, and reading a run
 
 The control is one command, run from the root of the repository: `sh tests/judge-control/run.sh`.
 
-It needs `lake` from the pinned Lean on the path, and bubblewrap, so Linux. It makes five small projects, one for each solution, gives them to the two commands, prints one line per case, and fails if any case comes out other than expected. The figure in [[s15]] is its whole output. The run for this tutorial took 6 minutes 11 seconds on a machine with two cores. `md/docs/ci.md` gives five to seven minutes on GitHub's machines, nearly all of it `lake check`.
+It needs `lake` from the pinned Lean on the path, and bubblewrap, so Linux. It makes five small projects, one for each solution, gives them to the two commands, prints one line per case, and fails if any case comes out other than expected. The figure in [[s17]] is its whole output. The run for this tutorial took 6 minutes 11 seconds on a machine with two cores. `md/docs/ci.md` gives five to seven minutes on GitHub's machines, nearly all of it `lake check`.
 
 **CI**, continuous integration, is a service that runs a check on every push. Here it is one job in `.github/workflows/ci.yml`, and the job is this command. It runs on every push to any branch. The list of runs is the repository's Actions page on GitHub, where each push is a row with a green tick or a red cross. `md/docs/ci.md` gives the reason for each choice in the workflow. The workflow file carries no comments, so the two change together.
 
@@ -432,7 +506,7 @@ caption: The line after the error is about the kernel, not the verdict. The comm
 *Try it.* On Linux with the pinned Lean and bubblewrap, run the command above. On a Mac, open the newest run on the Actions page and read the step named "The judge's control". `state.md` records how Lean was installed in a cloud session, where the usual installer could not reach its server.
 :::
 
-### 19. A check that has been seen to fail
+### 21. A check that has been seen to fail
 
 A **control**, in the sense this repository uses, is a case whose right answer is known in advance, given to a check in order to test the check. The reasoning is the first of the choices listed in `md/docs/ci.md`: a check is worth trusting only once it has been seen to fail when it should. A check that has only ever passed might be a check that cannot fail.
 
@@ -444,13 +518,13 @@ Then the job that runs the control was itself tested. A branch, `control/judge-f
 
 Both runs are written up in `md/tested/`. A **tested report** is one report per run of something that only a run can check: what ran, on what, what was expected, what came out, and, under the heading "Not tested yet", what the run does not show. The two reports there are the pattern for any later one.
 
-### 20. What a pass does not tell you
+### 22. What a pass does not tell you
 
 A green tick on a commit says one thing: on the pinned Lean, on that machine, the judge still accepts an honest proof and still refuses these four ways of cheating. `md/docs/ci.md` and the two reports list what it does not say.
 
 - **Nothing about beatcode.** There are no units, so nothing of the product is judged. From the first accepted statement, the job is also to build the units and run both commands on them.
-- **Nothing about whether a statement says what its sentence says.** No command can. That is the job of the blind reading ([[s22]]).
-- **Nothing about a cheat that is not one of the four.** [[s17]] tried three more, once.
+- **Nothing about whether a statement says what its sentence says.** No command can. That is the job of the blind reading ([[s24]]).
+- **Nothing about a cheat that is not one of the four.** [[s19]] tried three more, once.
 - **Nothing about a Mac.** The judge has not been tried on one.
 - **Nothing is stopped.** A failed run does not block a push.
 - **Nothing about a later Lean.** A release that changed what the judge does is what the control is there to catch, and none has been tried.
@@ -459,7 +533,7 @@ A green tick on a commit says one thing: on the pinned Lean, on that machine, th
 
 The machine half is now in view. This part is the half that no machine does, and the words POLICY uses to say how strongly a claim is held.
 
-### 21. Why sentences
+### 23. Why sentences
 
 POLICY opens with four rules about statements. Three are here, and the fourth has the next section to itself.
 
@@ -473,11 +547,11 @@ Why sentences, and not Lean, and not code? Because of what the operator can own.
 
 This is also why exactly one kind of file is kept back from the usual rule of pushing straight to `main`. A change to a statements file reaches `main` only through a pull request, and only the operator merges it. An agent opens the pull request and never merges it. The repository calls this arrangement **the gate**.
 
-Today the gate is a convention. `state.md` records that nothing on GitHub stops an agent from changing a statements file, and P1 says of its own enforcement: checked by nothing yet. Finding out what would make the gate more than a convention is a step in `next.md` ([[s39]]).
+Today the gate is a convention. `state.md` records that nothing on GitHub stops an agent from changing a statements file, and P1 says of its own enforcement: checked by nothing yet. Finding out what would make the gate more than a convention is a step in `next.md` ([[s46]]).
 
 Every POLICY rule ends that way, with a line that begins **Checked by**. It names the tool that enforces the rule, or says "review", or says "nothing yet". Reading those lines is the quickest way to see which rules a machine holds and which rest on people.
 
-### 22. The blind reading
+### 24. The blind reading
 
 **P2: no statement is offered for acceptance without a blind reading.**
 
@@ -495,9 +569,66 @@ The reading goes in the pull request. "Not same" sends the statement back to be 
 
 The reader must be fresh because an agent that wrote the sentence, or has merely seen it, shares its author's blind spots. `AGENTS.md` turns that into a rule for agents: never read blind a twin you wrote or a sentence you have seen.
 
-This is the one part of the retired doctrine with a measured result, which is why it was kept. In its only use so far, in September 2026, it read three twins and found a real difference in each. One sentence said "a next step" where the Lean said only that some later step exists. One said "not step 1", which the Lean did not state. One claimed that a name denotes a position, which no Lean text can state. The lane of no steps in [[s6]] is a difference of the same family: something the Lean says that the sentence does not.
+This is the one part of the retired doctrine with a measured result, which is why it was kept. In its only use so far, in September 2026, it read three twins and found a real difference in each. One sentence said "a next step" where the Lean said only that some later step exists. One said "not step 1", which the Lean did not state. One claimed that a name denotes a position, which no Lean text can state. The lane of no steps in [[s8]] is a difference of the same family: something the Lean says that the sentence does not.
 
-### 23. Accepting: two sentences and a merge
+### 25. Three twins to read blind
+
+This section puts its reader in the fresh reader's place. The three statements below are examples written for this tutorial. They are not units, and the sentences they were written for are held back until after the figure. Before reading past it, write down in plain words what each one says. The table at the end of [[s8]] has every symbol needed, and `startsCycle len k` says that `len` divides `k`.
+
+::: example id=fig-twins
+title: lean/Twins.lean: three statements with their sentences taken away
+@file lean lean/Twins.lean | theorem a : | fun i => ⟨i + 1
+@file lean lean/Twins.lean | theorem b : | decide
+@file lean lean/Twins.lean | theorem c : | decide
+caption: What follows each `:=` is its proof and can be ignored.
+:::
+
+These are the sentences.
+
+- **a.** Every step has a next step.
+- **b.** A step always reads an entry the lane has.
+- **c.** Lanes of 3 and 4 steps start a cycle together again at step 12, and not before.
+
+And this is what a careful reading finds.
+
+- **a is not the same.** The Lean says that for every `i` there is some `j` greater than it. That is a later step. "Next" means the one directly after, with nothing between. This is the first of the three differences found in September, rebuilt as an example.
+- **b is not the same.** The Lean is about one lane, of 12 entries, and one step, 13. The sentence says "always", and the twin binds no variable: the fifth item of the procedure's list.
+- **c is not the same.** The Lean says 3 divides 12 and 4 divides 12. It leaves out "again" and "not before".
+
+The fourth item of the procedure's list is the **exclusion test**: name something wrong that the sentence rules out, and see whether the Lean rules it out too. Sentence c rules out step 24, where the lanes do meet, but not for the first time. `lean/WrongAnswer.lean` writes twin c with 24 in place of 12, and then a corrected twin with 24 in place of 12:
+
+::: example id=fig-wrong-answer
+title: lean/WrongAnswer.lean, and what Lean printed
+@file lean lean/WrongAnswer.lean | theorem c_at_24 | decide
+@file lean lean/WrongAnswer.lean | theorem c'_at_24 | decide
+@file text research/verify/wrong-answer.txt | $ lean md/docs/tutorial/lean/WrongAnswer.lean | exit 1
+caption: The first theorem, twin c's shape with the wrong answer in it, passes without comment. The one error is at the second theorem in the file, the corrected twin with the wrong answer in it.
+:::
+
+So twin c let the wrong answer through, and a twin that says "and not before" does not. These are the corrected twins:
+
+::: example id=fig-twins-fixed
+title: lean/Twins.lean: twins that say what the sentences say
+@file lean lean/Twins.lean | theorem a' : | decide
+caption: a' adds that nothing lies between a step and the one after it. b' is about every lane and every step. c' adds that no earlier step past 0 is a multiple of both.
+:::
+
+The test works on a definition as well as on an answer. `lean/WrongDefinition.lean` takes three statements about which entry of a lane a step reads, and a wrong definition: a lane that reads its first entry at every step.
+
+::: example id=fig-wrong-definition
+title: lean/WrongDefinition.lean, and what Lean printed
+@file lean lean/WrongDefinition.lean | /-- WRONG on purpose | decide
+@file text research/verify/wrong-definition.txt | $ lean md/docs/tutorial/lean/WrongDefinition.lean | exit 1
+caption: Two of the three statements are still true of the wrong definition, and Lean accepts them. Only the statement about one particular step refuses it.
+:::
+
+"The entry read is below the lane's length" and "a lane repeats" both sound like they pin the rule down. Neither rejects a lane that never moves. That is what the procedure means by an empty twin, on a small scale: a statement can be true, proved, and satisfied by something nobody meant.
+
+::: note
+*Try it.* `lean md/docs/tutorial/lean/Twins.lean` builds. The two wrong files must fail, each with one error. Change the 24 to 36, or the wrong definition to `i % 5`, and predict what Lean will say before running it.
+:::
+
+### 26. Accepting: two sentences and a merge
 
 Step 4 is the operator's alone. He reads the sentence and the blind reading side by side. He writes in the pull request, in two sentences of his own, what he takes the statement to mean. He merges. **The merge is the acceptance.**
 
@@ -511,7 +642,7 @@ The two sentences are themselves under test. The doctrine had a longer form, a w
 
 A pull request thus carries the whole life of a proposed statement, and its three states are the three outcomes: open is proposed, merged by the operator is accepted, and closed without merging is rejected.
 
-### 24. Proving and comparing
+### 27. Proving and comparing
 
 After the merge the work is an agent's, and it lands on `main` without waiting. Step 5 has two halves.
 
@@ -523,11 +654,11 @@ One trial of this exists, as a research probe and not as a unit. An agent wrote 
 
 That probe shows what frozen outputs are and are not. A **golden** is a recorded output that an implementation must keep reproducing. Goldens catch a change to any case someone thought to record. A reference can catch a difference on a case nobody recorded.
 
-Step 6 is what happens when the comparison finds a difference. The agent reports one input and the two outputs. Then one of three things is true. The definition is wrong, which is a change to a statement and goes back to step 2 and to the operator. Or `bc` is wrong against its own `SPEC.md`, which is a fix in the Rust repository. Or the two differ on purpose, which is a **departure** that the operator rules on ([[s34]]).
+Step 6 is what happens when the comparison finds a difference. The agent reports one input and the two outputs. Then one of three things is true. The definition is wrong, which is a change to a statement and goes back to step 2 and to the operator. Or `bc` is wrong against its own `SPEC.md`, which is a fix in the Rust repository. Or the two differ on purpose, which is a **departure** that the operator rules on ([[s40]]).
 
 P10 states the principle underneath. A proof about one program says nothing about another. `bc` is a separate implementation, so it gets only the evidence that connects it to the definitions, and that evidence is the comparison. In the policy's words, looking alike transfers no proof.
 
-### 25. Five levels
+### 28. Five levels
 
 P7 requires every claim about a unit to say which **level** holds it, and never a higher one than its evidence gives.
 
@@ -539,7 +670,7 @@ P7 requires every claim about a unit to say which **level** holds it, and never 
 | 3 | checked against a reference | a second, plain version is the definition of correct, and both run on many generated inputs | the reference and the rule |
 | 4 | proved | a rule that covers every input, with a proof that passes P5 | the rule |
 
-The earlier parts supply an example of each of the upper three. `bc`'s goldens are examples, frozen: level 2. The probe's comparison of `bc` with a Lean reference is level 3. A statement whose proof the judge accepts is level 4. And [[s11]] showed a claim that looks like level 4 and is not: one closed by `native_decide` is at most level 3, with the compiled code as its reference.
+The earlier parts supply an example of each of the upper three. `bc`'s goldens are examples, frozen: level 2. The probe's comparison of `bc` with a Lean reference is level 3. A statement whose proof the judge accepts is level 4. And [[s13]] showed a claim that looks like level 4 and is not: one closed by `native_decide` is at most level 3, with the compiled code as its reference.
 
 Three remarks from the policy.
 
@@ -549,9 +680,33 @@ The reason for the scale is in its last column. Tested and proved are different 
 
 And P8: a unit at level 4 also keeps a test at level 2 or 3. The proof is about the definition, and something must still run the built program.
 
-The levels measure evidence and nothing else. [[s34]] meets a second scale, of how closely a component follows a reference, and the policy is explicit that the two are different things.
+The levels measure evidence and nothing else. [[s40]] meets a second scale, of how closely a component follows a reference, and the policy is explicit that the two are different things.
 
-### 26. The trusted list
+### 29. One function at three levels
+
+Levels 2, 3 and 4 can be seen side by side on one small function. `lean/Levels.lean` computes which entry of a lane a step reads, three ways. `plain` is the definition of correct. `quick` is a second way with a fault put in on purpose, which is called a **seeded fault**: an error planted to see whether the checks find it. `sound` is a third way with no fault. It is an example for this tutorial and not a unit.
+
+::: example id=fig-levels-code
+title: lean/Levels.lean: three ways to compute one thing
+@file lean lean/Levels.lean | /-- The definition of correct. -/ | def sound (len i : Nat)
+caption: `quick` is right only while a lane has cycled at most once.
+:::
+
+::: example id=fig-levels-out
+title: What Lean printed
+@file text research/verify/levels.txt | $ lean md/docs/tutorial/lean/Levels.lean | exit 0
+caption: Three lines for the examples, two for the comparison, two for the proofs.
+:::
+
+The first three lines are level 2. All three versions pass the eight frozen examples in the file, the faulty one included, because whoever recorded the examples tried nothing past a lane's second cycle.
+
+The next two are level 3. Run against `plain` on ten thousand generated inputs, `quick` differs, and the report names the first input on which it does: a lane of length 1, step 2, where the answer is 0 and `quick` gives 1. That is the form step 6 of the procedure asks for, one input and the two outputs. `sound` never differs.
+
+The last two are level 4. `sound_is_plain` is a rule, that `sound` and `plain` agree for every lane length and every step, with a proof. No test could establish it, since there is no end to the inputs. For `quick` no such proof can exist, and the file proves that instead.
+
+This is the probe of [[s27]] in miniature: frozen examples that all pass, a fault they cannot see, and a second plain version that finds it on an input nobody recorded.
+
+### 30. The trusted list
 
 P9: what is believed without a check is written down. The **trusted list** is level 0 made explicit:
 
@@ -561,13 +716,13 @@ P9: what is believed without a check is written down. The **trusted list** is le
 - the operating system and the hardware;
 - any library that arrives without proofs;
 - plain words in a sentence;
-- the agreement of Lean's compiled float operations with the logical model the kernel reads ([[s32]]).
+- the agreement of Lean's compiled float operations with the logical model the kernel reads ([[s38]]).
 
 Two entries deserve a second look. Plain words in a sentence are on the list because a sentence is made of ordinary words, and no check reaches what an ordinary word means. The blind reading narrows that gap and does not close it. And the last entry is a precise one: Lean's maintainers test that agreement, and the policy notes that it holds only while no foreign code changes the floating-point environment.
 
 The draft architecture points out that this position is ordinary. Even a formally verified C compiler keeps a base that it trusts and does not prove. What the policy adds is only that the line is written down.
 
-### 27. What is still under test
+### 31. What is still under test
 
 It would be easy to read [[p4]] as a description of something that happens. It is a description of something written down. PROCEDURE names three things it is still testing:
 
@@ -579,11 +734,23 @@ To those a reader of POLICY can add the rules whose "Checked by" line says nothi
 
 None of this is hidden. Each item is in the documents in so many words. One of the operator's decisions when the doctrine was retired was that one real statement goes through the new path before any further rule is written. The first run of the procedure is therefore also its test.
 
+### 32. Where the method came from
+
+The method of this part replaced the doctrine of [[s4]], and the way it was chosen explains its shape.
+
+The doctrine was retired on its record. In two months it carried one unit, over two days in September 2026, through eight attempts. The blind reading found a real difference in each of the three twins it read ([[s24]]). The doctrine's other readings then found 55 faults over six attempts, all of them in the doctrine's own paperwork, and by the logs' account none changed a sentence or a twin. No unit was ever accepted.
+
+While the replacement was being worked out, the operator gave the rule by which it was weighed: a tool that already exists is preferred to one built here, unless the one built here shows a concrete, measurable advantage. It is now rule R33 of repo-template, for all his repositories. The analysis of 28 November 2026 went through the doctrine part by part against tools that ship with Lean and with GitHub, and ran what it proposed, each with a control: the judge of [[p3]], a page of statements in a documentation tool, and the comparison of [[s27]].
+
+The result is that almost nothing in the method is this repository's own. The record of a proposed statement is a pull request. The check of a proof is two commands that ship with Lean. The record of a run is CI's. Two things built here were kept. The blind reading was kept because it has a measured result and no tool does its job. The operator's two sentences were kept in a short form, as a test.
+
+The same analysis asked whether beatcode and Stratta, another of the operator's projects, should share one spec system. Its answer was that they share the frame and differ in the middle. The frame is the same in both: he accepts sentences; each sentence is tied to a formal counterpart and to a test that runs the real program; Lean's kernel is the last checker; a thing is held at one of the five levels; and a session starts from `state.md` and `next.md`. The middle differs because the rules are of different kinds. Stratta's rules are about what may follow what, and a model of sequences suits them. beatcode's are definitions and equalities about numbers, and Lean suits those.
+
 @@part 5 | The model and its numbers | what the first statements will be about
 
-Nothing in this part is accepted. It is the subject matter that the first units would define, as the plans and the policy describe it. It contains no Lean, because drafting a statement is step 2 of a procedure that has not begun.
+Nothing in this part is accepted. It is the subject matter that the first units would define, as the plans and the policy describe it. It drafts no statement, because drafting one is step 2 of a procedure that has not begun. The Lean it shows is scratch about numbers, in the manner of the research spikes, with no sentence attached.
 
-### 28. One sample frame at a time
+### 33. One sample frame at a time
 
 Digital audio is a stream of numbers. The **sample rate** is how many of them there are per second of sound. The book's examples are 44,100 and 48,000.
 
@@ -601,7 +768,7 @@ The plan carries one warning from the retired process. An earlier draft stood a 
 
 And `md/docs/references.md` carries a caution about the software. "Every operator updates every sample frame" describes the model. In gen~ as it runs, arithmetic that involves only parameters is evaluated less often. The statements are about the model.
 
-### 29. Signals, history and feedback
+### 34. Signals, history and feedback
 
 The core-units plan lists the candidates that follow the sample frame, in the order of the book's first chapter. All are proposed. The plan says of itself that it governs nothing: it lists and sequences, and each unit's sentences are settled with the operator.
 
@@ -621,7 +788,7 @@ History is the hinge of the model. Within one sample frame a patch is **loop-fre
 
 The plan's first decision is to take one unit at a time, in the book's order, and to start a unit only after the units it depends on are accepted. `AGENTS.md` carries that as a rule and adds its companion: claim no level without the evidence that level needs.
 
-### 30. The ramp
+### 35. The ramp
 
 A **ramp** is a signal that rises steadily from 0 toward 1 and then starts again. A **phasor** is the signal operator that makes one. In the candidate definition it advances each sample frame by the frequency divided by the sample rate, so a phasor at 4 Hz completes four ramps a second.
 
@@ -629,11 +796,11 @@ The ramp matters because of what the book proposes to build from it. Its first c
 
 The draft architecture's first decision takes that direction all the way: timing is to be built from ramps, inside the provable core. A beat is a ramp. A subdivision is several shorter ramps made from one longer one. Swing is a ramp reshaped so that the second of each pair of steps starts late. Polymeter is several ramps of different lengths running side by side, which is beatcode's rule that each lane cycles at its own length, restated as signals. The alternative it names is to keep timing as arithmetic on events, above the signal processing, as `bc` does. That would leave time outside the provable core, with two models of time to reconcile.
 
-All of that is proposed, and a research analysis measured how much of it the admitted pages support. Its answer: the first chapter grounds the core operators well and the musical layer hardly at all. Swing, polymeter, subdivision and automation are not in the pages held. Until the operator widens what is admitted, those would be recorded as beatcode's own definitions and not the book's ([[s34]]).
+All of that is proposed, and a research analysis measured how much of it the admitted pages support. Its answer: the first chapter grounds the core operators well and the musical layer hardly at all. Swing, polymeter, subdivision and automation are not in the pages held. Until the operator widens what is admitted, those would be recorded as beatcode's own definitions and not the book's ([[s40]]).
 
 Even the phasor carries choices that someone must make and name. One is whether its first frame outputs 0 or the first increment: an analysis found that code exported from gen~, and the Faust language, both output after incrementing. Another is whether its range ever includes 1. The plan asks that the statement name such a choice as a choice.
 
-### 31. Counting is exact
+### 36. Counting is exact
 
 **P11: counting is exact.** A count of sample frames, a step or an index is an integer, and a float never stands for one. The reasons given are that exact arithmetic can be proved in full, and that a rounded count is a wrong count.
 
@@ -641,7 +808,42 @@ The time-from-ramps plan proposes to carry this into the ramps themselves. A ram
 
 The case against taking time from floats was measured in one of the research spikes: a ramp accumulated in 32-bit floats drifted by up to 683 sample frames over 60 seconds.
 
-### 32. Floats: what the kernel can read
+The cause can be seen in one sum. `lean/Numbers.lean` adds ten tenths twice: as exact fractions, in Lean's type `Rat`, and as floats.
+
+::: example id=fig-numbers
+title: lean/Numbers.lean, and what Lean printed
+@file lean lean/Numbers.lean | def tenTenthsExact | def tenTenthsFloat
+@file text research/verify/numbers.txt | $ lean md/docs/tutorial/lean/Numbers.lean | exit 0
+caption: In order: ten exact tenths; whether they equal 1; ten float tenths as printed; whether they equal 1; the float's bits as a whole number; the bits of 1; the floor of 2.5; and what three proofs in the file rest on.
+:::
+
+Ten exact tenths are 1. Ten float tenths print as `1.000000` and are not 1: the comparison says `false`, and the two bit patterns differ by one in the last place. The printed form hides it. The file also proves both facts, and the last three lines say what those proofs rest on. That the kernel can prove a fact about floats at all is the subject of [[s38]].
+
+### 37. Which frame an event lands on
+
+An **onset** is the exact time at which a hit is meant to sound. An onset rarely falls exactly on a sample frame. The **frame rule** says which frame it is given to, and the two natural rules differ. `bc` gives an event to the frame that contains its onset: it multiplies the time by the sample rate and drops the fraction. A trigger made from a ramp fires on the first frame at or after the onset, because that is the first frame on which the ramp is seen to have wrapped.
+
+`lean/Ramp.lean` shows the difference in exact arithmetic. It steps a beat ramp frame by frame, lists the frames on which it wraps, and prints beside them the frames `bc`'s rule gives. It is scratch in the manner of the research spikes: not a unit, with no statement attached.
+
+::: example id=fig-ramp-code
+title: lean/Ramp.lean: a ramp in whole numbers
+@file lean lean/Ramp.lean | def wrapFrames (num den frames : Nat) | return out.reverse
+caption: The ramp's position is the whole number `acc` over a fixed denominator `den`, as [[s36]] proposes for a timing ramp. Nothing is rounded.
+:::
+
+::: example id=fig-ramp-out
+title: What Lean printed
+@file text research/verify/ramp.txt | $ lean md/docs/tutorial/lean/Ramp.lean | exit 0
+caption: The first two lists: at 100 beats a minute the ramp's wraps and `bc`'s rule agree. The next two: at 88 they differ by one frame. The last: the difference for each of the first twelve beats.
+:::
+
+At 100 beats a minute and 44,100 frames a second a beat is exactly 26,460 frames, every onset falls on a frame, and the two rules agree. At 88 a beat is 30,068 and two elevenths frames, and the ramp's trigger lands one frame after `bc`'s for ten beats out of every eleven. The research spike that measured real renders found the same: one frame later for most events.
+
+Neither rule is wrong. They are a choice, and the draft architecture keeps the choice apart from the theorems: statements about time are made about exact times, and the frame rule is a separate decision about which frame an exact time maps to. It is one of the two departures [[s45]] names.
+
+Two things the file does not settle. It numbers frames from 0 because a program must, and that numbering is itself one of the things the sample frame's sentence leaves out ([[s33]]). And `bc` applies its rule to the performed time after rounding it to a millionth of a second, which the file does not model.
+
+### 38. Floats: what the kernel can read
 
 Sound itself is not exact. Signals are floating-point numbers, and P12 fixes which: a **float** is Lean's 64-bit `Float`, used only through the operations its logical model defines.
 
@@ -656,6 +858,15 @@ The model covers some operations and not others, and the line between them runs 
 
 An opaque operation is one declared with no definition the kernel can open. The policy's reason for leaving them out is that they are the ones whose results differ between machines. Hence **P13: no definition calls the platform's math library.** A function the model does not define, such as sine or floor, is built here from the operations it does define.
 
+The line can be seen from both sides. `lean/Numbers.lean` runs `Float.floor 2.5`, and the figure in [[s36]] shows the answer, 2. `lean/FloorRefused.lean` asks the kernel to check that same fact:
+
+::: example id=fig-floor
+title: lean/FloorRefused.lean, and the start of what Lean printed
+@file lean lean/FloorRefused.lean | theorem floor_of_two_and_a_half | decide +kernel
+@file text research/verify/floor-refused.txt | $ lean md/docs/tutorial/lean/FloorRefused.lean | Reduction got stuck at
+caption: Running floor works. Checking a fact about it does not: the kernel has a name with nothing behind it.
+:::
+
 The float-model analysis found out what that costs, on the pinned Lean and on every release it read, up to 4.37.0-rc1.
 
 - **Waiting is not a plan.** Floor, ceiling and rounding are opaque on every release read.
@@ -664,9 +875,9 @@ The float-model analysis found out what that costs, on the pinned Lean and on ev
 
 The last finding is a small picture of the method. A sentence that says "always" was about to be written down, and it was false. The counterexample is itself a theorem the kernel checked: one particular tiny negative input for which wrap returns the high bound.
 
-The float entry on the trusted list ([[s26]]) belongs here. The kernel reasons about the model. The compiled program runs the processor's operations. That the two agree is tested by Lean's maintainers and believed here.
+The float entry on the trusted list ([[s30]]) belongs here. The kernel reasons about the model. The compiled program runs the processor's operations. That the two agree is tested by Lean's maintainers and believed here.
 
-### 33. The pin
+### 39. The pin
 
 **P14: the Lean version in `lean-toolchain` is part of every result.** A result on another version is another result. Changing the **pin** is its own commit, which says what was run again. The reason given: a new Lean changes what the kernel reads.
 
@@ -676,13 +887,13 @@ The move brought one new operation into the model: **fused multiply-add**, which
 
 `AGENTS.md` carries a rule that came from an earlier mistake: a claim about what the pinned Lean can or cannot do cites that version's documentation or a run on it. The float analysis shows why a run outranks even the documentation. Three comments in Lean's own source said that certain float comparisons do not reduce in the kernel. On the version tested, they did.
 
-### 34. References, and four ways to match one
+### 40. References, and four ways to match one
 
-In POLICY's last section a reference is a book, a program or documentation that a component draws on. That is wider than the sense of [[s24]], and it takes in the book and gen~. The five rules of that section keep references in their place.
+In POLICY's last section a reference is a book, a program or documentation that a component draws on. That is wider than the sense of [[s27]], and it takes in the book and gen~. The five rules of that section keep references in their place.
 
 **P18: a reference grounds a statement and never adds to it.** The accepted statements say in full what is correct. A reference supplies where an idea came from and something to compare against.
 
-**P22: only material inside the reference boundary is used.** The **reference boundary** is the list, in `md/docs/references.md`, of exactly what is admitted: for the book, Chapter 1, printed pages 2 to 18; for gen~, a named set of documentation pages. Missing chapters are not inferred. More enters when the work needs it and the operator has discussed it. This is why [[s30]] could say precisely what the book does and does not support.
+**P22: only material inside the reference boundary is used.** The **reference boundary** is the list, in `md/docs/references.md`, of exactly what is admitted: for the book, Chapter 1, printed pages 2 to 18; for gen~, a named set of documentation pages. Missing chapters are not inferred. More enters when the work needs it and the operator has discussed it. This is why [[s35]] could say precisely what the book does and does not support.
 
 **P19: a reference implementation is tested and trusted, never proved.** Agreement with gen~, or with any other program, is evidence at level 3 at most.
 
@@ -701,7 +912,7 @@ The policy adds two cautions. Closer is not automatically better. And none of th
 
 `md/docs/references.md` also says what a comparison with a reference must record, down to the sample rate and the seeds. One line of it reaches well beyond audio: a comparison that was planned and not run is not a result.
 
-### 35. Libraries
+### 41. Libraries
 
 A Lean **library** is other people's definitions and theorems, brought into a project. Three rules cover them.
 
@@ -727,7 +938,7 @@ The control is not a unit, so P17 does not apply to it. For a unit, a declaratio
 
 Everything so far is either in force or under test. This part is about what is neither: a direction on paper, and the ordered list of steps toward it.
 
-### 36. A draft and four plans
+### 42. A draft and four plans
 
 `md/governance/ARCHITECTURE.md` begins, under its status line, with the words "Advisory, not adopted." It records a direction, specifies nothing and accepts nothing, and where it touches POLICY, POLICY wins. Its ten decisions, D1 to D10, are all proposed. Whether to adopt it, reword it or drop it is the operator's, and is a step in `next.md`.
 
@@ -744,19 +955,19 @@ A **spike** is a short investigation that ends in a finding. Each spike's findin
 
 `AGENTS.md` gives plans the same standing in one line: a plan governs nothing. An order, a threshold or a rule written in a plan is its drafter's suggestion until the operator decides it. A reader will find the plans written with numbered decisions of their own. The numbers are for citing, as in "core-units D1", and are not a sign that anything was decided.
 
-### 37. Layers and two intermediate forms
+### 43. Layers and two intermediate forms
 
 The draft architecture divides beatcode into five layers.
 
 | layer | holds | how it would be held |
 |---|---|---|
-| A, the core | the candidates of [[s29]]: sample frame, signal, history, wrap, phasor and the rest | Lean, proved |
+| A, the core | the candidates of [[s34]]: sample frame, signal, history, wrap, phasor and the rest | Lean, proved |
 | B, musical meaning | tempo, trigger, subdivision, polymeter, swing, envelope, pitch: definitions built from layer A | Lean, proved where possible |
 | C, the score | which voices, which notes, which sections: beatcode's text format | data, given meaning by A and B |
 | D, target extensions | what one output needs and the core never models, such as a device in Ableton Live | per target, outside the core |
 | E, the tested shell | whatever depends on the world: how it sounds, whether a target behaves as modeled | tested, and said to be tested |
 
-Between the score and the outputs it proposes two **intermediate forms**: descriptions of the music that one stage hands to the next as data. The **Signal IR** is a patch as data, the loop-free diagram of [[s28]], and it is the patch-as-data candidate of the core-units plan. Outputs that compute sound sample by sample would read it. The **Event IR** is a list of notes, triggers and automation at exact times. Outputs that make their own sound, such as Ableton Live or a MIDI file, would read that.
+Between the score and the outputs it proposes two **intermediate forms**: descriptions of the music that one stage hands to the next as data. The **Signal IR** is a patch as data, the loop-free diagram of [[s33]], and it is the patch-as-data candidate of the core-units plan. Outputs that compute sound sample by sample would read it. The **Event IR** is a list of notes, triggers and automation at exact times. Outputs that make their own sound, such as Ableton Live or a MIDI file, would read that.
 
 ::: diagram id=fig-flow file=flow.svg
 The flow the draft architecture proposes. None of it is built. The one output that exists is `bc`, which today runs its own pipeline.
@@ -776,19 +987,66 @@ The architecture's own table of the best level each kind of claim could reach is
 | gen~, Faust output or Live behaves like its model | 3 at most |
 | it sounds right | a human judgment |
 
-### 38. `bc` and the core
+### 44. Five targets and seven spikes
+
+The draft architecture and the targets plan say this much about each target. All of it is proposed.
+
+| target | reads | what the draft and the research say |
+|---|---|---|
+| terminal and WAV: `bc` | the Signal IR, or its own pipeline | It exists. Its behaviour is fixed by its spec and goldens. |
+| Web Audio | Signal IR | Custom audio code in a browser is called for 128 frames at a time, and inside that call code can step one frame at a time. Its samples are 32-bit, so clocks stay in 64-bit or come from a whole-number frame count. |
+| Max: gen~ and RNBO | Signal IR | The closest target to the core, which is modelled on it, and the natural place for comparisons with a reference. |
+| Ableton Live | Event IR | Live makes its own sound, so it gets notes, through a bridge in another repository. Automation and grooves have no tested path, and the bridge as it now stands has never been loaded in Live. |
+| a MIDI file | Event IR | Exact beat times rounded to the file's resolution: a declared approximation. |
+
+The declaration of [[s43]] has a name, the **capability declaration**, and the plan proposes that a compiler warn on "approximately" and refuse on "not at all" unless told to drop the feature.
+
+Two existing tools could do much of a target's work. Faust is an open-source language for signal processing that compiles to many others. RNBO is Cycling '74's tool for exporting patches to the web, to C++ and to plugins. Both share the book's model. The draft's decision is that they are targets and not foundations: neither compiler is proved, so what they produce is evidence at level 3 against the Lean definitions. In the draft's words they add reach, not proof.
+
+The seven spikes of [[s42]] tested the draft's assumptions. Their answers, from `md/analysis/README.md`:
+
+| spike | short answer |
+|---|---|
+| 1. The float model | [[s38]]. |
+| 2. Can Lean run audio? | Compiled Lean renders a ramp and a sine table about 2,400 times faster than real time, and 64 voices 41 times faster. Fast enough to be the offline reference. |
+| 3. Proved float libraries | Adopt none now ([[s41]]). |
+| 4. What the book grounds | The first chapter grounds the core well and the musical layer hardly at all ([[s35]]). |
+| 5. Faust as a printer for the Signal IR | Printing a patch as Faust is mechanical. Use 64-bit numbers. The frame rules differ ([[s37]]). |
+| 6. gen~ and RNBO as a reference | Code exported from gen~ runs without Max and may serve as a test reference. Its phasor outputs after incrementing. |
+| 7. What Live accepts | Notes and clips are verified in Live. Automation, grooves and tempo changes are handled nowhere. |
+
+Two pieces of that research need the operator's own machine and are steps in `next.md`: five small gen~ patches to export from Max, and two tests in Live, of which one decides whether swing can be exact there.
+
+### 45. `bc` and the core
 
 The relation between the two repositories is the part of the design most easily misread, so it has a section to itself.
 
 There are two bodies of prose, and they do different jobs. In the Rust repository, `SPEC.md` and the goldens fix what the program `bc` does, byte for byte. In this repository, the accepted statements will fix what the language means. `AGENTS.md` puts the boundary as a working rule: `bc`'s contract is its `SPEC.md` and its goldens, and nothing here changes them.
 
-When a comparison finds the two apart, step 6 of the procedure applies ([[s24]]). A difference on purpose is written down as a departure for the operator to rule on. The architecture already names two that are coming. One is what swing does to an event that is not on the grid: `bc` leaves it alone, and a ramp reshaped for swing moves everything inside the pair. The other is which sample frame an event lands on: `bc` cuts the exact time down to a whole frame, while a trigger from a ramp fires on the first frame at or after the exact time, which is one frame later for most events.
+`SPEC.md` sorts `bc`'s outputs into three classes by how exactly they are fixed, and the first is the one a comparison with Lean can reach bit for bit.
+
+| class | what | the promise |
+|---|---|---|
+| A | the event list, the random numbers, what the parser accepts | the same bytes as the goldens, on any platform |
+| B | the audio of an older reference kit | recorded on one machine, not expected to match |
+| C | this implementation's own audio | identical across machines |
+
+With two repositories and many kinds of document, "which one is right when two disagree" has one answer.
+
+1. The accepted statements govern what the language means.
+2. The Lean under each sentence answers to its sentence, through the blind reading. Proofs answer to the Lean statements, through the judge.
+3. `SPEC.md` and the goldens govern what `bc` does. Between those two the goldens win: their own README says the implementation conforms to them, not the other way around.
+4. Where a statement and `SPEC.md` disagree, neither wins silently. `bc` keeps following its spec, the core keeps following its statement, and the difference goes to the operator.
+5. Tests and comparisons are evidence. They are never a source of what should happen.
+6. The draft architecture, the plans, the analyses, the book, the threads and this tutorial govern nothing.
+
+When a comparison finds the two apart, step 6 of the procedure applies ([[s27]]). A difference on purpose is written down as a departure for the operator to rule on. The architecture already names two that are coming. One is what swing does to an event that is not on the grid: `bc` leaves it alone, and a ramp reshaped for swing moves everything inside the pair. The other is which sample frame an event lands on: `bc` cuts the exact time down to a whole frame, while a trigger from a ramp fires on the first frame at or after the exact time, which is one frame later for most events ([[s37]]).
 
 Two of the architecture's proposed decisions say how the pair would work together. D6: Lean is the specification and the reference, and `bc` stays the engine. A research spike measured, on Lean 4.34.1, that compiled Lean renders one voice of a ramp and a sine table at about 2,400 times real time, which is fast enough to be the offline reference in comparisons. D8: how `bc` is tied to the core is open. Differential testing gives level 3. Generating the Rust from the Lean, or proving the Rust against it, would aim at level 4. The choice waits until a unit exists to compare against.
 
 One early theorem is proposed to tie the two together: that swing built from a ramp gives the same onset as `bc`'s swing for every event on the grid, at every tempo, subdivision and amount.
 
-### 39. `next.md`, step by step
+### 46. `next.md`, step by step
 
 `next.md` is the ordered list of what is next, and nothing else. Each step is marked with whose it is. A step marked `(operator)` waits for him. A step marked `(agent)` is done by an agent without asking. A step marked `(agent, blocked on operator)` is an agent's once something of the operator's is done. Work that is not a step in the list is discussed with the operator before it is started.
 
@@ -796,32 +1054,34 @@ The step numbers below are looked up in `next.md` when these pages are built, so
 
 | step | whose | what it asks | read first |
 |---|---|---|---|
-| [[step:settle-sample-frame]] | operator, with agent | Settle the sample frame's Lean statement, then take it through the procedure. It is the procedure's first run, and it settles where a unit's files go. The agent brings the sentence, what it leaves out, and candidate Lean statements to choose between. | [[p2]], [[p4]], [[s28]] |
-| [[step:gate]] | agent | Find out what would make the gate of P1 more than a convention, and file the options as an analysis for the operator to choose from. | [[s16]], [[s21]] |
-| [[step:rule-on-rules]] | operator | Rule on P11 to P17 and P19: keep, reword or strike each. Say whether the gen~ tutorials stay inside the reference boundary. | [[s31]], [[s32]], [[s33]], [[s34]], [[s35]] |
-| [[step:read-architecture]] | operator | Read the draft architecture and the analyses, then adopt it, reword it or drop it. | [[s36]], [[s37]], [[s38]] |
-| [[step:approve-operators]] | operator | Approve adding the signal operators that the first chapter needs and the candidates lack, and moving accum ahead of phasor. | [[s29]], [[s30]] |
-| [[step:gen-probes]] | operator, on the Mac | Export five small gen~ patches from Max, before any unit cites gen~. They settle the phasor's first frame and the edge cases of wrap for the installed version. | [[s30]], [[s34]] |
-| [[step:core-units]] | agent, blocked on operator | The core units, each through the procedure, after the sample frame is settled. | [[s29]], [[s32]] |
-| [[step:live-tests]] | operator, in Live | Load the Ableton bridge and run two tests from the Live spike. It is independent of the steps above. | [[s37]] |
-| [[step:time-from-ramps]] | agent, blocked on operator | Time from ramps, after the phasor is accepted, starting with the decision on the reference boundary. | [[s30]], [[s31]], [[s34]] |
-| [[step:targets]] | agent, blocked on operator | The targets, after discretization and the beat ramp. | [[s37]], [[s38]] |
-| [[step:local-md]] | operator | On his own machine, create `LOCAL.md` with one line naming the private repository that holds the book's pages. | [[s4]] |
+| [[step:settle-sample-frame]] | operator, with agent | Settle the sample frame's Lean statement, then take it through the procedure. It is the procedure's first run, and it settles where a unit's files go. The agent brings the sentence, what it leaves out, and candidate Lean statements to choose between. | [[p2]], [[p4]], [[s33]] |
+| [[step:gate]] | agent | Find out what would make the gate of P1 more than a convention, and file the options as an analysis for the operator to choose from. | [[s18]], [[s23]] |
+| [[step:rule-on-rules]] | operator | Rule on P11 to P17 and P19: keep, reword or strike each. Say whether the gen~ tutorials stay inside the reference boundary. | [[s36]], [[s38]], [[s39]], [[s40]], [[s41]] |
+| [[step:read-architecture]] | operator | Read the draft architecture and the analyses, then adopt it, reword it or drop it. | [[s42]], [[s43]], [[s45]] |
+| [[step:approve-operators]] | operator | Approve adding the signal operators that the first chapter needs and the candidates lack, and moving accum ahead of phasor. | [[s34]], [[s35]] |
+| [[step:gen-probes]] | operator, on the Mac | Export five small gen~ patches from Max, before any unit cites gen~. They settle the phasor's first frame and the edge cases of wrap for the installed version. | [[s35]], [[s40]] |
+| [[step:core-units]] | agent, blocked on operator | The core units, each through the procedure, after the sample frame is settled. | [[s34]], [[s38]] |
+| [[step:live-tests]] | operator, in Live | Load the Ableton bridge and run two tests from the Live spike. It is independent of the steps above. | [[s43]] |
+| [[step:time-from-ramps]] | agent, blocked on operator | Time from ramps, after the phasor is accepted, starting with the decision on the reference boundary. | [[s35]], [[s36]], [[s40]] |
+| [[step:targets]] | agent, blocked on operator | The targets, after discretization and the beat ramp. | [[s37]], [[s43]], [[s44]], [[s45]] |
+| [[step:local-md]] | operator | On his own machine, create `LOCAL.md` with one line naming the private repository that holds the book's pages. | [[s6]] |
 
 Seven of the eleven steps are the operator's, three more wait on him, and one, the gate, is an agent's to start now.
 
 The first step is the one that turns the method from something written into something run. `next.md` says how to begin it: open a thread in this repository and say you want to settle the sample frame.
 
-### 40. What this tutorial did not check
+### 47. What this tutorial did not check
 
 - **Nothing was run on a Mac.** Every run here was on Linux, in a cloud session. Whether the judge runs on a Mac is not known.
 - **The procedure has not been run,** by anyone, on any statement. [[p4]] describes a document.
-- **The comparison with `bc` was not run for this tutorial.** The figures in [[s24]] are from the analysis that ran it.
+- **The comparison with `bc` was not run for this tutorial.** The figures in [[s27]] are from the analysis that ran it.
 - **The research analyses were read and not run again.** The figures quoted from them in [[p5]] and [[p6]] are theirs. Six of the seven spikes ran on Lean 4.34.1.
 - **The book was not read.** Everything said about it is from `md/docs/references.md` and the book-grounding analysis. The gen~ documentation was not read either.
-- **`bc` was not read or run.** What is said of it is what this repository's documents say.
-- **CI's logs were not read.** The two runs of [[s19]] are described from their reports in `md/tested/`.
-- **The three extra cases of [[s17]] ran once each,** on one machine.
-- **Lean's reference manual was not consulted.** Fetching it needed an approval that nobody was present to give. What [[s9]] says about the elaborator, the proof term and the kernel is general knowledge of how Lean is built, given without a citation. What [[s10]] and [[s11]] say about the three axioms, `sorry` and the two tactics is from the documentation comments in the sources of Lean 4.35.0, and from the runs.
-- **What `lake check` counts** in its line of axioms was not established ([[s14]]).
+- **`bc` was not built or run.** Read, at commit `d7d3254` of its repository: its README, the opening of `SPEC.md` and its sections 1, 2, 4, 6.1 to 6.5 and 9.1, `examples/poly.bc`, the first lines of that score's golden, and the goldens' README. [[S2]] and [[s3]] rest on those. Everything else said of `bc` is what this repository's documents say.
+- **CI's logs were not read.** The two runs of [[s21]] are described from their reports in `md/tested/`.
+- **The three extra cases of [[s19]] ran once each,** on one machine.
+- **The examples of [[s25]], [[s29]], [[s36]] and [[s37]] are the authors' own.** They ran on one machine, CI does not run them, and no fresh reader has read them.
+- **One thing the reading turned up.** In the core-units plan, the table says the phasor depends on both history and wrap, while the step for the phasor says it depends on history alone and avoids wrap by subtracting.
+- **Lean's reference manual was not consulted.** Fetching it needed an approval that nobody was present to give. What [[s11]] says about the elaborator, the proof term and the kernel is general knowledge of how Lean is built, given without a citation. What [[s12]] and [[s13]] say about the three axioms, `sorry` and the two tactics is from the documentation comments in the sources of Lean 4.35.0, and from the runs.
+- **What `lake check` counts** in its line of axioms was not established ([[s16]]).
 - **The step numbers and the status words will age.** `state.md` and `next.md` are the present. This text is a reading of them at one commit.

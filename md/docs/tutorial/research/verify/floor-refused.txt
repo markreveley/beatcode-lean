@@ -1,0 +1,17 @@
+Lean:   Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Repo:   0d394b8 2026-11-29
+Run:    2026-11-29, Linux x86_64
+
+$ lean md/docs/tutorial/lean/FloorRefused.lean
+FloorRefused.lean:13:2: error: Tactic `decide` failed to reduce
+  @decide (Float.floor 2.5 = 2.0) (instDecidableEqFloat (Float.floor 2.5) 2.0)
+to `true` or `false`.
+
+Reduction got stuck at
+  (↑(Float.floor 2.5).1.toBits.toBitVec.toFin).beq
+    ↑{
+            toBitVec :=
+              Float.Model.UnpackedFloat.pack Float.Model.Format.binary64
+                (Float.Model.UnpackedFloat.div Float.Model.Format.binary64 (Nat.toUInt64 20).toFloat.toModel.unpack
+                  Float.exactlyRepresentablePowersOfTen[1].toModel.unpack) }.toBitVec.toFin
+exit 1

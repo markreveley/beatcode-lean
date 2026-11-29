@@ -14,16 +14,16 @@
 <main class="prose">
 <p class="kicker">Part 4</p><h1 id="part-4-from-a-sentence-to-an-accepted-statement">From a sentence to an accepted statement</h1>
 <p>The machine half is now in view. This part is the half that no machine does, and the words POLICY uses to say how strongly a claim is held.</p>
-<h3 id="s21">21. Why sentences</h3>
+<h3 id="s23">23. Why sentences</h3>
 <p>POLICY opens with four rules about statements. Three are here, and the fourth has the next section to itself.</p>
 <p><strong>P1: only the operator accepts a statement.</strong> The reason given is that a sentence other work rests on needs an owner who can be held to it.</p>
 <p><strong>P3: what is accepted is what the statements file says, and nothing else.</strong> Agreement in a discussion accepts nothing. Neither does a commit, a plan, a book or a thread. A thread records how a sentence was reached and adds nothing to it. If what was settled in discussion and what the file says ever differ, the difference is reported to the operator and not quietly added. The reason given: otherwise there are two specifications and no way to tell which one binds.</p>
 <p><strong>P4: a statement is there because the language needs it.</strong> No claim is added in order to have something to prove. Each added sentence is one more thing the operator must read and own.</p>
 <p>Why sentences, and not Lean, and not code? Because of what the operator can own. The analysis that led to the present method says it directly: he does not read Lean or Rust, so most of what waited for his approval in those languages would be stamped and not read. A sentence he can read, question and be held to. Everything under the sentence is then checked by something other than him: the Lean by a fresh reader, once, and the proof by the judge, on every push.</p>
 <p>This is also why exactly one kind of file is kept back from the usual rule of pushing straight to <code>main</code>. A change to a statements file reaches <code>main</code> only through a pull request, and only the operator merges it. An agent opens the pull request and never merges it. The repository calls this arrangement <strong>the gate</strong>.</p>
-<p>Today the gate is a convention. <code>state.md</code> records that nothing on GitHub stops an agent from changing a statements file, and P1 says of its own enforcement: checked by nothing yet. Finding out what would make the gate more than a convention is a step in <code>next.md</code> (<a class="xref" href="part6.html#s39">section 39</a>).</p>
+<p>Today the gate is a convention. <code>state.md</code> records that nothing on GitHub stops an agent from changing a statements file, and P1 says of its own enforcement: checked by nothing yet. Finding out what would make the gate more than a convention is a step in <code>next.md</code> (<a class="xref" href="part6.html#s46">section 46</a>).</p>
 <p>Every POLICY rule ends that way, with a line that begins <strong>Checked by</strong>. It names the tool that enforces the rule, or says "review", or says "nothing yet". Reading those lines is the quickest way to see which rules a machine holds and which rest on people.</p>
-<h3 id="s22">22. The blind reading</h3>
+<h3 id="s24">24. The blind reading</h3>
 <p><strong>P2: no statement is offered for acceptance without a blind reading.</strong></p>
 <p>The problem it answers is the one no tool touches. The judge can tell whether a proof proves a Lean statement. Nothing can tell, mechanically, whether the Lean statement says what the English sentence says. A twin can be true, and provable, and still leave out something its sentence commits to.</p>
 <p>A <strong>blind reading</strong> is done by a <strong>fresh reader</strong>: an agent that took no part in writing the sentence or the Lean and shares no context with whoever did. PROCEDURE's step 3 fixes what it does, in order.</p>
@@ -36,23 +36,104 @@
 </ol>
 <p>The reading goes in the pull request. "Not same" sends the statement back to be redrafted, or the sentence back to be settled again.</p>
 <p>The reader must be fresh because an agent that wrote the sentence, or has merely seen it, shares its author's blind spots. <code>AGENTS.md</code> turns that into a rule for agents: never read blind a twin you wrote or a sentence you have seen.</p>
-<p>This is the one part of the retired doctrine with a measured result, which is why it was kept. In its only use so far, in September 2026, it read three twins and found a real difference in each. One sentence said "a next step" where the Lean said only that some later step exists. One said "not step 1", which the Lean did not state. One claimed that a name denotes a position, which no Lean text can state. The lane of no steps in <a class="xref" href="part2.html#s6">section 6</a> is a difference of the same family: something the Lean says that the sentence does not.</p>
-<h3 id="s23">23. Accepting: two sentences and a merge</h3>
+<p>This is the one part of the retired doctrine with a measured result, which is why it was kept. In its only use so far, in September 2026, it read three twins and found a real difference in each. One sentence said "a next step" where the Lean said only that some later step exists. One said "not step 1", which the Lean did not state. One claimed that a name denotes a position, which no Lean text can state. The lane of no steps in <a class="xref" href="part2.html#s8">section 8</a> is a difference of the same family: something the Lean says that the sentence does not.</p>
+<h3 id="s25">25. Three twins to read blind</h3>
+<p>This section puts its reader in the fresh reader's place. The three statements below are examples written for this tutorial. They are not units, and the sentences they were written for are held back until after the figure. Before reading past it, write down in plain words what each one says. The table at the end of <a class="xref" href="part2.html#s8">section 8</a> has every symbol needed, and <code>startsCycle len k</code> says that <code>len</code> divides <code>k</code>.</p>
+<figure class="ik-figure is-example" id="fig-twins"><div class="ik-body"><div class="ex-title">lean/Twins.lean: three statements with their sentences taken away</div><pre><code class="language-lean">theorem a : ∀ i : Nat, ∃ j : Nat, i &lt; j :=
+  fun i =&gt; ⟨i + 1, Nat.lt_succ_self i⟩
+</code></pre>
+<pre><code class="language-lean">theorem b : 13 % 12 &lt; 12 := by
+  decide
+</code></pre>
+<pre><code class="language-lean">theorem c : startsCycle 3 12 ∧ startsCycle 4 12 := by
+  unfold startsCycle
+  decide
+</code></pre>
+</div><figcaption>What follows each <code>:=</code> is its proof and can be ignored.</figcaption></figure>
+<p>These are the sentences.</p>
+<ul>
+<li><strong>a.</strong> Every step has a next step.</li>
+<li><strong>b.</strong> A step always reads an entry the lane has.</li>
+<li><strong>c.</strong> Lanes of 3 and 4 steps start a cycle together again at step 12, and not before.</li>
+</ul>
+<p>And this is what a careful reading finds.</p>
+<ul>
+<li><strong>a is not the same.</strong> The Lean says that for every <code>i</code> there is some <code>j</code> greater than it. That is a later step. "Next" means the one directly after, with nothing between. This is the first of the three differences found in September, rebuilt as an example.</li>
+<li><strong>b is not the same.</strong> The Lean is about one lane, of 12 entries, and one step, 13. The sentence says "always", and the twin binds no variable: the fifth item of the procedure's list.</li>
+<li><strong>c is not the same.</strong> The Lean says 3 divides 12 and 4 divides 12. It leaves out "again" and "not before".</li>
+</ul>
+<p>The fourth item of the procedure's list is the <strong>exclusion test</strong>: name something wrong that the sentence rules out, and see whether the Lean rules it out too. Sentence c rules out step 24, where the lanes do meet, but not for the first time. <code>lean/WrongAnswer.lean</code> writes twin c with 24 in place of 12, and then a corrected twin with 24 in place of 12:</p>
+<figure class="ik-figure is-example" id="fig-wrong-answer"><div class="ik-body"><div class="ex-title">lean/WrongAnswer.lean, and what Lean printed</div><pre><code class="language-lean">theorem c_at_24 : startsCycle 3 24 ∧ startsCycle 4 24 := by
+  unfold startsCycle
+  decide
+</code></pre>
+<pre><code class="language-lean">theorem c'_at_24 : (startsCycle 3 24 ∧ startsCycle 4 24) ∧
+    ∀ k : Nat, k &lt; 24 → 0 &lt; k → ¬ (startsCycle 3 k ∧ startsCycle 4 k) := by
+  unfold startsCycle
+  decide
+</code></pre>
+<pre><code class="language-text">$ lean md/docs/tutorial/lean/WrongAnswer.lean
+WrongAnswer.lean:29:2: error: Tactic `decide` proved that the proposition
+  (3 ∣ 24 ∧ 4 ∣ 24) ∧ ∀ (k : Nat), k &lt; 24 → 0 &lt; k → ¬(3 ∣ k ∧ 4 ∣ k)
+is false
+exit 1
+</code></pre>
+</div><figcaption>The first theorem, twin c's shape with the wrong answer in it, passes without comment. The one error is at the second theorem in the file, the corrected twin with the wrong answer in it.</figcaption></figure>
+<p>So twin c let the wrong answer through, and a twin that says "and not before" does not. These are the corrected twins:</p>
+<figure class="ik-figure is-example" id="fig-twins-fixed"><div class="ik-body"><div class="ex-title">lean/Twins.lean: twins that say what the sentences say</div><pre><code class="language-lean">theorem a' : ∀ i : Nat, i &lt; i + 1 ∧ ∀ j : Nat, i &lt; j → i + 1 ≤ j :=
+  fun i =&gt; ⟨Nat.lt_succ_self i, fun _ h =&gt; h⟩
+
+theorem b' (len i : Nat) (h : 0 &lt; len) : i % len &lt; len :=
+  Nat.mod_lt i h
+
+theorem c' : (startsCycle 3 12 ∧ startsCycle 4 12) ∧
+    ∀ k : Nat, k &lt; 12 → 0 &lt; k → ¬ (startsCycle 3 k ∧ startsCycle 4 k) := by
+  unfold startsCycle
+  decide
+</code></pre>
+</div><figcaption>a' adds that nothing lies between a step and the one after it. b' is about every lane and every step. c' adds that no earlier step past 0 is a multiple of both.</figcaption></figure>
+<p>The test works on a definition as well as on an answer. <code>lean/WrongDefinition.lean</code> takes three statements about which entry of a lane a step reads, and a wrong definition: a lane that reads its first entry at every step.</p>
+<figure class="ik-figure is-example" id="fig-wrong-definition"><div class="ik-body"><div class="ex-title">lean/WrongDefinition.lean, and what Lean printed</div><pre><code class="language-lean">/-- WRONG on purpose: every step reads entry 0. -/
+def entryAt (_len _i : Nat) : Nat := 0
+
+/-- Every step reads an entry the lane has. Still true of the wrong definition. -/
+theorem entry_exists (len i : Nat) (h : 0 &lt; len) : entryAt len i &lt; len := by
+  unfold entryAt
+  exact h
+
+/-- A lane repeats. Still true of the wrong definition. -/
+theorem lane_repeats (len i : Nat) : entryAt len (i + len) = entryAt len i := by
+  rfl
+
+/-- Step 13 of a lane of 12 entries reads entry 1. False of the wrong definition. -/
+theorem step_13_of_12 : entryAt 12 13 = 1 := by
+  decide
+</code></pre>
+<pre><code class="language-text">$ lean md/docs/tutorial/lean/WrongDefinition.lean
+WrongDefinition.lean:30:2: error: Tactic `decide` proved that the proposition
+  entryAt 12 13 = 1
+is false
+exit 1
+</code></pre>
+</div><figcaption>Two of the three statements are still true of the wrong definition, and Lean accepts them. Only the statement about one particular step refuses it.</figcaption></figure>
+<p>"The entry read is below the lane's length" and "a lane repeats" both sound like they pin the rule down. Neither rejects a lane that never moves. That is what the procedure means by an empty twin, on a small scale: a statement can be true, proved, and satisfied by something nobody meant.</p>
+<p class="ik-note"><em>Try it.</em> <code>lean md/docs/tutorial/lean/Twins.lean</code> builds. The two wrong files must fail, each with one error. Change the 24 to 36, or the wrong definition to <code>i % 5</code>, and predict what Lean will say before running it.</p>
+<h3 id="s26">26. Accepting: two sentences and a merge</h3>
 <p>Step 4 is the operator's alone. He reads the sentence and the blind reading side by side. He writes in the pull request, in two sentences of his own, what he takes the statement to mean. He merges. <strong>The merge is the acceptance.</strong></p>
 <p>Three details of that step carry weight.</p>
 <p>If what he writes and what the reader wrote differ, that is a finding, and the statement goes back to step 1. Setting the two accounts side by side is the point of writing anything.</p>
 <p>No agent writes his account, and nothing audits it. <code>AGENTS.md</code> repeats this as a rule and gives the reason: the account and the reading are evidence only while they are independent. For the same reason this tutorial holds no model account of any statement.</p>
 <p>The two sentences are themselves under test. The doctrine had a longer form, a written restatement with an eight-point audit, and it never ran. The short form is kept for the first few statements, to see whether writing it ever changes anything.</p>
 <p>A pull request thus carries the whole life of a proposed statement, and its three states are the three outcomes: open is proposed, merged by the operator is accepted, and closed without merging is rejected.</p>
-<h3 id="s24">24. Proving and comparing</h3>
+<h3 id="s27">27. Proving and comparing</h3>
 <p>After the merge the work is an agent's, and it lands on <code>main</code> without waiting. Step 5 has two halves.</p>
 <p>The proof goes in the unit's proofs file. CI must pass, which from the first unit means that the judge accepts the proof as a proof of the accepted statement.</p>
 <p>The comparison applies to a definition that computes something. Lean definitions can be compiled and run, so the same definitions the proofs are about can serve as a <strong>reference</strong>: a plain second version that is the definition of correct output. The agent adds the definition to a comparison that runs the reference and <code>bc</code> on the same inputs and reports any difference. Running two implementations on many generated inputs and comparing the results is called <strong>differential testing</strong>.</p>
 <p>One trial of this exists, as a research probe and not as a unit. An agent wrote <code>bc</code>'s keyed random number generator as 49 lines of Lean and compared the two. They agreed on all 87 of <code>bc</code>'s frozen vectors and on 100,000 generated inputs. Then a fault was seeded in <code>bc</code>. The frozen vectors and <code>bc</code>'s own 48 tests all still passed, and the comparison caught it. The analysis also states the limits of that result: the fault was one no score can reach today, and the generator is the part of <code>bc</code> easiest to match bit for bit.</p>
 <p>That probe shows what frozen outputs are and are not. A <strong>golden</strong> is a recorded output that an implementation must keep reproducing. Goldens catch a change to any case someone thought to record. A reference can catch a difference on a case nobody recorded.</p>
-<p>Step 6 is what happens when the comparison finds a difference. The agent reports one input and the two outputs. Then one of three things is true. The definition is wrong, which is a change to a statement and goes back to step 2 and to the operator. Or <code>bc</code> is wrong against its own <code>SPEC.md</code>, which is a fix in the Rust repository. Or the two differ on purpose, which is a <strong>departure</strong> that the operator rules on (<a class="xref" href="part5.html#s34">section 34</a>).</p>
+<p>Step 6 is what happens when the comparison finds a difference. The agent reports one input and the two outputs. Then one of three things is true. The definition is wrong, which is a change to a statement and goes back to step 2 and to the operator. Or <code>bc</code> is wrong against its own <code>SPEC.md</code>, which is a fix in the Rust repository. Or the two differ on purpose, which is a <strong>departure</strong> that the operator rules on (<a class="xref" href="part5.html#s40">section 40</a>).</p>
 <p>P10 states the principle underneath. A proof about one program says nothing about another. <code>bc</code> is a separate implementation, so it gets only the evidence that connects it to the definitions, and that evidence is the comparison. In the policy's words, looking alike transfers no proof.</p>
-<h3 id="s25">25. Five levels</h3>
+<h3 id="s28">28. Five levels</h3>
 <p>P7 requires every claim about a unit to say which <strong>level</strong> holds it, and never a higher one than its evidence gives.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -96,13 +177,42 @@
 </tr>
 </tbody>
 </table></div>
-<p>The earlier parts supply an example of each of the upper three. <code>bc</code>'s goldens are examples, frozen: level 2. The probe's comparison of <code>bc</code> with a Lean reference is level 3. A statement whose proof the judge accepts is level 4. And <a class="xref" href="part2.html#s11">section 11</a> showed a claim that looks like level 4 and is not: one closed by <code>native_decide</code> is at most level 3, with the compiled code as its reference.</p>
+<p>The earlier parts supply an example of each of the upper three. <code>bc</code>'s goldens are examples, frozen: level 2. The probe's comparison of <code>bc</code> with a Lean reference is level 3. A statement whose proof the judge accepts is level 4. And <a class="xref" href="part2.html#s13">section 13</a> showed a claim that looks like level 4 and is not: one closed by <code>native_decide</code> is at most level 3, with the compiled code as its reference.</p>
 <p>Three remarks from the policy.</p>
 <p>Level 0 is the ground the others rest on and is not a goal. The aim is to raise each unit as high as it can reach, and to leave level 1 wherever possible.</p>
 <p>The reason for the scale is in its last column. Tested and proved are different promises, and the higher the level, the less the operator has to read. At level 1 he would have to read code. At level 4 he reads one rule.</p>
 <p>And P8: a unit at level 4 also keeps a test at level 2 or 3. The proof is about the definition, and something must still run the built program.</p>
-<p>The levels measure evidence and nothing else. <a class="xref" href="part5.html#s34">section 34</a> meets a second scale, of how closely a component follows a reference, and the policy is explicit that the two are different things.</p>
-<h3 id="s26">26. The trusted list</h3>
+<p>The levels measure evidence and nothing else. <a class="xref" href="part5.html#s40">section 40</a> meets a second scale, of how closely a component follows a reference, and the policy is explicit that the two are different things.</p>
+<h3 id="s29">29. One function at three levels</h3>
+<p>Levels 2, 3 and 4 can be seen side by side on one small function. <code>lean/Levels.lean</code> computes which entry of a lane a step reads, three ways. <code>plain</code> is the definition of correct. <code>quick</code> is a second way with a fault put in on purpose, which is called a <strong>seeded fault</strong>: an error planted to see whether the checks find it. <code>sound</code> is a third way with no fault. It is an example for this tutorial and not a unit.</p>
+<figure class="ik-figure is-example" id="fig-levels-code"><div class="ik-body"><div class="ex-title">lean/Levels.lean: three ways to compute one thing</div><pre><code class="language-lean">/-- The definition of correct. -/
+def plain (len i : Nat) : Nat := i % len
+
+/-- A second way to compute it, with a fault: it is right while a lane has
+cycled at most once, and wrong after that. -/
+def quick (len i : Nat) : Nat := if i &lt; len then i else i - len
+
+/-- A third way to compute it: take away as many whole lanes as fit. -/
+def sound (len i : Nat) : Nat := i - len * (i / len)
+</code></pre>
+</div><figcaption><code>quick</code> is right only while a lane has cycled at most once.</figcaption></figure>
+
+<figure class="ik-figure is-example" id="fig-levels-out"><div class="ik-body"><div class="ex-title">What Lean printed</div><pre><code class="language-text">$ lean md/docs/tutorial/lean/Levels.lean
+true
+true
+true
+some (1, 2, 0, 1)
+none
+'Lab5.sound_is_plain' depends on axioms: [propext]
+'Lab5.quick_is_not_plain' does not depend on any axioms
+exit 0
+</code></pre>
+</div><figcaption>Three lines for the examples, two for the comparison, two for the proofs.</figcaption></figure>
+<p>The first three lines are level 2. All three versions pass the eight frozen examples in the file, the faulty one included, because whoever recorded the examples tried nothing past a lane's second cycle.</p>
+<p>The next two are level 3. Run against <code>plain</code> on ten thousand generated inputs, <code>quick</code> differs, and the report names the first input on which it does: a lane of length 1, step 2, where the answer is 0 and <code>quick</code> gives 1. That is the form step 6 of the procedure asks for, one input and the two outputs. <code>sound</code> never differs.</p>
+<p>The last two are level 4. <code>sound_is_plain</code> is a rule, that <code>sound</code> and <code>plain</code> agree for every lane length and every step, with a proof. No test could establish it, since there is no end to the inputs. For <code>quick</code> no such proof can exist, and the file proves that instead.</p>
+<p>This is the probe of <a class="xref" href="part4.html#s27">section 27</a> in miniature: frozen examples that all pass, a fault they cannot see, and a second plain version that finds it on an input nobody recorded.</p>
+<h3 id="s30">30. The trusted list</h3>
 <p>P9: what is believed without a check is written down. The <strong>trusted list</strong> is level 0 made explicit:</p>
 <ul>
 <li>Lean's three standard assumptions;</li>
@@ -111,11 +221,11 @@
 <li>the operating system and the hardware;</li>
 <li>any library that arrives without proofs;</li>
 <li>plain words in a sentence;</li>
-<li>the agreement of Lean's compiled float operations with the logical model the kernel reads (<a class="xref" href="part5.html#s32">section 32</a>).</li>
+<li>the agreement of Lean's compiled float operations with the logical model the kernel reads (<a class="xref" href="part5.html#s38">section 38</a>).</li>
 </ul>
 <p>Two entries deserve a second look. Plain words in a sentence are on the list because a sentence is made of ordinary words, and no check reaches what an ordinary word means. The blind reading narrows that gap and does not close it. And the last entry is a precise one: Lean's maintainers test that agreement, and the policy notes that it holds only while no foreign code changes the floating-point environment.</p>
 <p>The draft architecture points out that this position is ordinary. Even a formally verified C compiler keeps a base that it trusts and does not prove. What the policy adds is only that the line is written down.</p>
-<h3 id="s27">27. What is still under test</h3>
+<h3 id="s31">31. What is still under test</h3>
 <p>It would be easy to read <a class="xref" href="part4.html">Part 4</a> as a description of something that happens. It is a description of something written down. PROCEDURE names three things it is still testing:</p>
 <ul>
 <li><strong>Step 4's two sentences,</strong> kept for the first few statements to see whether they ever change anything.</li>
@@ -124,6 +234,12 @@
 </ul>
 <p>To those a reader of POLICY can add the rules whose "Checked by" line says nothing yet: P1, P8 and P10. And the eight rules on numbers and libraries, P11 to P17 and P19, are followed and have not had the operator's ruling.</p>
 <p>None of this is hidden. Each item is in the documents in so many words. One of the operator's decisions when the doctrine was retired was that one real statement goes through the new path before any further rule is written. The first run of the procedure is therefore also its test.</p>
+<h3 id="s32">32. Where the method came from</h3>
+<p>The method of this part replaced the doctrine of <a class="xref" href="part1.html#s4">section 4</a>, and the way it was chosen explains its shape.</p>
+<p>The doctrine was retired on its record. In two months it carried one unit, over two days in September 2026, through eight attempts. The blind reading found a real difference in each of the three twins it read (<a class="xref" href="part4.html#s24">section 24</a>). The doctrine's other readings then found 55 faults over six attempts, all of them in the doctrine's own paperwork, and by the logs' account none changed a sentence or a twin. No unit was ever accepted.</p>
+<p>While the replacement was being worked out, the operator gave the rule by which it was weighed: a tool that already exists is preferred to one built here, unless the one built here shows a concrete, measurable advantage. It is now rule R33 of repo-template, for all his repositories. The analysis of 28 November 2026 went through the doctrine part by part against tools that ship with Lean and with GitHub, and ran what it proposed, each with a control: the judge of <a class="xref" href="part3.html">Part 3</a>, a page of statements in a documentation tool, and the comparison of <a class="xref" href="part4.html#s27">section 27</a>.</p>
+<p>The result is that almost nothing in the method is this repository's own. The record of a proposed statement is a pull request. The check of a proof is two commands that ship with Lean. The record of a run is CI's. Two things built here were kept. The blind reading was kept because it has a measured result and no tool does its job. The operator's two sentences were kept in a short form, as a test.</p>
+<p>The same analysis asked whether beatcode and Stratta, another of the operator's projects, should share one spec system. Its answer was that they share the frame and differ in the middle. The frame is the same in both: he accepts sentences; each sentence is tied to a formal counterpart and to a test that runs the real program; Lean's kernel is the last checker; a thing is held at one of the five levels; and a session starts from <code>state.md</code> and <code>next.md</code>. The middle differs because the rules are of different kinds. Stratta's rules are about what may follow what, and a model of sequences suits them. beatcode's are definitions and equalities about numbers, and Lean suits those.</p>
 <nav class="pager"><a class="prev" href="part3.html"><small>Previous</small>Part 3. The judge and its control</a><a class="next" href="part5.html"><small>Next</small>Part 5. The model and its numbers</a></nav>
 <footer class="site-footer"><p class="ik-note">Generated from <code>source/tutorial.md</code> on 29 Nov 2026 by <code>scripts/build.py</code>. The pages need no network to be read; the one thing they ask for from outside is their fonts.</p></footer>
 </main>

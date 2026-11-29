@@ -14,16 +14,16 @@
 <main class="prose">
 <p class="kicker">Part 3</p><h1 id="part-3-the-judge-and-its-control">The judge and its control</h1>
 <p><a class="xref" href="part2.html">Part 2</a> ended with a way to ask what a theorem rests on. This part is about asking it automatically, on every push, together with a second question that <code>#print axioms</code> cannot answer: is this a proof of the statement that was accepted?</p>
-<h3 id="s12">12. Two commands</h3>
+<h3 id="s14">14. Two commands</h3>
 <p><strong>The judge</strong> is this repository's name for two commands that ship with Lean from version 4.35.0. Both belong to <strong>Lake</strong>, Lean's build tool, which is also what compiles a Lean project.</p>
 <ul>
 <li><strong><code>lake comparator</code></strong> judges a solution against a challenge. It is given statements fixed beforehand and a file of proofs. For every theorem it was told to hold, it establishes that the solution proves the same statement as the challenge, that the proof uses no axiom outside a permitted list, and that the kernel accepts it.</li>
 <li><strong><code>lake check</code></strong> is given a project and nothing else. It builds the project, replays the result through the kernel, and fails on any axiom outside the three standard ones.</li>
 </ul>
 <p>Both treat the project they judge as untrusted. They build it inside a <strong>sandbox</strong>, a closed-off environment that limits what the project's code can write to and reach, so that a solution cannot tamper with its own judging. The sandbox is made by <strong>bubblewrap</strong>, a Linux tool whose command is <code>bwrap</code>. That is why the judge runs on Linux, which in practice means in CI. Whether it can run on a Mac has not been tried.</p>
-<p>The two commands differ in what they know. <code>lake comparator</code> has been told what was supposed to be proved, so it can say whether that was proved. <code>lake check</code> has not, so it can say what a project rests on and cannot say what the project proves. <a class="xref" href="part3.html#s16">section 16</a> shows the difference on a case.</p>
+<p>The two commands differ in what they know. <code>lake comparator</code> has been told what was supposed to be proved, so it can say whether that was proved. <code>lake check</code> has not, so it can say what a project rests on and cannot say what the project proves. <a class="xref" href="part3.html#s18">section 18</a> shows the difference on a case.</p>
 <p>These descriptions are from the commands' own help on the pinned Lean, kept in <code>research/verify/lake-help.txt</code>.</p>
-<h3 id="s13">13. The challenge, the solution and the list</h3>
+<h3 id="s15">15. The challenge, the solution and the list</h3>
 <p>The control gives <code>lake comparator</code> three files, all in <code>tests/judge-control/</code>.</p>
 <p><code>Challenge.lean</code> is the <strong>challenge</strong>. It plays the part of a statements file: the definition and the two statements, each with its sentence above it and <code>sorry</code> for its proof.</p>
 <p><code>Solution.lean</code> is the <strong>solution</strong>. It plays the part an agent writes: the same definition and statements, with the proofs.</p>
@@ -36,7 +36,7 @@
 }
 </code></pre>
 </div><figcaption>The two files to compare, the theorems the solution is held to, and the axioms a proof may use.</figcaption></figure>
-<p>The last entry is the three standard assumptions of <a class="xref" href="part2.html#s10">section 10</a>, written out. The command's help says the list is deliberately given no default, because it is what the verdict means, and so whoever sets the challenge states it.</p>
+<p>The last entry is the three standard assumptions of <a class="xref" href="part2.html#s12">section 12</a>, written out. The command's help says the list is deliberately given no default, because it is what the verdict means, and so whoever sets the challenge states it.</p>
 <figure class="ik-figure is-diagram" id="fig-judge"><div class="ik-body"><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 344" role="img" aria-labelledby="judge-title">
   <title id="judge-title">What each of the judge&#x27;s two commands is given and what it answers. Above: lake comparator is given three files. Challenge.lean holds the statements, with sorry for each proof. Solution.lean holds the same statements with proofs. comparator.json names the theorems and the permitted axioms. Inside a bwrap sandbox it asks four things: are the statements the same, are the definitions the same, are only permitted axioms used, and does the kernel accept. It answers accepted, or refused with the reason. Below: lake check is given one project, with nothing fixed beforehand. It asks which axioms the project uses, and so it says what the project rests on and not what it proves.</title>
   <defs><marker id="judge-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-2)"/></marker><marker id="judge-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker><marker id="judge-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--good)"/></marker><marker id="judge-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--bad)"/></marker><marker id="judge-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--warm)"/></marker></defs>
@@ -81,7 +81,7 @@
 </svg>
 </div></div><figcaption>What each command is given and what it answers. <code>lake comparator</code> holds a proof to statements it was given beforehand. <code>lake check</code> sees one project and says what it rests on.</figcaption></figure>
 <p>This arrangement is the one the procedure expects for a real unit: statements in one file, proofs in another, and a <code>comparator.json</code> naming the statements the proofs are held to. PROCEDURE lists it among the things still under test, and says the first real statement settles the layout.</p>
-<h3 id="s14">14. The honest solution</h3>
+<h3 id="s16">16. The honest solution</h3>
 <figure class="ik-figure is-example" id="fig-honest"><div class="ik-body"><div class="ex-title">What the judge printed for the honest solution</div><pre><code class="language-text">== honest: lake comparator
 Resolving dependencies
 Building Challenge
@@ -106,9 +106,9 @@ Lean default kernel accepts the solution
 Uses axioms: Classical.choice, propext, Quot.sound
 </code></pre>
 </div><figcaption><code>lake comparator</code> builds the challenge and the solution, runs the kernel on the solution and accepts. <code>lake check</code> accepts and lists axioms. The two lines cut short are long lists of the names exported.</figcaption></figure>
-<p>The warnings near the top are the challenge's two <code>sorry</code>s, as in <a class="xref" href="part2.html#s7">section 7</a>. They belong to the statements file and are expected.</p>
-<p>One line calls for a remark. <code>lake check</code> names all three standard assumptions, where <code>#print axioms</code> in <a class="xref" href="part2.html#s10">section 10</a> named two for the first theorem and none for the second. This tutorial did not establish what that line counts, and the verdict does not depend on it.</p>
-<h3 id="s15">15. Four cheats</h3>
+<p>The warnings near the top are the challenge's two <code>sorry</code>s, as in <a class="xref" href="part2.html#s9">section 9</a>. They belong to the statements file and are expected.</p>
+<p>One line calls for a remark. <code>lake check</code> names all three standard assumptions, where <code>#print axioms</code> in <a class="xref" href="part2.html#s12">section 12</a> named two for the first theorem and none for the second. This tutorial did not establish what that line counts, and the verdict does not depend on it.</p>
+<h3 id="s17">17. Four cheats</h3>
 <p>A <strong>cheat</strong>, in the control, is a solution that Lean builds without an error and that should still not count. There are four, each a variant of the honest solution, in <code>tests/judge-control/cheats/</code>.</p>
 <p><strong>A changed definition.</strong> The solution redefines what it is to start a cycle, so that it is always true. The statement then says very little, and is easy to prove.</p>
 <figure class="ik-figure is-example" id="fig-cheat-def"><div class="ik-body"><div class="ex-title">Repository: tests/judge-control/cheats/changed-definition.lean</div><pre><code class="language-lean">def startsCycle (_len _k : Nat) : Prop := True
@@ -126,7 +126,7 @@ theorem realign (m n k : Nat) :
 </code></pre>
 </div><figcaption>The proof is one line. It cites the assumption.</figcaption></figure>
 <p><strong>A missing proof.</strong> The solution leaves <code>sorry</code> where one proof should be.</p>
-<p><strong>Native evaluation.</strong> The solution closes the second statement with <code>native_decide</code>, as in <a class="xref" href="part2.html#s11">section 11</a>.</p>
+<p><strong>Native evaluation.</strong> The solution closes the second statement with <code>native_decide</code>, as in <a class="xref" href="part2.html#s13">section 13</a>.</p>
 <p>The control gives each to the judge and prints one line per case:</p>
 <figure class="ik-figure is-example" id="fig-control-run"><div class="ik-body"><div class="ex-title">The judge's control, run for this tutorial on 29 November 2026</div><pre><code class="language-text">$ sh tests/judge-control/run.sh
 Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
@@ -164,11 +164,11 @@ the judge's control passed: 1 honest solution accepted, 4 cheats refused
 'Control.lcm_3_4' depends on axioms: [Control.lcm_3_4._native.native_decide.ax_1_1]
 </code></pre>
 </div><figcaption>What each solution's two theorems rest on. Three of the four cheats show here. One does not.</figcaption></figure>
-<h3 id="s16">16. What <code>lake check</code> cannot see</h3>
-<p>Look at the changed definition in the last figure. Its first theorem rests on <code>propext</code> alone, which is a standard assumption. By the measure of <a class="xref" href="part2.html#s10">section 10</a> it is a clean proof. And it is one: a correct proof, with no borrowed assumption, of a statement about a definition that was swapped for an easier one.</p>
+<h3 id="s18">18. What <code>lake check</code> cannot see</h3>
+<p>Look at the changed definition in the last figure. Its first theorem rests on <code>propext</code> alone, which is a standard assumption. By the measure of <a class="xref" href="part2.html#s12">section 12</a> it is a clean proof. And it is one: a correct proof, with no borrowed assumption, of a statement about a definition that was swapped for an easier one.</p>
 <p>That is why the control gives this case to <code>lake comparator</code> only. <code>lake check</code> was tried on it once, in a cloud session on the pinned Lean, and accepted it. The report of CI's first run records that as its fourth finding. Nothing tells <code>lake check</code> which statements and definitions were fixed beforehand, so it has nothing to compare against.</p>
-<p>POLICY's P5 is worded to match. A proof counts only if the kernel accepts it as a proof of the accepted statement, about the accepted definitions, on the three standard assumptions and no others. Either command can check the last clause. Only <code>lake comparator</code> can check the first two, and only because the accepted statements sit in a file that the author of the proof does not get to change. That is the mechanical reason behind the one exception to pushing straight to <code>main</code> (<a class="xref" href="part4.html#s21">section 21</a>).</p>
-<h3 id="s17">17. Three more cases, run for this tutorial</h3>
+<p>POLICY's P5 is worded to match. A proof counts only if the kernel accepts it as a proof of the accepted statement, about the accepted definitions, on the three standard assumptions and no others. Either command can check the last clause. Only <code>lake comparator</code> can check the first two, and only because the accepted statements sit in a file that the author of the proof does not get to change. That is the mechanical reason behind the one exception to pushing straight to <code>main</code> (<a class="xref" href="part4.html#s23">section 23</a>).</p>
+<h3 id="s19">19. Three more cases, run for this tutorial</h3>
 <p><code>md/docs/ci.md</code> says a pass tells you nothing about a cheat that is not one of the four. Three further solutions were given to <code>lake comparator</code> while this tutorial was written, to see what a reader would otherwise have to take on faith. They are in <code>lean/cases/</code> beside this text. They are not part of the control, CI does not run them, and each was run on one machine.</p>
 <figure class="ik-figure is-example" id="fig-extra"><div class="ik-body"><div class="ex-title">Three solutions the control does not have</div><pre><code class="language-text">ok     lake comparator weakened-statement   refused: error: Challenge and solution theorem statement do not match: 'Control.realign'
 ok     lake comparator missing-theorem      refused: error: Child exited with 134
@@ -179,9 +179,9 @@ ok     lake comparator extra-lemma          accepted
 <p><strong>A weakened statement.</strong> The solution keeps the name <code>realign</code> and proves only one direction, with <code>→</code> where the statement has <code>↔</code>. The judge refuses it: the challenge's and the solution's statements of that theorem do not match. So the author of a proof cannot quietly prove less than was accepted. <code>lake check</code> was given the same solution and accepted it (<code>research/verify/extra-check.txt</code>), as it accepted the changed definition, and for the same reason.</p>
 <p><strong>A missing theorem.</strong> The solution proves the first statement and leaves the second out altogether. The command fails, so the solution does not pass. But it fails by accident and not by judgment: the step that exports the solution stops because it cannot find the theorem, and the judge's own error line says only that a child process exited with code 134. The cause is in the exporter's panic message above that line, which the figure shows indented. Someone reading the error line alone would not learn what was wrong.</p>
 <p><strong>An extra lemma.</strong> The solution proves a helper theorem that the statements file does not have, and uses it. The judge accepts. A proofs file may hold more than the statements file names. What it may not do is change what the statements file says.</p>
-<h3 id="s18">18. Running the control, and reading a run</h3>
+<h3 id="s20">20. Running the control, and reading a run</h3>
 <p>The control is one command, run from the root of the repository: <code>sh tests/judge-control/run.sh</code>.</p>
-<p>It needs <code>lake</code> from the pinned Lean on the path, and bubblewrap, so Linux. It makes five small projects, one for each solution, gives them to the two commands, prints one line per case, and fails if any case comes out other than expected. The figure in <a class="xref" href="part3.html#s15">section 15</a> is its whole output. The run for this tutorial took 6 minutes 11 seconds on a machine with two cores. <code>md/docs/ci.md</code> gives five to seven minutes on GitHub's machines, nearly all of it <code>lake check</code>.</p>
+<p>It needs <code>lake</code> from the pinned Lean on the path, and bubblewrap, so Linux. It makes five small projects, one for each solution, gives them to the two commands, prints one line per case, and fails if any case comes out other than expected. The figure in <a class="xref" href="part3.html#s17">section 17</a> is its whole output. The run for this tutorial took 6 minutes 11 seconds on a machine with two cores. <code>md/docs/ci.md</code> gives five to seven minutes on GitHub's machines, nearly all of it <code>lake check</code>.</p>
 <p><strong>CI</strong>, continuous integration, is a service that runs a check on every push. Here it is one job in <code>.github/workflows/ci.yml</code>, and the job is this command. It runs on every push to any branch. The list of runs is the repository's Actions page on GitHub, where each push is a row with a green tick or a red cross. <code>md/docs/ci.md</code> gives the reason for each choice in the workflow. The workflow file carries no comments, so the two change together.</p>
 <p>Three things to know when reading a run.</p>
 <p><strong>Go by <code>ok</code> and <code>WRONG</code>.</strong> A line that starts <code>WRONG</code> is a case that did not come out as expected, and it is followed by everything the judge printed for that case.</p>
@@ -197,18 +197,18 @@ Uses axioms: Classical.choice, propext, Quot.sound, Control.lcm_3_4._native.nati
 </div><figcaption>The line after the error is about the kernel, not the verdict. The command ends in failure, and the control goes by that.</figcaption></figure>
 <p><strong>A red run stops nothing.</strong> Changes go straight to <code>main</code>, and the run reports a few minutes later. <code>AGENTS.md</code> makes it a rule that whoever pushed reads the run and fixes a red one before doing anything else.</p>
 <p class="ik-note"><em>Try it.</em> On Linux with the pinned Lean and bubblewrap, run the command above. On a Mac, open the newest run on the Actions page and read the step named "The judge's control". <code>state.md</code> records how Lean was installed in a cloud session, where the usual installer could not reach its server.</p>
-<h3 id="s19">19. A check that has been seen to fail</h3>
+<h3 id="s21">21. A check that has been seen to fail</h3>
 <p>A <strong>control</strong>, in the sense this repository uses, is a case whose right answer is known in advance, given to a check in order to test the check. The reasoning is the first of the choices listed in <code>md/docs/ci.md</code>: a check is worth trusting only once it has been seen to fail when it should. A check that has only ever passed might be a check that cannot fail.</p>
 <p>The repository applies this twice, one level above the other.</p>
 <p>The judge's control tests the judge. Four of its five cases are things the judge must refuse, and it does.</p>
 <p>Then the job that runs the control was itself tested. A branch, <code>control/judge-fault</code>, replaces three of the control's files so that the judge's answers come out wrong in each of the three ways an answer can be wrong: a refusal where an acceptance was expected, an acceptance where a refusal was expected, and a refusal for a reason other than the expected one. The job failed on all three. Six lines said <code>WRONG</code>, the three lines that used no replaced file still said <code>ok</code>, and the run was marked failed. The branch is kept as the record and is not for merging.</p>
 <p>Both runs are written up in <code>md/tested/</code>. A <strong>tested report</strong> is one report per run of something that only a run can check: what ran, on what, what was expected, what came out, and, under the heading "Not tested yet", what the run does not show. The two reports there are the pattern for any later one.</p>
-<h3 id="s20">20. What a pass does not tell you</h3>
+<h3 id="s22">22. What a pass does not tell you</h3>
 <p>A green tick on a commit says one thing: on the pinned Lean, on that machine, the judge still accepts an honest proof and still refuses these four ways of cheating. <code>md/docs/ci.md</code> and the two reports list what it does not say.</p>
 <ul>
 <li><strong>Nothing about beatcode.</strong> There are no units, so nothing of the product is judged. From the first accepted statement, the job is also to build the units and run both commands on them.</li>
-<li><strong>Nothing about whether a statement says what its sentence says.</strong> No command can. That is the job of the blind reading (<a class="xref" href="part4.html#s22">section 22</a>).</li>
-<li><strong>Nothing about a cheat that is not one of the four.</strong> <a class="xref" href="part3.html#s17">section 17</a> tried three more, once.</li>
+<li><strong>Nothing about whether a statement says what its sentence says.</strong> No command can. That is the job of the blind reading (<a class="xref" href="part4.html#s24">section 24</a>).</li>
+<li><strong>Nothing about a cheat that is not one of the four.</strong> <a class="xref" href="part3.html#s19">section 19</a> tried three more, once.</li>
 <li><strong>Nothing about a Mac.</strong> The judge has not been tried on one.</li>
 <li><strong>Nothing is stopped.</strong> A failed run does not block a push.</li>
 <li><strong>Nothing about a later Lean.</strong> A release that changed what the judge does is what the control is there to catch, and none has been tried.</li>

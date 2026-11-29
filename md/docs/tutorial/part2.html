@@ -14,7 +14,7 @@
 <main class="prose">
 <p class="kicker">Part 2</p><h1 id="part-2-reading-a-statement">Reading a statement</h1>
 <p>The procedure says the operator sees the sentence, the reading, and the Lean if he wants it. This part is for wanting it. It reads the control's three declarations a word at a time. The pieces are in <code>lean/Reading.lean</code> beside this text, and everything that file prints is kept in <code>research/verify/reading.txt</code>.</p>
-<h3 id="s5">5. A definition</h3>
+<h3 id="s7">7. A definition</h3>
 <figure class="ik-figure is-example" id="fig-def"><div class="ik-body"><div class="ex-title">Repository: tests/judge-control/Challenge.lean</div><pre><code class="language-lean">/-- A lane that cycles every `len` steps starts a cycle at step `k`. -/
 def startsCycle (len k : Nat) : Prop := len ∣ k
 </code></pre>
@@ -29,7 +29,7 @@ def startsCycle (len k : Nat) : Prop := len ∣ k
 <li><code>len ∣ k</code> reads "<code>len</code> divides <code>k</code>": <code>k</code> is a multiple of <code>len</code>. The bar is a symbol of its own, not the one on a keyboard.</li>
 </ul>
 <p>The first line, between <code>/--</code> and <code>-/</code>, is a <strong>doc comment</strong>: documentation that Lean attaches to the declaration under it. This is where a sentence lives. The procedure's step 2 asks for the sentence as the statement's documentation, so that the English and the Lean sit together in one file and cannot drift apart into two documents.</p>
-<p>The file also wraps its contents in <code>namespace Control</code> and <code>end Control</code>. A <strong>namespace</strong> is a prefix: outside the file this definition's full name is <code>Control.startsCycle</code>, which is the name the judge prints in <a class="xref" href="part3.html#s15">section 15</a>.</p>
+<p>The file also wraps its contents in <code>namespace Control</code> and <code>end Control</code>. A <strong>namespace</strong> is a prefix: outside the file this definition's full name is <code>Control.startsCycle</code>, which is the name the judge prints in <a class="xref" href="part3.html#s17">section 17</a>.</p>
 <p>Lean can compute with a definition as well as reason about it:</p>
 <figure class="ik-figure is-example" id="fig-eval"><div class="ik-body"><div class="ex-title">lean/Reading.lean, and what it printed</div><pre><code class="language-lean">#eval Nat.lcm 3 4
 #eval (12 % 3, 12 % 4, 10 % 3)
@@ -41,8 +41,8 @@ def startsCycle (len k : Nat) : Prop := len ∣ k
 </div><figcaption><code>#eval</code> asks Lean to run something and print the result. <code>Nat.lcm</code> is the least common multiple, from the library that ships with Lean, and <code>%</code> is the remainder after division.</figcaption></figure>
 
 <p class="ik-note"><em>Try it.</em> With Lean installed, <code>lean md/docs/tutorial/lean/Reading.lean</code> from the root of the repository prints what is kept in <code>research/verify/reading.txt</code>. It needs nothing but <code>lean</code>.</p>
-<h3 id="s6">6. A statement: the sentence and its twin</h3>
-<p>The statement of <a class="xref" href="part1.html#s3">section 3</a> has the same shape as a definition, with different words.</p>
+<h3 id="s8">8. A statement: the sentence and its twin</h3>
+<p>The statement of <a class="xref" href="part1.html#s5">section 5</a> has the same shape as a definition, with different words.</p>
 <ul>
 <li><code>theorem</code> begins a claim that is to be proved, and <code>realign</code> is its name.</li>
 <li><code>(m n k : Nat)</code> are its <strong>parameters</strong>. In a theorem they read "for every": for every three natural numbers <code>m</code>, <code>n</code> and <code>k</code>. This is how a Lean statement says all, any or always, and it is why the procedure has the reader flag a sentence that says "always" whose Lean names no such variable.</li>
@@ -69,20 +69,63 @@ example : ¬ startsCycle 0 5 := by
 <pre><code class="language-text">"lcm 0 4 = 0"
 </code></pre>
 </div><figcaption>An <code>example</code> is a claim with no name, checked like a theorem. <code>¬</code> reads "not". Lean accepts both examples: by this definition a lane of no steps starts a cycle at step 0 and at no other step.</figcaption></figure>
-<p>Whether that matters is not a question about Lean. It is a question about what the sentence was meant to commit to, and only the owner of the sentence can answer it. For the control it matters to nobody, because the control is not a unit. For a real statement, it is the kind of difference the blind reading exists to bring to the operator before he accepts (<a class="xref" href="part4.html#s22">section 22</a>).</p>
-<h3 id="s7">7. <code>sorry</code>: a statement with no proof yet</h3>
+<p>Whether that matters is not a question about Lean. It is a question about what the sentence was meant to commit to, and only the owner of the sentence can answer it. For the control it matters to nobody, because the control is not a unit. For a real statement, it is the kind of difference the blind reading exists to bring to the operator before he accepts (<a class="xref" href="part4.html#s24">section 24</a>).</p>
+<p>The symbols that turn up in statements, in one place:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>read as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>∀ x,</code></td>
+<td>for every x</td>
+</tr>
+<tr>
+<td><code>∃ x,</code></td>
+<td>there is some x such that</td>
+</tr>
+<tr>
+<td><code>→</code></td>
+<td>if the left, then the right</td>
+</tr>
+<tr>
+<td><code>↔</code></td>
+<td>exactly when</td>
+</tr>
+<tr>
+<td><code>∧</code>, <code>∨</code>, <code>¬</code></td>
+<td>and, or, not</td>
+</tr>
+<tr>
+<td><code>∣</code></td>
+<td>divides: <code>3 ∣ 12</code> says 12 is a multiple of 3</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>the remainder after dividing</td>
+</tr>
+<tr>
+<td><code>&lt;</code>, <code>≤</code></td>
+<td>less than; at most</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s9">9. <code>sorry</code>: a statement with no proof yet</h3>
 <p><strong><code>sorry</code></strong> is a placeholder that Lean accepts in place of any proof. It lets a file of statements be written, built and read before anyone has proved anything. POLICY calls such a file a <strong>statements file</strong>: it holds definitions and statements and no proofs, and it is the one kind of file that waits for the operator's merge.</p>
 <p>Lean does not let a <code>sorry</code> pass quietly. Building the control's statements gives one warning for each:</p>
 <figure class="ik-figure is-example" id="fig-sorry-build"><div class="ik-body"><div class="ex-title">Building the statements alone</div><pre><code class="language-text">$ lake build Challenge
-⚠ [2/3] Built Challenge (160ms)
+⚠ [2/3] Built Challenge (261ms)
 warning: Challenge.lean:16:8: declaration uses `sorry`
 warning: Challenge.lean:20:8: declaration uses `sorry`
 Build completed successfully (3 jobs).
 </code></pre>
 </div><figcaption>The file builds, so every name in it resolves and every statement is well formed. The two warnings are the two proofs not yet written.</figcaption></figure>
 <p>So a statements file that builds has already passed one check with no proof in existence: Lean has confirmed that each name refers to something and that each statement makes sense as a claim. The retired doctrine planned a program of its own to check that names and dependencies resolve. The build does it.</p>
-<p>A <code>sorry</code> also leaves a mark that its author cannot remove, which <a class="xref" href="part2.html#s10">section 10</a> and <a class="xref" href="part2.html#s11">section 11</a> come to.</p>
-<h3 id="s8">8. A proof, and why nobody has to read it</h3>
+<p>A <code>sorry</code> also leaves a mark that its author cannot remove, which <a class="xref" href="part2.html#s12">section 12</a> and <a class="xref" href="part2.html#s13">section 13</a> come to.</p>
+<h3 id="s10">10. A proof, and why nobody has to read it</h3>
 <p>The second file of the control, <code>Solution.lean</code>, repeats the definition and the statements and puts proofs where each <code>sorry</code> was:</p>
 <figure class="ik-figure is-example" id="fig-proof"><div class="ik-body"><div class="ex-title">Repository: tests/judge-control/Solution.lean</div><pre><code class="language-lean">theorem realign (m n k : Nat) :
     (startsCycle m k ∧ startsCycle n k) ↔ startsCycle (Nat.lcm m n) k := by
@@ -116,12 +159,12 @@ exit 1
 </code></pre>
 </div><figcaption>A false claim, and a true claim offered with a proof of something else. Lean refuses both, and the command ends in failure.</figcaption></figure>
 <p>What a person must read, then, is the statement. A correct proof of the wrong statement is exactly as well checked as a correct proof of the right one. All the human attention in the method is spent there.</p>
-<h3 id="s9">9. The kernel</h3>
+<h3 id="s11">11. The kernel</h3>
 <p>The program that does the checking is small on purpose. Most of Lean is machinery for convenience. The part that reads what was typed and fills in what was left unsaid is the <strong>elaborator</strong>, and tactics are programs that run inside it. That machinery is large, and it may have faults. What it produces, in the end, is a <strong>proof term</strong>: one complete, explicit object with every step spelled out. The <strong>kernel</strong> is the part of Lean that checks a proof term against its statement by the fixed rules of Lean's logic, and nothing becomes a theorem without passing it.</p>
 <p>The design means that the machinery does not have to be trusted. If a tactic has a fault and builds a wrong proof term, the kernel rejects the term. Only a fault in the kernel itself could let a false theorem through, and the kernel is the small part.</p>
-<p>POLICY's P5 rests on this: a proof counts only if Lean's kernel accepts it. Its stated reason is that the kernel cannot be argued with. The kernel is also on the list of things this repository believes without checking (<a class="xref" href="part4.html#s26">section 26</a>). The list exists so that the belief is written down.</p>
+<p>POLICY's P5 rests on this: a proof counts only if Lean's kernel accepts it. Its stated reason is that the kernel cannot be argued with. The kernel is also on the list of things this repository believes without checking (<a class="xref" href="part4.html#s30">section 30</a>). The list exists so that the belief is written down.</p>
 <p>Lean ships more than one checker. The built-in help of the judge's commands describes a <code>--paranoid</code> option that also runs the other proof checkers bundled with Lean, besides Lean's own kernel. The control does not use it.</p>
-<h3 id="s10">10. Assumptions, and the three every proof may use</h3>
+<h3 id="s12">12. Assumptions, and the three every proof may use</h3>
 <p>An <strong>axiom</strong> is a claim that Lean accepts with no proof. POLICY's word for it is <strong>assumption</strong>. Lean's logic comes with three, on which, in the words of P5, all of Lean's mathematics rests.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -151,7 +194,7 @@ exit 1
 </code></pre>
 </div><figcaption>The honest proof of the first statement rests on two of the three standard assumptions and on nothing else.</figcaption></figure>
 <p><code>#print axioms</code> follows a theorem through everything it cites, and everything those cite, and lists each axiom met on the way. The author of a proof cannot keep something off that list.</p>
-<h3 id="s11">11. Three ways to close the same claim</h3>
+<h3 id="s13">13. Three ways to close the same claim</h3>
 <p>The second statement of the control says that the least common multiple of 3 and 4 is 12. <code>Reading.lean</code> states it three times and closes it three ways:</p>
 <figure class="ik-figure is-example" id="fig-three-ways"><div class="ik-body"><div class="ex-title">lean/Reading.lean</div><pre><code class="language-lean">theorem stated_only : Nat.lcm 3 4 = 12 := sorry
 
@@ -175,7 +218,7 @@ theorem by_compiled_code : Nat.lcm 3 4 = 12 := by
 <li><strong><code>decide</code></strong> has the computation done by reduction that the kernel checks. The result rests on no axiom at all.</li>
 <li><strong><code>native_decide</code></strong> compiles the question to machine code, runs it, and takes the answer on trust. Lean records that trust as an axiom with <code>_native</code> in its name. Lean's own documentation of the tactic says it adds the entire Lean compiler to what is trusted.</li>
 </ul>
-<p>The third is the subject of POLICY's P6: a claim closed by running compiled code is not proved. The reason given is that, for that claim, the Lean compiler has moved from outside the proof to inside what is trusted. Such a claim is at most at level 3 of the five levels in <a class="xref" href="part4.html#s25">section 25</a>. The first is simply unfinished. Only the second is a proof in the policy's sense.</p>
+<p>The third is the subject of POLICY's P6: a claim closed by running compiled code is not proved. The reason given is that, for that claim, the Lean compiler has moved from outside the proof to inside what is trusted. Such a claim is at most at level 3 of the five levels in <a class="xref" href="part4.html#s28">section 28</a>. The first is simply unfinished. Only the second is a proof in the policy's sense.</p>
 <nav class="pager"><a class="prev" href="part1.html"><small>Previous</small>Part 1. What is here today</a><a class="next" href="part3.html"><small>Next</small>Part 3. The judge and its control</a></nav>
 <footer class="site-footer"><p class="ik-note">Generated from <code>source/tutorial.md</code> on 29 Nov 2026 by <code>scripts/build.py</code>. The pages need no network to be read; the one thing they ask for from outside is their fonts.</p></footer>
 </main>
