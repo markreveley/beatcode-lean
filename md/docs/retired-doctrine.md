@@ -9,7 +9,7 @@ Everything stands as it last was at commit [`4c57075`](https://github.com/markre
 ## Why it was retired
 
 - After two months the governed process had one proposed sentence to show and no Lean. No unit was ever ratified, and the restatement, as the doctrine defined it, was never written.
-- Of its eight attempts, the blind reading found a real difference in each of the three twins it read. The other lenses then found 55 faults over six attempts, all in the process's own text ([the analysis](../analysis/2026-11-28-spec-and-verification-architecture/spec-and-verification-architecture.md), section 3).
+- Of its eight attempts, the blind reading found a real difference in each of the three twins it read. The other lenses then found 55 faults over six attempts, all in the process's own text ([the analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-28-spec-systems-openspec-lean/outputs/beatcode-lean-spec-and-verification-architecture/spec-and-verification-architecture.md), section 3).
 - Every step in `next.md` was the operator's or waited on him, and the operator could no longer follow the text.
 - Tools that ship with Lean do the mechanical part: the build resolves every name, and the judge holds a proof to a statement fixed beforehand. They were run here with controls (the same analysis, section 5).
 
@@ -81,7 +81,7 @@ These are not the operator's decisions. He can overrule any of them.
 | `HANDOFF.md` | [state.md](../../state.md), [next.md](../../next.md), `AGENTS.md`. Its open questions about the doctrine's own workings (readers per lens, terms against plain words, where an attempt's outcome goes, the final tag) fell away with the doctrine |
 | `doctrine/round-trip.md` | PROCEDURE |
 | Unit 0001 and matter m0001 (the sample frame) | the core-units plan: the sentence, where it came from, and what it does not include |
-| Matter m0002 | dropped. Its analysis and probes are in [`md/analysis/`](../analysis/README.md) |
+| Matter m0002 | dropped. Its analysis and probes are in [direction](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-28-spec-systems-openspec-lean/outputs/beatcode-lean-spec-and-verification-architecture) |
 
 ## Three rules that changed, not just moved
 

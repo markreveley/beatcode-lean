@@ -1,6 +1,0 @@
-name = "audiospeed"
-defaultTargets = ["bench"]
-
-[[lean_exe]]
-name = "bench"
-root = "Bench"

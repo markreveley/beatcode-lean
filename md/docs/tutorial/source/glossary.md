@@ -9,7 +9,7 @@ An AI model working in a session on the repository, such as Claude Code or Codex
 
 ## Analysis
 section: 42
-A dated record in `md/analysis/` of what was read, what was run, what it showed and what its author recommends. It informs decisions, governs nothing, and is not evidence for any unit.
+A dated record, kept in the direction repo, of what was read, what was run, what it showed and what its author recommends. It informs decisions, governs nothing, and is not evidence for any unit.
 
 ## Assumption
 section: 12

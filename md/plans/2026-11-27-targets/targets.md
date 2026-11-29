@@ -28,7 +28,7 @@ proposals.
    points, a per-voice namespace for target data, and a header naming the
    score, seed, sample rate and the definitions' versions. Write it as a
    schema with examples drawn from `bc`'s goldens. From spike 7
-   ([live-event-model](../../analysis/2026-11-27-live-event-model/live-event-model.md) §8), include from
+   ([live-event-model](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-live-event-model/live-event-model.md) §8), include from
    the start: an explicit duration per note (`bc` events have none);
    time as exact rational beats plus itemised offsets, with seconds
    derived; a per-voice `ableton` block; a per-note `ableton` block for

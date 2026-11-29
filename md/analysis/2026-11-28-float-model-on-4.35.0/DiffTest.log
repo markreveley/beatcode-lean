@@ -1,8 +1,0 @@
-full-range random, 50,000,000 patterns, Spike.floor vs C floor: 0 mismatches
-exponent 2^-4..2^56,  50,000,000 patterns, Spike.floor vs C floor: 0 mismatches
-full-range random, 200,000 patterns, vs C floor and floorSpec: 0 mismatches
-exponent 2^-4..2^56, 2,000,000 patterns, vs C floor and floorSpec: 0 mismatches
-
-real	0m20.866s
-user	0m20.838s
-sys	0m0.004s

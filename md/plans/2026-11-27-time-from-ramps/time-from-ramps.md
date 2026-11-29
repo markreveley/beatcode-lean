@@ -11,7 +11,7 @@ plan starts when the phasor (1d) is accepted.
 Chapter 1 states the ramp-first direction (pp. 6, 9) but builds none of
 these: every construction is deferred to Chapter 2, and swing,
 polymeter, subdivision and automation are not in the pages at all
-([book-grounding](../../analysis/2026-11-27-book-grounding/book-grounding.md)). So step 0 below
+([book-grounding](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-book-grounding/book-grounding.md)). So step 0 below
 decides whether the book can ground this plan, or whether its units are
 recorded as beatcode's own definitions.
 
@@ -22,7 +22,7 @@ recorded as beatcode's own definitions.
   hence event times, are exact and provable. An audio-rate phasor in
   floats is a separate definition, proved to agree with the exact one
   within a stated bound. The alternative, timing from the float phasor,
-  makes every onset a rounding question: a 32-bit accumulating ramp drifted by up to 683 frames over 60 seconds in spike 5 ([faust-printer](../../analysis/2026-11-27-faust-printer/faust-printer.md) §6.1). ([POLICY](../../governance/POLICY.md) P11,
+  makes every onset a rounding question: a 32-bit accumulating ramp drifted by up to 683 frames over 60 seconds in spike 5 ([faust-printer](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-faust-printer/faust-printer.md) §6.1). ([POLICY](../../governance/POLICY.md) P11,
   counting is exact, points this way. Whether a rational phase is
   admissible is settled with this plan's first statement.)
 - **D2. Discretization is the first Layer B unit,** because every event
@@ -58,7 +58,7 @@ recorded as beatcode's own definitions.
    places an event on the frame its time truncates to (SPEC §9.1), while
    a ramp trigger fires on the first frame at or after the onset, one
    frame later for most events
-   ([faust-printer](../../analysis/2026-11-27-faust-printer/faust-printer.md) §6.3). The theorems
+   ([faust-printer](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-faust-printer/faust-printer.md) §6.3). The theorems
    are stated on exact times either way; the rule decides which frames
    they map to.
 5. **(agent)** *Swing*: the unit shaper of architecture §2.2, then the

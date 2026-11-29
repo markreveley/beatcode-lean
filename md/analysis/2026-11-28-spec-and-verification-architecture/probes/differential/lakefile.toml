@@ -1,9 +1,0 @@
-name = "reference"
-defaultTargets = ["prngref"]
-
-[[lean_lib]]
-name = "Prng"
-
-[[lean_exe]]
-name = "prngref"
-root = "Main"

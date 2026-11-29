@@ -185,7 +185,7 @@ Reading this repository means reading status words. Each governing document and 
 | **under test** | PROCEDURE | written down and to be followed; its first run has not happened |
 | draft | ARCHITECTURE | a direction on paper; it specifies nothing and accepts nothing |
 | **proposed** | three plans | a drafter's suggestion until the operator decides it |
-| done | the research-spikes plan | finished; its findings are in `md/analysis/` |
+| done | the research-spikes plan | finished; its findings are analyses, kept in the direction repo |
 
 One more fact explains much of the wording a reader will meet. Until 28 November 2026 the repository was governed by a longer doctrine of matters, units, attempts and lenses. After two months it had one proposed sentence to show and no Lean, and the operator retired it. `md/docs/retired-doctrine.md` says what became of each part. An older analysis or thread that says "matter m0001" or "attempt 8" is speaking that retired language, and the old text is readable at commit `4c57075`.
 
@@ -237,7 +237,6 @@ The second is how much of it has happened. Today none of steps 1 to 4 has been r
 | `md/governance/` | `POLICY.md`, `PROCEDURE.md` and the draft `ARCHITECTURE.md` |
 | `md/docs/` | the references admitted, what CI runs and why, what became of the doctrine, and this tutorial |
 | `md/plans/` | four plans: research spikes, core units, time from ramps, targets |
-| `md/analysis/` | nine dated analyses, each with its scripts and logs |
 | `md/tested/` | one report per run of something that only a run can check |
 | `md/issues/`, `md/audits/` | nothing yet |
 | `LOCAL.md` | not in the repository: a git-ignored file on one machine, for the names of private projects |
@@ -1320,7 +1319,7 @@ A **plan** orders work toward that direction. There are four in `md/plans/`.
 | time-from-ramps | proposed | musical time and sound built on those units; it starts when the phasor is accepted |
 | targets | proposed | the outputs and the formats that feed them; it starts after the first two units of time-from-ramps |
 
-A **spike** is a short investigation that ends in a finding. Each spike's finding is an **analysis** in `md/analysis/`: a dated record of what was read, what was run, what it showed and what its author recommends. An analysis is not updated afterwards except to fix an error. By that folder's own rules it informs decisions, governs nothing, and is not evidence for any unit.
+A **spike** is a short investigation that ends in a finding. Each spike's finding is an **analysis**: a dated record of what was read, what was run, what it showed and what its author recommends. Analyses are kept in the direction repo, not in this one. An analysis is not updated afterwards except to fix an error. By its rules it informs decisions, governs nothing, and is not evidence for any unit.
 
 `AGENTS.md` gives plans the same standing in one line: a plan governs nothing. An order, a threshold or a rule written in a plan is its drafter's suggestion until the operator decides it. A reader will find the plans written with numbered decisions of their own. The numbers are for citing, as in "core-units D1", and are not a sign that anything was decided.
 
@@ -1372,7 +1371,7 @@ The declaration of [section 43](#43-layers-and-two-intermediate-forms) has a nam
 
 Two existing tools could do much of a target's work. Faust is an open-source language for signal processing that compiles to many others. RNBO is Cycling '74's tool for exporting patches to the web, to C++ and to plugins. Both share the book's model. The draft's decision is that they are targets and not foundations: neither compiler is proved, so what they produce is evidence at level 3 against the Lean definitions. In the draft's words they add reach, not proof.
 
-The seven spikes of [section 42](#42-a-draft-and-four-plans) tested the draft's assumptions. Their answers, from `md/analysis/README.md`:
+The seven spikes of [section 42](#42-a-draft-and-four-plans) tested the draft's assumptions. Their answers, from the analyses' own summaries:
 
 | spike | short answer |
 |---|---|
@@ -1464,7 +1463,7 @@ Every technical term this tutorial uses, A to Z, with the section that introduce
 
 **Agent.** An AI model working in a session on the repository, such as Claude Code or Codex. Agents draft statements, read them blind, write proofs and run comparisons. They accept nothing. *Section 1.*
 
-**Analysis.** A dated record in `md/analysis/` of what was read, what was run, what it showed and what its author recommends. It informs decisions, governs nothing, and is not evidence for any unit. *Section 42.*
+**Analysis.** A dated record, kept in the direction repo, of what was read, what was run, what it showed and what its author recommends. It informs decisions, governs nothing, and is not evidence for any unit. *Section 42.*
 
 **Assumption.** POLICY's word for an axiom. *Section 12.*
 
@@ -1680,7 +1679,7 @@ This tutorial was written by an AI model (Claude) on 29 November 2026, at the re
 
 **Lean itself.** What [section 12](#12-assumptions-and-the-three-every-proof-may-use) and [section 13](#13-three-ways-to-close-the-same-claim) say about `propext`, `Quot.sound`, `Classical.choice`, `sorryAx`, `decide` and `native_decide` is from the documentation comments on those declarations in the sources shipped with Lean 4.35.0 (`src/lean/Init/Core.lean`, `Init/Prelude.lean` and `Init/Tactics.lean`), and from the runs above. What [section 11](#11-the-kernel) says about the elaborator, the proof term and the kernel is general knowledge of how Lean is built and has no citation here. Lean's reference manual was not consulted: fetching it needed an approval that nobody was present to give.
 
-**Figures from the analyses.** The differential probe in [section 27](#27-proving-and-comparing) (49 lines, 87 vectors, 100,000 inputs, 48 tests) is section 5.3 of `md/analysis/2026-11-28-spec-and-verification-architecture/`. The three differences found by the blind reading in [section 24](#24-the-blind-reading) are section 3 of the same analysis. The float findings in [section 38](#38-floats-what-the-kernel-can-read) and [section 39](#39-the-pin) are from `md/analysis/2026-11-27-lean-float-model/` and `md/analysis/2026-11-28-float-model-on-4.35.0/`. The drift of 683 frames in [section 36](#36-counting-is-exact) is cited by the time-from-ramps plan from the Faust analysis. The render speed in [section 45](#45-bc-and-the-core) is cited by the draft architecture from the speed analysis. What the book's pages do and do not support, in [section 33](#33-one-sample-frame-at-a-time) to [section 35](#35-the-ramp) and [section 40](#40-references-and-four-ways-to-match-one), is from `md/docs/references.md` and `md/analysis/2026-11-27-book-grounding/`. None of these was run again or checked against its own sources.
+**Figures from the analyses.** The differential probe in [section 27](#27-proving-and-comparing) (49 lines, 87 vectors, 100,000 inputs, 48 tests) is section 5.3 of `beatcode-lean-spec-and-verification-architecture/` in the direction repo. The three differences found by the blind reading in [section 24](#24-the-blind-reading) are section 3 of the same analysis. The float findings in [section 38](#38-floats-what-the-kernel-can-read) and [section 39](#39-the-pin) are from `beatcode-lean-lean-float-model/` in the direction repo and `beatcode-lean-float-model-on-4.35.0/` in the direction repo. The drift of 683 frames in [section 36](#36-counting-is-exact) is cited by the time-from-ramps plan from the Faust analysis. The render speed in [section 45](#45-bc-and-the-core) is cited by the draft architecture from the speed analysis. What the book's pages do and do not support, in [section 33](#33-one-sample-frame-at-a-time) to [section 35](#35-the-ramp) and [section 40](#40-references-and-four-ways-to-match-one), is from `md/docs/references.md` and `beatcode-lean-book-grounding/` in the direction repo. None of these was run again or checked against its own sources.
 
 **The quotations.** One phrase of the book is quoted in [section 35](#35-the-ramp), as the draft architecture and the book-grounding analysis quote it. The proposed sentence for the sample frame is quoted in [section 33](#33-one-sample-frame-at-a-time) from the core-units plan.
 

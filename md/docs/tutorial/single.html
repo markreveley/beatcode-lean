@@ -292,7 +292,7 @@ a.xref { text-decoration-style: dotted; }
 <li><a href="#s46">46. <code>next.md</code>, step by step</a></li>
 <li><a href="#s47">47. What this tutorial did not check</a></li>
 </ul>
-<p><a href="#glossary">Glossary</a> · <a href="#sources">Sources</a></p><p class="ik-note">This edition is generated from the tutorial source, source/tutorial.md (15632 words). 3 diagrams, 32 code examples, 102 glossary terms.</p>
+<p><a href="#glossary">Glossary</a> · <a href="#sources">Sources</a></p><p class="ik-note">This edition is generated from the tutorial source, source/tutorial.md (15631 words). 3 diagrams, 32 code examples, 102 glossary terms.</p>
 <p class="kicker" id="part-1">Part 1</p><h1 id="part-1-what-is-here-today">What is here today</h1>
 <h3 id="s1">1. What beatcode is, and what this repository is for</h3>
 <p><strong>beatcode</strong> is an offline, deterministic music compiler and renderer. A plain-text <strong>score</strong> goes in: a tempo, a number of bars, and voices, each with a pattern of hits and rests that repeats at its own length. The repository's documents call a pattern that cycles at its own length a <strong>lane</strong>. Two things come out: a list of timed <strong>events</strong> (which voice, which step, at what time), and an audio file rendered from those events with a built-in set of sounds. The same score always produces exactly the same bytes on any machine, which is what <strong>deterministic</strong> means here, and the program prints a checksum of its output so that this can be verified.</p>
@@ -380,7 +380,7 @@ voice bass synth=pluck gain=0.85
 <tr>
 <td>done</td>
 <td>the research-spikes plan</td>
-<td>finished; its findings are in <code>md/analysis/</code></td>
+<td>finished; its findings are analyses, kept in the direction repo</td>
 </tr>
 </tbody>
 </table></div>
@@ -501,10 +501,6 @@ theorem realign (m n k : Nat) :
 <tr>
 <td><code>md/plans/</code></td>
 <td>four plans: research spikes, core units, time from ramps, targets</td>
-</tr>
-<tr>
-<td><code>md/analysis/</code></td>
-<td>nine dated analyses, each with its scripts and logs</td>
 </tr>
 <tr>
 <td><code>md/tested/</code></td>
@@ -1414,7 +1410,7 @@ fun m n =&gt; m * n / m.gcd n
 </tr>
 </tbody>
 </table></div>
-<p>A <strong>spike</strong> is a short investigation that ends in a finding. Each spike's finding is an <strong>analysis</strong> in <code>md/analysis/</code>: a dated record of what was read, what was run, what it showed and what its author recommends. An analysis is not updated afterwards except to fix an error. By that folder's own rules it informs decisions, governs nothing, and is not evidence for any unit.</p>
+<p>A <strong>spike</strong> is a short investigation that ends in a finding. Each spike's finding is an <strong>analysis</strong>: a dated record of what was read, what was run, what it showed and what its author recommends. Analyses are kept in the direction repo, not in this one. An analysis is not updated afterwards except to fix an error. By its rules it informs decisions, governs nothing, and is not evidence for any unit.</p>
 <p><code>AGENTS.md</code> gives plans the same standing in one line: a plan governs nothing. An order, a threshold or a rule written in a plan is its drafter's suggestion until the operator decides it. A reader will find the plans written with numbered decisions of their own. The numbers are for citing, as in "core-units D1", and are not a sign that anything was decided.</p>
 <h3 id="s43">43. Layers and two intermediate forms</h3>
 <p>The draft architecture divides beatcode into five layers.</p>
@@ -1562,7 +1558,7 @@ fun m n =&gt; m * n / m.gcd n
 </table></div>
 <p>The declaration of <a class="xref" href="#s43">section 43</a> has a name, the <strong>capability declaration</strong>, and the plan proposes that a compiler warn on "approximately" and refuse on "not at all" unless told to drop the feature.</p>
 <p>Two existing tools could do much of a target's work. Faust is an open-source language for signal processing that compiles to many others. RNBO is Cycling '74's tool for exporting patches to the web, to C++ and to plugins. Both share the book's model. The draft's decision is that they are targets and not foundations: neither compiler is proved, so what they produce is evidence at level 3 against the Lean definitions. In the draft's words they add reach, not proof.</p>
-<p>The seven spikes of <a class="xref" href="#s42">section 42</a> tested the draft's assumptions. Their answers, from <code>md/analysis/README.md</code>:</p>
+<p>The seven spikes of <a class="xref" href="#s42">section 42</a> tested the draft's assumptions. Their answers, from the analyses' own summaries:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -1752,7 +1748,7 @@ fun m n =&gt; m * n / m.gcd n
 <h4 id="g-agent">Agent</h4>
 <p>An AI model working in a session on the repository, such as Claude Code or Codex. Agents draft statements, read them blind, write proofs and run comparisons. They accept nothing. <em>Introduced in section <a href="#s1">1</a>.</em></p>
 <h4 id="g-analysis">Analysis</h4>
-<p>A dated record in <code>md/analysis/</code> of what was read, what was run, what it showed and what its author recommends. It informs decisions, governs nothing, and is not evidence for any unit. <em>Introduced in section <a href="#s42">42</a>.</em></p>
+<p>A dated record, kept in the direction repo, of what was read, what was run, what it showed and what its author recommends. It informs decisions, governs nothing, and is not evidence for any unit. <em>Introduced in section <a href="#s42">42</a>.</em></p>
 <h4 id="g-assumption">Assumption</h4>
 <p>POLICY's word for an <a href="#g-axiom">axiom</a>. <em>Introduced in section <a href="#s12">12</a>.</em></p>
 <h4 id="g-axiom">Axiom</h4>
@@ -1982,7 +1978,7 @@ fun m n =&gt; m * n / m.gcd n
 <li><code>lake help comparator</code> and <code>lake help check</code>: <code>lake-help.txt</code>. <a class="xref" href="#s14">Section 14</a> and <a class="xref" href="#s15">section 15</a> describe the two commands from that text.</li>
 </ul>
 <p><strong>Lean itself.</strong> What <a class="xref" href="#s12">section 12</a> and <a class="xref" href="#s13">section 13</a> say about <code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>, <code>sorryAx</code>, <code>decide</code> and <code>native_decide</code> is from the documentation comments on those declarations in the sources shipped with Lean 4.35.0 (<code>src/lean/Init/Core.lean</code>, <code>Init/Prelude.lean</code> and <code>Init/Tactics.lean</code>), and from the runs above. What <a class="xref" href="#s11">section 11</a> says about the elaborator, the proof term and the kernel is general knowledge of how Lean is built and has no citation here. Lean's reference manual was not consulted: fetching it needed an approval that nobody was present to give.</p>
-<p><strong>Figures from the analyses.</strong> The differential probe in <a class="xref" href="#s27">section 27</a> (49 lines, 87 vectors, 100,000 inputs, 48 tests) is section 5.3 of <code>md/analysis/2026-11-28-spec-and-verification-architecture/</code>. The three differences found by the blind reading in <a class="xref" href="#s24">section 24</a> are section 3 of the same analysis. The float findings in <a class="xref" href="#s38">section 38</a> and <a class="xref" href="#s39">section 39</a> are from <code>md/analysis/2026-11-27-lean-float-model/</code> and <code>md/analysis/2026-11-28-float-model-on-4.35.0/</code>. The drift of 683 frames in <a class="xref" href="#s36">section 36</a> is cited by the time-from-ramps plan from the Faust analysis. The render speed in <a class="xref" href="#s45">section 45</a> is cited by the draft architecture from the speed analysis. What the book's pages do and do not support, in <a class="xref" href="#s33">section 33</a> to <a class="xref" href="#s35">section 35</a> and <a class="xref" href="#s40">section 40</a>, is from <code>md/docs/references.md</code> and <code>md/analysis/2026-11-27-book-grounding/</code>. None of these was run again or checked against its own sources.</p>
+<p><strong>Figures from the analyses.</strong> The differential probe in <a class="xref" href="#s27">section 27</a> (49 lines, 87 vectors, 100,000 inputs, 48 tests) is section 5.3 of <code>beatcode-lean-spec-and-verification-architecture/</code> in the direction repo. The three differences found by the blind reading in <a class="xref" href="#s24">section 24</a> are section 3 of the same analysis. The float findings in <a class="xref" href="#s38">section 38</a> and <a class="xref" href="#s39">section 39</a> are from <code>beatcode-lean-lean-float-model/</code> in the direction repo and <code>beatcode-lean-float-model-on-4.35.0/</code> in the direction repo. The drift of 683 frames in <a class="xref" href="#s36">section 36</a> is cited by the time-from-ramps plan from the Faust analysis. The render speed in <a class="xref" href="#s45">section 45</a> is cited by the draft architecture from the speed analysis. What the book's pages do and do not support, in <a class="xref" href="#s33">section 33</a> to <a class="xref" href="#s35">section 35</a> and <a class="xref" href="#s40">section 40</a>, is from <code>md/docs/references.md</code> and <code>beatcode-lean-book-grounding/</code> in the direction repo. None of these was run again or checked against its own sources.</p>
 <p><strong>The quotations.</strong> One phrase of the book is quoted in <a class="xref" href="#s35">section 35</a>, as the draft architecture and the book-grounding analysis quote it. The proposed sentence for the sample frame is quoted in <a class="xref" href="#s33">section 33</a> from the core-units plan.</p>
 <p><strong><code>bc</code>.</strong> <code>markreveley/beatcode</code>, main branch at commit <code>d7d3254</code> (23 September 2026). Read: <code>README.md</code>; <code>SPEC.md</code>, its opening and sections 1, 2, 4, 6.1 to 6.5 and 9.1; <code>examples/poly.bc</code>; the first five lines of <code>goldens/events/poly.events.jsonl</code>; and <code>goldens/README.md</code>. <a class="xref" href="#s2">Section 2</a>, <a class="xref" href="#s3">section 3</a> and the class table in <a class="xref" href="#s45">section 45</a> rest on those. It was not built or run.</p>
 <p><strong>The operator's thread archive.</strong> Read there, in the folder for 28 November 2026: its manifest, the summary of the second thread, and the page on what is the same and what differs across Stratta and beatcode. They agree with this repository's analysis of that day and with <code>retired-doctrine.md</code>, and <a class="xref" href="#s32">section 32</a> rests on those two and not on the archive alone. Rule R33 is from repo-template's README at commit <code>00d1651</code>.</p>

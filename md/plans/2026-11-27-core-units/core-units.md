@@ -72,13 +72,13 @@ are expectations to examine, in the order of the book's Chapter 1.
    in the reference boundary ([references](../../docs/references.md)).
 3. **(operator)** Approve two changes to the candidates above, which
    spike 4 found Chapter 1 needs
-   ([book-grounding](../../analysis/2026-11-27-book-grounding/book-grounding.md) §8): add scale,
+   ([book-grounding](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-book-grounding/book-grounding.md) §8): add scale,
    delta and change, latch, mix and switch, noise, the comparison
    operators, and data with peek; and move accum ahead of phasor, which
    is the book's order. The agent then edits the table.
 4. **(operator, on the Mac)** Run spike 6's five gen~ probe patches and
    export them, before any unit cites gen~
-   ([gen-rnbo-reference](../../analysis/2026-11-27-gen-rnbo-reference/gen-rnbo-reference.md) §7). They
+   ([gen-rnbo-reference](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-gen-rnbo-reference/gen-rnbo-reference.md) §7). They
    settle the phasor's first frame, its increment and `wrap`'s edge cases
    for the installed Max version. The agent writes the harness and
    records the result as an analysis.
@@ -92,7 +92,7 @@ are expectations to examine, in the order of the book's Chapter 1.
    delay and data, which page 17 of the book flags.
 8. **(agent)** 1c, *wrap, fold, clip*. Floor is opaque on every Lean
    release read, so build it from modeled operations, starting from
-   `ModelFloor.lean` in [lean-float-model](../../analysis/2026-11-27-lean-float-model/lean-float-model.md).
+   `ModelFloor.lean` in [lean-float-model](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-lean-float-model/lean-float-model.md).
    Proving floor correct for every float is the real cost of this unit;
    size it first. Before the statement is drafted, the operator decides
    the bound: `lo ≤ wrap x ≤ hi`, or a guard that maps `hi` to `lo` so
@@ -110,7 +110,7 @@ are expectations to examine, in the order of the book's Chapter 1.
     matches the pinned Lean, for the real-number parts first; FloatLib,
     with a recorded change of the pin to its Lean version, only if the
     rounding part must reach level 4
-    ([float-libraries](../../analysis/2026-11-27-float-libraries/float-libraries.md) §8, which looked
+    ([float-libraries](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-float-libraries/float-libraries.md) §8, which looked
     at Mathlib for Lean 4.34.1).
 
 ## Questions

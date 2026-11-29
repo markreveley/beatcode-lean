@@ -32,5 +32,5 @@ A fresh reader is an agent that took no part in writing the sentence or the Lean
 ## What is under test
 
 - **Step 4's two sentences.** They are kept for the first few statements, to see whether writing them ever changes anything.
-- **Where the files go.** The one example that was run keeps a unit's statements in one file and its proofs in another, with a `comparator.json` naming the statements the judge holds the proofs to ([the probe](../analysis/2026-11-28-spec-and-verification-architecture/probes/comparator/)). The first statement settles the layout.
+- **Where the files go.** The one example that was run keeps a unit's statements in one file and its proofs in another, with a `comparator.json` naming the statements the judge holds the proofs to ([the probe](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-28-spec-systems-openspec-lean/outputs/beatcode-lean-spec-and-verification-architecture/probes/comparator/)). The first statement settles the layout.
 - **The gate of P1.** It is a convention today.

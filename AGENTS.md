@@ -24,6 +24,7 @@ Rules for any agent (Claude Code, Codex, Gemini and others) and for people. The 
 - `bc`'s contract is `SPEC.md` and the goldens in the [beatcode](https://github.com/markreveley/beatcode) repository, and nothing here changes them. When `bc` and a definition here disagree, report one input and the two outputs (PROCEDURE, step 6).
 - The control: `sh tests/judge-control/run.sh`. It needs the pinned Lean and bubblewrap, so Linux. Run it before pushing a change to it or to `lean-toolchain`.
 - Threads are archived to direction with `/archive-thread`, not kept in this repo (repo-template R21).
+- An analysis (findings and recommendations) is written in direction, not in this repo, and names the commit it read here (repo-template R34). Plans, issues, audits and test reports stay here.
 
 ## This repo's own rules
 

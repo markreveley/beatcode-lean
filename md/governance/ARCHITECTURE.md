@@ -1,6 +1,6 @@
 # beatcode: architecture
 
-> Status: draft v2 · 2026-11-28 · the target, not what is built; gated by the operator adopting it ([next.md](../../next.md)) and by each statement being accepted ([POLICY](POLICY.md) P1) · corrected by the research spikes in [analysis/](../analysis/)
+> Status: draft v2 · 2026-11-28 · the target, not what is built; gated by the operator adopting it ([next.md](../../next.md)) and by each statement being accepted ([POLICY](POLICY.md) P1) · corrected by the research spikes, whose analyses are in [direction](https://github.com/markreveley/direction/blob/main/MANIFEST.md#beatcode-lean)
 
 **Advisory, not adopted.** This file records a direction. It specifies
 nothing and accepts nothing. Where it names a unit, the unit is a
@@ -56,7 +56,7 @@ the book's order. Each unit's statements are accepted on their own.
 | signal | one number per sample frame; every operator updates once per frame |
 | history | the input value becomes the output one frame later, from a stated initial value |
 | wrap, fold, clip | the output always lies within stated bounds |
-| phasor | a ramp from 0 toward 1, advancing by frequency ÷ sample rate, always in range. The book builds it from history, + and wrap (p. 13). Whether frame 0 outputs 0 or the first increment is a named choice: gen~'s exported code and Faust's `~` both output after incrementing ([gen-rnbo-reference](../analysis/2026-11-27-gen-rnbo-reference/gen-rnbo-reference.md) §5.3) |
+| phasor | a ramp from 0 toward 1, advancing by frequency ÷ sample rate, always in range. The book builds it from history, + and wrap (p. 13). Whether frame 0 outputs 0 or the first increment is a named choice: gen~'s exported code and Faust's `~` both output after incrementing ([gen-rnbo-reference](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-gen-rnbo-reference/gen-rnbo-reference.md) §5.3) |
 | delay, accum | a delay of n frames equals n histories; accum of a constant 1 equals elapsed frames |
 | cycle, mtof | a sine read by table interpolation; MIDI note number to frequency |
 
@@ -83,7 +83,7 @@ not a system above the signal processing: it is signal processing.
 Candidate definitions, built from Layer A plus operators Chapter 1
 introduces that are not yet candidates in the core-units plan: scale, delta and
 change, latch, mix and switch, noise, comparisons, and data with peek
-([book-grounding](../analysis/2026-11-27-book-grounding/book-grounding.md) §2).
+([book-grounding](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-book-grounding/book-grounding.md) §2).
 No row is fully grounded in the pages held. Swing, polymeter,
 subdivision and automation have no grounding there at all, so until the
 reference boundary includes later chapters they are beatcode's own
@@ -129,9 +129,9 @@ whether it matches human hearing is checked by listening.
 | Target | Consumes | Notes |
 |---|---|---|
 | terminal / WAV (`bc`) | Signal IR or its own pipeline | Exists. Its observable behaviour is fixed by its spec and goldens. Its internals may come to be checked against, or generated from, Layer A and B definitions. |
-| Web Audio | Signal IR | Custom code runs in an `AudioWorkletProcessor`, whose `process()` is called once per render quantum, currently 128 frames ([MDN](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorkletProcessor/process)). Inside it, code steps one frame at a time, so the per-frame model holds there as it does in gen~ within Max's signal vectors. Worklet samples are 32-bit floats, and a 32-bit accumulating ramp drifts by hundreds of frames over a minute, so clocks stay in 64-bit or come from an integer frame count ([faust-printer](../analysis/2026-11-27-faust-printer/faust-printer.md) §6.1). Routes: a WASM build of `bc`, Faust's WebAssembly output, or an RNBO web export. |
+| Web Audio | Signal IR | Custom code runs in an `AudioWorkletProcessor`, whose `process()` is called once per render quantum, currently 128 frames ([MDN](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorkletProcessor/process)). Inside it, code steps one frame at a time, so the per-frame model holds there as it does in gen~ within Max's signal vectors. Worklet samples are 32-bit floats, and a 32-bit accumulating ramp drifts by hundreds of frames over a minute, so clocks stay in 64-bit or come from an integer frame count ([faust-printer](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-faust-printer/faust-printer.md) §6.1). Routes: a WASM build of `bc`, Faust's WebAssembly output, or an RNBO web export. |
 | Max (gen~, RNBO) | Signal IR | The closest target to the core, which is modelled on it. The natural place for fidelity comparisons under [POLICY](POLICY.md) P18 to P22. |
-| Ableton Live | Event IR | Live makes its own sound, so this target gets events, not signals. ableton-claude's bridge creates MIDI clips and adds notes as `Live.Clip.MidiNoteSpecification(pitch, start_time, duration, velocity, mute)` through `clip.add_new_notes`, with times in beats from the clip's start (its `md/docs/live-api/arrangement.md`). Swing is either baked into note times (exact only once note-time precision in Live is measured) or mapped to a Live groove (not exposed through the API, so `unsupported` for now). Automation becomes clip envelopes for Session clips only; Arrangement automation lives on track lanes and has no verified API path. The bridge code now in ableton-claude has not yet been loaded in Live ([live-event-model](../analysis/2026-11-27-live-event-model/live-event-model.md)). Devices and mixer state are `ableton` Layer D data. Sample-level DSP in Live would need a Max for Live or RNBO device; that's a later option. |
+| Ableton Live | Event IR | Live makes its own sound, so this target gets events, not signals. ableton-claude's bridge creates MIDI clips and adds notes as `Live.Clip.MidiNoteSpecification(pitch, start_time, duration, velocity, mute)` through `clip.add_new_notes`, with times in beats from the clip's start (its `md/docs/live-api/arrangement.md`). Swing is either baked into note times (exact only once note-time precision in Live is measured) or mapped to a Live groove (not exposed through the API, so `unsupported` for now). Automation becomes clip envelopes for Session clips only; Arrangement automation lives on track lanes and has no verified API path. The bridge code now in ableton-claude has not yet been loaded in Live ([live-event-model](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-live-event-model/live-event-model.md)). Devices and mixer state are `ableton` Layer D data. Sample-level DSP in Live would need a Max for Live or RNBO device; that's a later option. |
 | MIDI file / MIDI out | Event IR | Exact beat times rounded to the file's tick resolution: a declared approximation. |
 
 ## 3. Flow
@@ -230,7 +230,7 @@ verified.
   square root, comparison, classification, bit casts and conversions to
   and from integers. `Float.floor`, `ceil`, `round` and every
   transcendental are opaque on 4.34.1 and on every release through
-  4.37.0-rc1 ([lean-float-model](../analysis/2026-11-27-lean-float-model/lean-float-model.md)).
+  4.37.0-rc1 ([lean-float-model](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-lean-float-model/lean-float-model.md)).
   Floor can be built from modeled operations (truncation to `Int64` and
   back), and wrap must state its upper bound with care, because the usual
   definition can return `hi` exactly. [POLICY](POLICY.md) P13 forbids
@@ -243,7 +243,7 @@ verified.
   which needs Lean 4.36.0, and FloatSpec, near the pin but unreleased.
   Adopting one is a decision under [POLICY](POLICY.md) P15 to P17, and
   is open. No unit before cycle/mtof needs one
-  ([float-libraries](../analysis/2026-11-27-float-libraries/float-libraries.md)). Later Lean releases extend the model
+  ([float-libraries](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-float-libraries/float-libraries.md)). Later Lean releases extend the model
   (4.35.0 adds fused multiply-add,
   [release notes](https://lean-lang.org/doc/reference/latest/releases/v4.35.0/)).
   A toolchain upgrade is a recorded event, never a silent bump.
@@ -298,14 +298,14 @@ to `bc`'s goldens early. The theorem is about exact times; placing an
 event on a frame is a separate rule. `bc` truncates (SPEC §9.1), while a
 ramp trigger fires on the first frame at or after the onset, so the two
 differ by one frame for most events
-([faust-printer](../analysis/2026-11-27-faust-printer/faust-printer.md) §6.3). The frame rule
+([faust-printer](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-faust-printer/faust-printer.md) §6.3). The frame rule
 is a decision of its own.
 
 ### D6. Lean is the specification and reference; `bc` is the engine
 Lean definitions can be compiled and run, so the core is also a reference
 interpreter. Compiled on 4.34.1, a phasor with a table sine renders
 about 2,400 times real time, and 64 voices about 41 times
-([lean-audio-speed](../analysis/2026-11-27-lean-audio-speed/lean-audio-speed.md)). That is fast
+([lean-audio-speed](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-lean-audio-speed/lean-audio-speed.md)). That is fast
 enough for the compiled core to be the offline reference renderer in
 differential tests against `bc`. `bc` stays the engine because live
 playback, device I/O and worst-case pauses are unmeasured, and because it
@@ -333,7 +333,7 @@ platforms:
 | Outputs | C, C++, Rust, WebAssembly, LLVM IR and more; plugins and Max/Pd/SuperCollider externals ([faust(1)](https://manpages.ubuntu.com/manpages/questing/man1/faust.1.html), [faust2api](https://ccrma.stanford.edu/~rmichon/faust2api)) | Web Audio (WASM), C++, VST/AU, Max externals, Raspberry Pi ([RNBO](https://rnbo.cycling74.com/learn/welcome-to-rnbo)) |
 | Formal work | formalized in Coq in research ([Gallego Arias, Hermant, Jouvelot, 2015](https://hal-mines-paristech.archives-ouvertes.fr/hal-01108173)) | none found |
 | Openness | open source | proprietary; generated code dual-licensed, Cycling '74's licence or GPLv3; RNBO engine MIT |
-| Measured here | defaults to 32-bit floats (use `-double`); rewrites arithmetic algebraically, so it matches a definition-order reference to a tolerance, not bit for bit; Rust, C++ and WASM outputs agreed bit for bit; can also print gen~ codebox ([faust-printer](../analysis/2026-11-27-faust-printer/faust-printer.md)) | exported C++ runs without Max; float64 by default ([gen-rnbo-reference](../analysis/2026-11-27-gen-rnbo-reference/gen-rnbo-reference.md)) |
+| Measured here | defaults to 32-bit floats (use `-double`); rewrites arithmetic algebraically, so it matches a definition-order reference to a tolerance, not bit for bit; Rust, C++ and WASM outputs agreed bit for bit; can also print gen~ codebox ([faust-printer](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-faust-printer/faust-printer.md)) | exported C++ runs without Max; float64 by default ([gen-rnbo-reference](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-gen-rnbo-reference/gen-rnbo-reference.md)) |
 
 Neither compiler is proved, so their output is level-3 evidence against
 the Lean definitions. They add reach, not proof. The Signal IR stays

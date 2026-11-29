@@ -128,7 +128,7 @@ Reading this repository means reading status words. Each governing document and 
 | **under test** | PROCEDURE | written down and to be followed; its first run has not happened |
 | draft | ARCHITECTURE | a direction on paper; it specifies nothing and accepts nothing |
 | **proposed** | three plans | a drafter's suggestion until the operator decides it |
-| done | the research-spikes plan | finished; its findings are in `md/analysis/` |
+| done | the research-spikes plan | finished; its findings are analyses, kept in the direction repo |
 
 One more fact explains much of the wording a reader will meet. Until 28 November 2026 the repository was governed by a longer doctrine of matters, units, attempts and lenses. After two months it had one proposed sentence to show and no Lean, and the operator retired it. `md/docs/retired-doctrine.md` says what became of each part. An older analysis or thread that says "matter m0001" or "attempt 8" is speaking that retired language, and the old text is readable at commit `4c57075`.
 
@@ -175,7 +175,6 @@ The second is how much of it has happened. Today none of steps 1 to 4 has been r
 | `md/governance/` | `POLICY.md`, `PROCEDURE.md` and the draft `ARCHITECTURE.md` |
 | `md/docs/` | the references admitted, what CI runs and why, what became of the doctrine, and this tutorial |
 | `md/plans/` | four plans: research spikes, core units, time from ramps, targets |
-| `md/analysis/` | nine dated analyses, each with its scripts and logs |
 | `md/tested/` | one report per run of something that only a run can check |
 | `md/issues/`, `md/audits/` | nothing yet |
 | `LOCAL.md` | not in the repository: a git-ignored file on one machine, for the names of private projects |
@@ -951,7 +950,7 @@ A **plan** orders work toward that direction. There are four in `md/plans/`.
 | time-from-ramps | proposed | musical time and sound built on those units; it starts when the phasor is accepted |
 | targets | proposed | the outputs and the formats that feed them; it starts after the first two units of time-from-ramps |
 
-A **spike** is a short investigation that ends in a finding. Each spike's finding is an **analysis** in `md/analysis/`: a dated record of what was read, what was run, what it showed and what its author recommends. An analysis is not updated afterwards except to fix an error. By that folder's own rules it informs decisions, governs nothing, and is not evidence for any unit.
+A **spike** is a short investigation that ends in a finding. Each spike's finding is an **analysis**: a dated record of what was read, what was run, what it showed and what its author recommends. Analyses are kept in the direction repo, not in this one. An analysis is not updated afterwards except to fix an error. By its rules it informs decisions, governs nothing, and is not evidence for any unit.
 
 `AGENTS.md` gives plans the same standing in one line: a plan governs nothing. An order, a threshold or a rule written in a plan is its drafter's suggestion until the operator decides it. A reader will find the plans written with numbered decisions of their own. The numbers are for citing, as in "core-units D1", and are not a sign that anything was decided.
 
@@ -1003,7 +1002,7 @@ The declaration of [[s43]] has a name, the **capability declaration**, and the p
 
 Two existing tools could do much of a target's work. Faust is an open-source language for signal processing that compiles to many others. RNBO is Cycling '74's tool for exporting patches to the web, to C++ and to plugins. Both share the book's model. The draft's decision is that they are targets and not foundations: neither compiler is proved, so what they produce is evidence at level 3 against the Lean definitions. In the draft's words they add reach, not proof.
 
-The seven spikes of [[s42]] tested the draft's assumptions. Their answers, from `md/analysis/README.md`:
+The seven spikes of [[s42]] tested the draft's assumptions. Their answers, from the analyses' own summaries:
 
 | spike | short answer |
 |---|---|
