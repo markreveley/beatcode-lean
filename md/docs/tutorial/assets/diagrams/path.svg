@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" role="img" aria-labelledby="path-title">
+  <title id="path-title">The path of one statement, in six steps from left to right. 1: the operator and an agent settle the sentence. 2: a drafting agent drafts the Lean statement and opens a pull request. 3: a fresh reader reads the Lean alone and writes what it says, then compares that with the sentence. 4: the operator reads the sentence beside the reading, writes two sentences of his own, and merges; the merge is the acceptance. 5: an agent writes the proof, which the judge holds to the accepted statement, and compares a definition that computes with bc. 6: if bc and the definitions disagree, the agent reports one input and the two outputs. Steps 1 to 4 wait for the operator. Steps 5 and 6 land on main without him. Today steps 1 to 4 have not been run on any statement, and the judge&#x27;s half of step 5 runs on every push, on the control.</title>
+  <defs><marker id="path-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-2)"/></marker><marker id="path-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker><marker id="path-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--good)"/></marker><marker id="path-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--bad)"/></marker><marker id="path-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--warm)"/></marker></defs>
+  <rect x="11" y="22" width="486" height="30" rx="5" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/>
+  <text x="254.0" y="41.5" font-family="var(--font-display)" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">these wait for the operator</text>
+  <rect x="515" y="22" width="234" height="30" rx="5" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/>
+  <text x="632.0" y="41.5" font-family="var(--font-display)" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">these land without him</text>
+  <text x="65.0" y="82" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">operator, agent</text>
+  <rect x="11" y="92" width="108" height="62" rx="5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.5"/>
+  <text x="65.0" y="120.0" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">1 Settle</text>
+  <text x="65.0" y="137.0" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">the sentence</text>
+  <text x="65.0" y="174" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle" font-style="italic">one sentence</text>
+  <line x1="120" y1="123.0" x2="136" y2="123.0" stroke="var(--ink-2)" stroke-width="1.5" marker-end="url(#path-ink)"/>
+  <text x="191.0" y="82" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">drafting agent</text>
+  <rect x="137" y="92" width="108" height="62" rx="5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.5"/>
+  <text x="191.0" y="120.0" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">2 Draft</text>
+  <text x="191.0" y="137.0" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">the statement</text>
+  <text x="191.0" y="174" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle" font-style="italic">a pull request</text>
+  <line x1="246" y1="123.0" x2="262" y2="123.0" stroke="var(--ink-2)" stroke-width="1.5" marker-end="url(#path-ink)"/>
+  <text x="317.0" y="82" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">fresh reader</text>
+  <rect x="263" y="92" width="108" height="62" rx="5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.5"/>
+  <text x="317.0" y="120.0" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">3 Read blind</text>
+  <text x="317.0" y="137.0" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">Lean first, alone</text>
+  <text x="317.0" y="174" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle" font-style="italic">a reading</text>
+  <line x1="372" y1="123.0" x2="388" y2="123.0" stroke="var(--ink-2)" stroke-width="1.5" marker-end="url(#path-ink)"/>
+  <text x="443.0" y="82" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">operator</text>
+  <rect x="389" y="92" width="108" height="62" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="443.0" y="120.0" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">4 Accept</text>
+  <text x="443.0" y="137.0" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">his words; merge</text>
+  <text x="443.0" y="174" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle" font-style="italic">the acceptance</text>
+  <line x1="498" y1="123.0" x2="514" y2="123.0" stroke="var(--ink-2)" stroke-width="1.5" marker-end="url(#path-ink)"/>
+  <text x="569.0" y="82" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">agent; the judge</text>
+  <rect x="515" y="92" width="108" height="62" rx="5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.5"/>
+  <text x="569.0" y="120.0" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">5 Prove</text>
+  <text x="569.0" y="137.0" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">and compare</text>
+  <text x="569.0" y="174" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle" font-style="italic">a green run</text>
+  <line x1="624" y1="123.0" x2="640" y2="123.0" stroke="var(--ink-2)" stroke-width="1.5" marker-end="url(#path-ink)"/>
+  <text x="695.0" y="82" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">agent</text>
+  <rect x="641" y="92" width="108" height="62" rx="5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.5"/>
+  <text x="695.0" y="120.0" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">6 If bc differs</text>
+  <text x="695.0" y="137.0" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">report one input</text>
+  <text x="695.0" y="174" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle" font-style="italic">a ruling, or a fix</text>
+  <line x1="506.0" y1="58" x2="506.0" y2="196" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="506.0" y="212" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--accent)" text-anchor="middle">the merge</text>
+  <text x="380" y="240" font-family="var(--font-display)" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="middle">Today: steps 1 to 4 have not been run on any statement.</text>
+  <text x="380" y="258" font-family="var(--font-display)" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="middle">The judge&#x27;s half of step 5 runs on every push, on the control.</text>
+</svg>

@@ -1,0 +1,51 @@
+Lean:   Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Repo:   9895e55 2026-11-28
+Run:    2026-11-29, Linux x86_64
+
+All that the judge printed for four lines of the control, from the run in judge-control.txt.
+The long line that begins Exporting, which lists the constants exported, is cut short.
+
+== honest: lake comparator
+Resolving dependencies
+Building Challenge
+⚠ [2/3] Built Challenge (185ms)
+warning: Challenge.lean:16:8: declaration uses `sorry`
+warning: Challenge.lean:20:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+Exporting #[Quot, Quot.mk, ...] from Challenge
+Building Solution
+✔ [2/3] Built Solution (190ms)
+Build completed successfully (3 jobs).
+Exporting #[Quot, Quot.mk, ...] from Solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+
+== honest: lake check
+Resolving dependencies
+Building and exporting
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: Classical.choice, propext, Quot.sound
+
+== native-evaluation: lake check
+Resolving dependencies
+Building and exporting
+Running Lean default kernel on solution
+error: Axiom 'Control.lcm_3_4._native.native_decide.ax_1_1' is not permitted; it is used by 'Control.lcm_3_4'
+Lean default kernel accepts the solution
+Uses axioms: Classical.choice, propext, Quot.sound, Control.lcm_3_4._native.native_decide.ax_1_1
+
+== changed-definition: lake comparator
+Resolving dependencies
+Building Challenge
+⚠ [2/3] Built Challenge (212ms)
+warning: Challenge.lean:16:8: declaration uses `sorry`
+warning: Challenge.lean:20:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+Exporting #[Quot, Quot.mk, ...] from Challenge
+Building Solution
+✔ [2/3] Built Solution (175ms)
+Build completed successfully (3 jobs).
+error: Const does not match between challenge and target 'Control.startsCycle'
+Exporting #[Quot, Quot.mk, ...] from Solution

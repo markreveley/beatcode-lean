@@ -1,0 +1,18 @@
+Lean:   Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Repo:   9895e55 2026-11-28
+Run:    2026-11-29, Linux x86_64
+
+$ lean md/docs/tutorial/lean/Reading.lean
+12
+(0, 0, 1)
+Reading.lean:34:8: warning: declaration uses `sorry`
+'Reading.stated_only' depends on axioms: [sorryAx]
+'Reading.by_the_kernel' does not depend on any axioms
+'Reading.by_compiled_code' depends on axioms: [by_compiled_code._native.native_decide.ax_1_1]
+'Reading.realign' depends on axioms: [propext, Quot.sound]
+realign : ∀ (m n k : Nat), startsCycle m k ∧ startsCycle n k ↔ startsCycle (m.lcm n) k
+@Nat.lcm_dvd_iff : ∀ {m n k : Nat}, m.lcm n ∣ k ↔ m ∣ k ∧ n ∣ k
+def Nat.lcm : Nat → Nat → Nat :=
+fun m n => m * n / m.gcd n
+"lcm 0 4 = 0"
+exit 0

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Part 1. What is here today · beatcode-lean tutorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><span class="brand-long">beatcode-lean, from the sentence down</span><span class="brand-short">beatcode-lean</span></a><nav aria-label="Parts"><a href="index.html">Start</a><a href="part1.html" aria-current="page">Part 1</a><a href="part2.html">Part 2</a><a href="part3.html">Part 3</a><a href="part4.html">Part 4</a><a href="part5.html">Part 5</a><a href="part6.html">Part 6</a><a href="glossary.html">Glossary</a></nav></div></header>
+<div class="page">
+<main class="prose">
+<p class="kicker">Part 1</p><h1 id="part-1-what-is-here-today">What is here today</h1>
+<h3 id="s1">1. What beatcode is, and what this repository is for</h3>
+<p><strong>beatcode</strong> is an offline, deterministic music compiler and renderer. A plain-text <strong>score</strong> goes in: a tempo, a number of bars, and voices, each with a pattern of hits and rests that repeats at its own length. The repository's documents call a pattern that cycles at its own length a <strong>lane</strong>. Two things come out: a list of timed <strong>events</strong> (which voice, which step, at what time), and an audio file rendered from those events with a built-in set of sounds. The same score always produces exactly the same bytes on any machine, which is what <strong>deterministic</strong> means here, and the program prints a checksum of its output so that this can be verified.</p>
+<p>A program that does all of this already exists. It is <strong><code>bc</code></strong>, written in Rust, in the public <code>beatcode</code> repository, with its own <code>SPEC.md</code> and a set of frozen outputs it must keep reproducing. The draft architecture gives the reason for a second repository: <code>bc</code> grew feature by feature, and its design began to drift faster than it could be checked. This repository rebuilds from first principles, defining each piece before anything uses it.</p>
+<p>The rebuild is in <strong>Lean</strong>. Lean is a programming language and also a <strong>proof assistant</strong>: a program in which you write definitions and claims about them, and which checks a proof of each claim mechanically. The README states the aim in one line: every part is held by the strongest evidence it can reach, and says which, proved where it can be and tested where it cannot.</p>
+<p>Three kinds of party work here. The <strong>operator</strong> is the person who owns the repository, and he is the only one who accepts a statement. An <strong>agent</strong> is an AI model working in a session, such as Claude Code or Codex. The third is Lean itself, which builds the files and refuses what does not check. <code>AGENTS.md</code> holds the working rules for agents and people alike.</p>
+<h3 id="s2">2. What exists today, and what does not</h3>
+<p>The README says it plainly: none of the product is built here yet. <code>state.md</code> says what is true now, and a reader should go there first, because this section will age. At the commit this tutorial describes:</p>
+<ul>
+<li><strong>No Lean code of the product exists, and nothing is accepted.</strong> One sentence is proposed, for the sample frame (<a class="xref" href="part5.html#s28">section 28</a>). It has no Lean statement.</li>
+<li><strong>The rules are <code>md/governance/POLICY.md</code>,</strong> numbered P1 to P22 so that they can be cited. Eight of them, P11 to P17 and P19, were drafted at the operator's direction and are followed while his ruling on each waits as a step in <code>next.md</code>.</li>
+<li><strong>The method is <code>md/governance/PROCEDURE.md</code>:</strong> how one sentence becomes an accepted statement. It has not been run.</li>
+<li><strong><code>md/governance/ARCHITECTURE.md</code> is a draft,</strong> version 2, of a target. The operator has not adopted it.</li>
+<li><strong>The judge's control runs on every push</strong> (<a class="xref" href="part3.html">Part 3</a>). It checks the tool the method relies on. It checks nothing of the product, because there is none.</li>
+<li><strong>The Lean version is pinned at 4.35.0</strong> in <code>lean-toolchain</code>.</li>
+<li><strong>Nine analyses and four plans</strong> are under <code>md/</code>. One plan, the research spikes, is done. The other three are proposed and not started.</li>
+</ul>
+<p>Reading this repository means reading status words. Each governing document and each plan opens with a line of the form <code>&gt; Status: &lt;word&gt; · &lt;date&gt;</code>, and the word says how much weight the page carries.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>word</th>
+<th>on</th>
+<th>what it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>in force</strong></td>
+<td>POLICY</td>
+<td>the rules bind now</td>
+</tr>
+<tr>
+<td><strong>under test</strong></td>
+<td>PROCEDURE</td>
+<td>written down and to be followed; its first run has not happened</td>
+</tr>
+<tr>
+<td>draft</td>
+<td>ARCHITECTURE</td>
+<td>a direction on paper; it specifies nothing and accepts nothing</td>
+</tr>
+<tr>
+<td><strong>proposed</strong></td>
+<td>three plans</td>
+<td>a drafter's suggestion until the operator decides it</td>
+</tr>
+<tr>
+<td>done</td>
+<td>the research-spikes plan</td>
+<td>finished; its findings are in <code>md/analysis/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>One more fact explains much of the wording a reader will meet. Until 28 November 2026 the repository was governed by a longer doctrine of matters, units, attempts and lenses. After two months it had one proposed sentence to show and no Lean, and the operator retired it. <code>md/docs/retired-doctrine.md</code> says what became of each part. An older analysis or thread that says "matter m0001" or "attempt 8" is speaking that retired language, and the old text is readable at commit <code>4c57075</code>.</p>
+<h3 id="s3">3. One statement followed from sentence to proof</h3>
+<p>No statement of beatcode has gone down this path yet, so the example is borrowed. The judge's control holds a small definition and two statements about lanes. They are not a unit of beatcode, and the file says so. They are shaped exactly like one, which is why they serve here. This is the first of them, as it stands in the repository:</p>
+<figure class="ik-figure is-example" id="fig-statement-first"><div class="ik-body"><div class="ex-title">Repository: tests/judge-control/Challenge.lean</div><pre><code class="language-lean">/-- Two lanes start a cycle together exactly at the multiples of the least common
+multiple of their lengths. -/
+theorem realign (m n k : Nat) :
+    (startsCycle m k ∧ startsCycle n k) ↔ startsCycle (Nat.lcm m n) k := sorry
+</code></pre>
+</div><figcaption>A statement as the procedure shapes it. The two lines of English are the sentence. The two lines under them say the same thing in Lean. <code>sorry</code> stands where a proof will go.</figcaption></figure>
+<p>The procedure takes a claim like this through six steps.</p>
+<ol>
+<li><strong>Settle the sentence.</strong> The operator and an agent agree on one sentence in plain language: two lanes start a cycle together exactly at the multiples of the least common multiple of their lengths.</li>
+<li><strong>Draft the statement.</strong> A drafting agent writes the definitions the sentence needs and the Lean line that says the same thing, with no proof, on a branch, and opens a pull request.</li>
+<li><strong>Read it blind.</strong> A fresh reader, an agent that has seen neither the sentence nor the discussion, is shown the Lean alone and writes in plain words what it says. Only then is it shown the sentence, and it says whether the two are the same.</li>
+<li><strong>Accept.</strong> The operator reads the sentence beside that reading, writes in two sentences of his own what he takes the statement to mean, and merges the pull request. The merge is the acceptance.</li>
+<li><strong>Prove and compare.</strong> An agent writes the proof in a second file and pushes it straight to <code>main</code>. Lean's judge accepts it only if it proves the accepted statement. Where a definition computes something, the agent also compares it with <code>bc</code>.</li>
+<li><strong>When <code>bc</code> and the definitions disagree,</strong> the agent reports one input and the two outputs, and the difference is sorted into one of three kinds (<a class="xref" href="part4.html#s24">section 24</a>).</li>
+</ol>
+<figure class="ik-figure is-diagram" id="fig-path"><div class="ik-body"><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" role="img" aria-labelledby="path-title">
+  <title id="path-title">The path of one statement, in six steps from left to right. 1: the operator and an agent settle the sentence. 2: a drafting agent drafts the Lean statement and opens a pull request. 3: a fresh reader reads the Lean alone and writes what it says, then compares that with the sentence. 4: the operator reads the sentence beside the reading, writes two sentences of his own, and merges; the merge is the acceptance. 5: an agent writes the proof, which the judge holds to the accepted statement, and compares a definition that computes with bc. 6: if bc and the definitions disagree, the agent reports one input and the two outputs. Steps 1 to 4 wait for the operator. Steps 5 and 6 land on main without him. Today steps 1 to 4 have not been run on any statement, and the judge&#x27;s half of step 5 runs on every push, on the control.</title>
+  <defs><marker id="path-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-2)"/></marker><marker id="path-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker><marker id="path-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--good)"/></marker><marker id="path-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--bad)"/></marker><marker id="path-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--warm)"/></marker></defs>
+  <rect x="11" y="22" width="486" height="30" rx="5" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/>
+  <text x="254.0" y="41.5" font-family="var(--font-display)" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">these wait for the operator</text>
+  <rect x="515" y="22" width="234" height="30" rx="5" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/>
+  <text x="632.0" y="41.5" font-family="var(--font-display)" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">these land without him</text>
+  <text x="65.0" y="82" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">operator, agent</text>
+  <rect x="11" y="92" width="108" height="62" rx="5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.5"/>
+  <text x="65.0" y="120.0" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">1 Settle</text>
+  <text x="65.0" y="137.0" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">the sentence</text>
+  <text x="65.0" y="174" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle" font-style="italic">one sentence</text>
+  <line x1="120" y1="123.0" x2="136" y2="123.0" stroke="var(--ink-2)" stroke-width="1.5" marker-end="url(#path-ink)"/>
+  <text x="191.0" y="82" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">drafting agent</text>
+  <rect x="137" y="92" width="108" height="62" rx="5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.5"/>
+  <text x="191.0" y="120.0" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">2 Draft</text>
+  <text x="191.0" y="137.0" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">the statement</text>
+  <text x="191.0" y="174" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle" font-style="italic">a pull request</text>
+  <line x1="246" y1="123.0" x2="262" y2="123.0" stroke="var(--ink-2)" stroke-width="1.5" marker-end="url(#path-ink)"/>
+  <text x="317.0" y="82" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">fresh reader</text>
+  <rect x="263" y="92" width="108" height="62" rx="5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.5"/>
+  <text x="317.0" y="120.0" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">3 Read blind</text>
+  <text x="317.0" y="137.0" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">Lean first, alone</text>
+  <text x="317.0" y="174" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle" font-style="italic">a reading</text>
+  <line x1="372" y1="123.0" x2="388" y2="123.0" stroke="var(--ink-2)" stroke-width="1.5" marker-end="url(#path-ink)"/>
+  <text x="443.0" y="82" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">operator</text>
+  <rect x="389" y="92" width="108" height="62" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="443.0" y="120.0" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">4 Accept</text>
+  <text x="443.0" y="137.0" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">his words; merge</text>
+  <text x="443.0" y="174" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle" font-style="italic">the acceptance</text>
+  <line x1="498" y1="123.0" x2="514" y2="123.0" stroke="var(--ink-2)" stroke-width="1.5" marker-end="url(#path-ink)"/>
+  <text x="569.0" y="82" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">agent; the judge</text>
+  <rect x="515" y="92" width="108" height="62" rx="5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.5"/>
+  <text x="569.0" y="120.0" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">5 Prove</text>
+  <text x="569.0" y="137.0" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">and compare</text>
+  <text x="569.0" y="174" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle" font-style="italic">a green run</text>
+  <line x1="624" y1="123.0" x2="640" y2="123.0" stroke="var(--ink-2)" stroke-width="1.5" marker-end="url(#path-ink)"/>
+  <text x="695.0" y="82" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">agent</text>
+  <rect x="641" y="92" width="108" height="62" rx="5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.5"/>
+  <text x="695.0" y="120.0" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">6 If bc differs</text>
+  <text x="695.0" y="137.0" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle">report one input</text>
+  <text x="695.0" y="174" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--ink-2)" text-anchor="middle" font-style="italic">a ruling, or a fix</text>
+  <line x1="506.0" y1="58" x2="506.0" y2="196" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="506.0" y="212" font-family="var(--font-display)" font-size="11.5" font-weight="400" fill="var(--accent)" text-anchor="middle">the merge</text>
+  <text x="380" y="240" font-family="var(--font-display)" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="middle">Today: steps 1 to 4 have not been run on any statement.</text>
+  <text x="380" y="258" font-family="var(--font-display)" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="middle">The judge&#x27;s half of step 5 runs on every push, on the control.</text>
+</svg>
+</div></div><figcaption>The path of one statement. Steps 1 to 4 are the only ones that wait for the operator. Steps 5 and 6 land without him, held by the judge.</figcaption></figure>
+<p>Two things about this path are worth holding on to.</p>
+<p>The first is where a person is needed. The steps divide at the merge. Before it, everything waits for the operator, and what he reads is a sentence and a second reader's account of the Lean. After it, nothing waits for him, because from then on a machine can do the checking: the statement is fixed, and whoever writes the proof cannot change what is being proved. <a class="xref" href="part3.html">Part 3</a> shows that the machine does refuse such changes. <a class="xref" href="part4.html">Part 4</a> explains why the part before the merge cannot be handed to a machine.</p>
+<p>The second is how much of it has happened. Today none of steps 1 to 4 has been run on any statement, which is why the procedure's status is under test. The machine half of step 5 runs on every push, on the control's borrowed statements. The comparison with <code>bc</code> was tried once, as a research probe on one small part (<a class="xref" href="part4.html#s24">section 24</a>).</p>
+<h3 id="s4">4. Where things are</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>path</th>
+<th>holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>README.md</code></td>
+<td>what the repository is, how it is built, the model, and this table in short</td>
+</tr>
+<tr>
+<td><code>state.md</code></td>
+<td>what is true now, and nothing else</td>
+</tr>
+<tr>
+<td><code>next.md</code></td>
+<td>what to do next, in order, each step marked with whose it is</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>the working rules for agents and people; <code>CLAUDE.md</code> imports it and adds nothing</td>
+</tr>
+<tr>
+<td><code>lean-toolchain</code></td>
+<td>the one Lean version everything here runs on</td>
+</tr>
+<tr>
+<td><code>tests/judge-control/</code></td>
+<td>the judge's control: one honest proof and four cheats</td>
+</tr>
+<tr>
+<td><code>.github/workflows/ci.yml</code></td>
+<td>what runs on every push</td>
+</tr>
+<tr>
+<td><code>md/governance/</code></td>
+<td><code>POLICY.md</code>, <code>PROCEDURE.md</code> and the draft <code>ARCHITECTURE.md</code></td>
+</tr>
+<tr>
+<td><code>md/docs/</code></td>
+<td>the references admitted, what CI runs and why, what became of the doctrine, and this tutorial</td>
+</tr>
+<tr>
+<td><code>md/plans/</code></td>
+<td>four plans: research spikes, core units, time from ramps, targets</td>
+</tr>
+<tr>
+<td><code>md/analysis/</code></td>
+<td>nine dated analyses, each with its scripts and logs</td>
+</tr>
+<tr>
+<td><code>md/tested/</code></td>
+<td>one report per run of something that only a run can check</td>
+</tr>
+<tr>
+<td><code>md/issues/</code>, <code>md/audits/</code></td>
+<td>nothing yet</td>
+</tr>
+<tr>
+<td><code>LOCAL.md</code></td>
+<td>not in the repository: a git-ignored file on one machine, for the names of private projects</td>
+</tr>
+</tbody>
+</table></div>
+<p>The layout is not this repository's own. It follows <strong>repo-template</strong>, a public repository of rules that the operator's repositories share, cited as R1, R2 and so on. Two of those rules explain how work lands here. <code>state.md</code> and <code>next.md</code> are the <strong>handoff</strong>: a session starts by reading them and ends by rewriting them, and finished steps are deleted, because git has the history. And an agent commits and pushes straight to <code>main</code>, with no pull request, unless <code>AGENTS.md</code> says otherwise. Here it says otherwise for exactly one kind of file (<a class="xref" href="part4.html#s21">section 21</a>).</p>
+<p>The repository is public and some of the material it draws on is private, so tracked files name no private project. That is why the book's pages are described as "a private repository of the operator's" and never by name.</p>
+<nav class="pager"><a class="prev" href="index.html"><small>Previous</small>Start here</a><a class="next" href="part2.html"><small>Next</small>Part 2. Reading a statement</a></nav>
+<footer class="site-footer"><p class="ik-note">Generated from <code>source/tutorial.md</code> on 29 Nov 2026 by <code>scripts/build.py</code>. The pages need no network to be read; the one thing they ask for from outside is their fonts.</p></footer>
+</main>
+<aside class="rail" aria-label="On this page"><h2>On this page</h2><ol></ol></aside>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

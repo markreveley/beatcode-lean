@@ -1,0 +1,14 @@
+# A key for each step of next.md that this tutorial mentions, and the words that step
+# begins with there. scripts/steps.py looks the number up from these when the pages
+# are built. If a step is reworded at its start, correct its line here.
+settle-sample-frame	Settle the sample frame's Lean statement, then take it through
+gate	Find out what would make the gate of
+rule-on-rules	Rule on the rules that were drafted at your direction
+read-architecture	Read [ARCHITECTURE](md/governance/ARCHITECTURE.md)
+approve-operators	Approve adding the Chapter 1 operators the candidates lack
+gen-probes	Export spike 6's five gen~ probe patches from Max
+core-units	The core units, after step 1
+live-tests	Load ableton-claude's current bridge
+time-from-ramps	Time from ramps, after the phasor is accepted
+targets	The targets, after discretization and the beat ramp
+local-md	On your own machine, create `LOCAL.md`

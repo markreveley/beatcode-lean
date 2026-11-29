@@ -1,0 +1,10 @@
+Lean:   Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Repo:   9895e55 2026-11-28
+Run:    2026-11-29, Linux x86_64
+
+bubblewrap: bubblewrap 0.9.0
+
+ok     lake comparator weakened-statement   refused: error: Challenge and solution theorem statement do not match: 'Control.realign'
+ok     lake comparator missing-theorem      refused: error: Child exited with 134
+       | PANIC at LeanExport.dumpConstant LeanExport.Basic:254:48: Constant Control.lcm_3_4 not found in environment.
+ok     lake comparator extra-lemma          accepted

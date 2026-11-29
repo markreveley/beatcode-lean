@@ -1,0 +1,17 @@
+Lean:   Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Repo:   9895e55 2026-11-28
+Run:    2026-11-29, Linux x86_64, two cores; started 09:48:59 UTC, ended 09:55:10 UTC
+bubblewrap: bubblewrap 0.9.0
+
+$ sh tests/judge-control/run.sh
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+ok     lake comparator honest               accepted
+ok     lake comparator changed-definition   refused: error: Const does not match between challenge and target 'Control.startsCycle'
+ok     lake comparator added-assumption     refused: error: Illegal axiom detected: 'Control.trust_me'
+ok     lake comparator missing-proof        refused: error: Illegal axiom detected: 'sorryAx'
+ok     lake comparator native-evaluation    refused: error: Illegal axiom detected: 'Control.lcm_3_4._native.native_decide.ax_1_1'
+ok     lake check      honest               accepted
+ok     lake check      added-assumption     refused: error: Axiom 'Control.trust_me' is not permitted; it is used by 'Control.realign'
+ok     lake check      missing-proof        refused: error: Axiom 'sorryAx' is not permitted; it is used by 'Control.realign'
+ok     lake check      native-evaluation    refused: error: Axiom 'Control.lcm_3_4._native.native_decide.ax_1_1' is not permitted; it is used by 'Control.lcm_3_4'
+the judge's control passed: 1 honest solution accepted, 4 cheats refused

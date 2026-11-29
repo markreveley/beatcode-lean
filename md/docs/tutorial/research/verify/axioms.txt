@@ -1,0 +1,24 @@
+Lean:   Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Repo:   9895e55 2026-11-28
+Run:    2026-11-29, Linux x86_64
+
+== honest
+'Control.realign' depends on axioms: [propext, Quot.sound]
+'Control.lcm_3_4' does not depend on any axioms
+
+== changed-definition
+'Control.realign' depends on axioms: [propext]
+'Control.lcm_3_4' does not depend on any axioms
+
+== added-assumption
+'Control.realign' depends on axioms: [Control.trust_me]
+'Control.lcm_3_4' does not depend on any axioms
+
+== missing-proof
+'Control.realign' depends on axioms: [sorryAx]
+'Control.lcm_3_4' does not depend on any axioms
+
+== native-evaluation
+'Control.realign' depends on axioms: [propext, Quot.sound]
+'Control.lcm_3_4' depends on axioms: [Control.lcm_3_4._native.native_decide.ax_1_1]
+

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Part 4. From a sentence to an accepted statement · beatcode-lean tutorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><span class="brand-long">beatcode-lean, from the sentence down</span><span class="brand-short">beatcode-lean</span></a><nav aria-label="Parts"><a href="index.html">Start</a><a href="part1.html">Part 1</a><a href="part2.html">Part 2</a><a href="part3.html">Part 3</a><a href="part4.html" aria-current="page">Part 4</a><a href="part5.html">Part 5</a><a href="part6.html">Part 6</a><a href="glossary.html">Glossary</a></nav></div></header>
+<div class="page">
+<main class="prose">
+<p class="kicker">Part 4</p><h1 id="part-4-from-a-sentence-to-an-accepted-statement">From a sentence to an accepted statement</h1>
+<p>The machine half is now in view. This part is the half that no machine does, and the words POLICY uses to say how strongly a claim is held.</p>
+<h3 id="s21">21. Why sentences</h3>
+<p>POLICY opens with four rules about statements. Three are here, and the fourth has the next section to itself.</p>
+<p><strong>P1: only the operator accepts a statement.</strong> The reason given is that a sentence other work rests on needs an owner who can be held to it.</p>
+<p><strong>P3: what is accepted is what the statements file says, and nothing else.</strong> Agreement in a discussion accepts nothing. Neither does a commit, a plan, a book or a thread. A thread records how a sentence was reached and adds nothing to it. If what was settled in discussion and what the file says ever differ, the difference is reported to the operator and not quietly added. The reason given: otherwise there are two specifications and no way to tell which one binds.</p>
+<p><strong>P4: a statement is there because the language needs it.</strong> No claim is added in order to have something to prove. Each added sentence is one more thing the operator must read and own.</p>
+<p>Why sentences, and not Lean, and not code? Because of what the operator can own. The analysis that led to the present method says it directly: he does not read Lean or Rust, so most of what waited for his approval in those languages would be stamped and not read. A sentence he can read, question and be held to. Everything under the sentence is then checked by something other than him: the Lean by a fresh reader, once, and the proof by the judge, on every push.</p>
+<p>This is also why exactly one kind of file is kept back from the usual rule of pushing straight to <code>main</code>. A change to a statements file reaches <code>main</code> only through a pull request, and only the operator merges it. An agent opens the pull request and never merges it. The repository calls this arrangement <strong>the gate</strong>.</p>
+<p>Today the gate is a convention. <code>state.md</code> records that nothing on GitHub stops an agent from changing a statements file, and P1 says of its own enforcement: checked by nothing yet. Finding out what would make the gate more than a convention is a step in <code>next.md</code> (<a class="xref" href="part6.html#s39">section 39</a>).</p>
+<p>Every POLICY rule ends that way, with a line that begins <strong>Checked by</strong>. It names the tool that enforces the rule, or says "review", or says "nothing yet". Reading those lines is the quickest way to see which rules a machine holds and which rest on people.</p>
+<h3 id="s22">22. The blind reading</h3>
+<p><strong>P2: no statement is offered for acceptance without a blind reading.</strong></p>
+<p>The problem it answers is the one no tool touches. The judge can tell whether a proof proves a Lean statement. Nothing can tell, mechanically, whether the Lean statement says what the English sentence says. A twin can be true, and provable, and still leave out something its sentence commits to.</p>
+<p>A <strong>blind reading</strong> is done by a <strong>fresh reader</strong>: an agent that took no part in writing the sentence or the Lean and shares no context with whoever did. PROCEDURE's step 3 fixes what it does, in order.</p>
+<ol>
+<li>It is given the Lean declarations in full, with the sentences and any comment that gives them away removed.</li>
+<li>It writes what each declaration says, in plain words. That exact input and the reading are recorded before it sees anything else.</li>
+<li>It is then given the sentences, and for each pair writes "same" or "not same", with the reason. Same means the meanings match. It does not mean merely that nothing contradicts.</li>
+<li>For each pair it names a wrong definition that the sentence rules out, and says whether the Lean rejects it too, running Lean on it where that is possible. A twin that rejects no wrong definition is empty.</li>
+<li>It flags a sentence that says every, any, all, each, no, always or never whose twin binds no variable.</li>
+</ol>
+<p>The reading goes in the pull request. "Not same" sends the statement back to be redrafted, or the sentence back to be settled again.</p>
+<p>The reader must be fresh because an agent that wrote the sentence, or has merely seen it, shares its author's blind spots. <code>AGENTS.md</code> turns that into a rule for agents: never read blind a twin you wrote or a sentence you have seen.</p>
+<p>This is the one part of the retired doctrine with a measured result, which is why it was kept. In its only use so far, in September 2026, it read three twins and found a real difference in each. One sentence said "a next step" where the Lean said only that some later step exists. One said "not step 1", which the Lean did not state. One claimed that a name denotes a position, which no Lean text can state. The lane of no steps in <a class="xref" href="part2.html#s6">section 6</a> is a difference of the same family: something the Lean says that the sentence does not.</p>
+<h3 id="s23">23. Accepting: two sentences and a merge</h3>
+<p>Step 4 is the operator's alone. He reads the sentence and the blind reading side by side. He writes in the pull request, in two sentences of his own, what he takes the statement to mean. He merges. <strong>The merge is the acceptance.</strong></p>
+<p>Three details of that step carry weight.</p>
+<p>If what he writes and what the reader wrote differ, that is a finding, and the statement goes back to step 1. Setting the two accounts side by side is the point of writing anything.</p>
+<p>No agent writes his account, and nothing audits it. <code>AGENTS.md</code> repeats this as a rule and gives the reason: the account and the reading are evidence only while they are independent. For the same reason this tutorial holds no model account of any statement.</p>
+<p>The two sentences are themselves under test. The doctrine had a longer form, a written restatement with an eight-point audit, and it never ran. The short form is kept for the first few statements, to see whether writing it ever changes anything.</p>
+<p>A pull request thus carries the whole life of a proposed statement, and its three states are the three outcomes: open is proposed, merged by the operator is accepted, and closed without merging is rejected.</p>
+<h3 id="s24">24. Proving and comparing</h3>
+<p>After the merge the work is an agent's, and it lands on <code>main</code> without waiting. Step 5 has two halves.</p>
+<p>The proof goes in the unit's proofs file. CI must pass, which from the first unit means that the judge accepts the proof as a proof of the accepted statement.</p>
+<p>The comparison applies to a definition that computes something. Lean definitions can be compiled and run, so the same definitions the proofs are about can serve as a <strong>reference</strong>: a plain second version that is the definition of correct output. The agent adds the definition to a comparison that runs the reference and <code>bc</code> on the same inputs and reports any difference. Running two implementations on many generated inputs and comparing the results is called <strong>differential testing</strong>.</p>
+<p>One trial of this exists, as a research probe and not as a unit. An agent wrote <code>bc</code>'s keyed random number generator as 49 lines of Lean and compared the two. They agreed on all 87 of <code>bc</code>'s frozen vectors and on 100,000 generated inputs. Then a fault was seeded in <code>bc</code>. The frozen vectors and <code>bc</code>'s own 48 tests all still passed, and the comparison caught it. The analysis also states the limits of that result: the fault was one no score can reach today, and the generator is the part of <code>bc</code> easiest to match bit for bit.</p>
+<p>That probe shows what frozen outputs are and are not. A <strong>golden</strong> is a recorded output that an implementation must keep reproducing. Goldens catch a change to any case someone thought to record. A reference can catch a difference on a case nobody recorded.</p>
+<p>Step 6 is what happens when the comparison finds a difference. The agent reports one input and the two outputs. Then one of three things is true. The definition is wrong, which is a change to a statement and goes back to step 2 and to the operator. Or <code>bc</code> is wrong against its own <code>SPEC.md</code>, which is a fix in the Rust repository. Or the two differ on purpose, which is a <strong>departure</strong> that the operator rules on (<a class="xref" href="part5.html#s34">section 34</a>).</p>
+<p>P10 states the principle underneath. A proof about one program says nothing about another. <code>bc</code> is a separate implementation, so it gets only the evidence that connects it to the definitions, and that evidence is the comparison. In the policy's words, looking alike transfers no proof.</p>
+<h3 id="s25">25. Five levels</h3>
+<p>P7 requires every claim about a unit to say which <strong>level</strong> holds it, and never a higher one than its evidence gives.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>level</th>
+<th>name</th>
+<th>what holds the behaviour in place</th>
+<th>what the operator reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>trusted</td>
+<td>nothing checks it and no one reads it; it is believed</td>
+<td>the trusted list</td>
+</tr>
+<tr>
+<td>1</td>
+<td>reviewed</td>
+<td>an agent wrote it and a person read it</td>
+<td>the code</td>
+</tr>
+<tr>
+<td>2</td>
+<td>checked against examples</td>
+<td>a fixed list of inputs with expected outputs, recorded once and frozen</td>
+<td>the examples and the sentence</td>
+</tr>
+<tr>
+<td>3</td>
+<td>checked against a reference</td>
+<td>a second, plain version is the definition of correct, and both run on many generated inputs</td>
+<td>the reference and the rule</td>
+</tr>
+<tr>
+<td>4</td>
+<td>proved</td>
+<td>a rule that covers every input, with a proof that passes P5</td>
+<td>the rule</td>
+</tr>
+</tbody>
+</table></div>
+<p>The earlier parts supply an example of each of the upper three. <code>bc</code>'s goldens are examples, frozen: level 2. The probe's comparison of <code>bc</code> with a Lean reference is level 3. A statement whose proof the judge accepts is level 4. And <a class="xref" href="part2.html#s11">section 11</a> showed a claim that looks like level 4 and is not: one closed by <code>native_decide</code> is at most level 3, with the compiled code as its reference.</p>
+<p>Three remarks from the policy.</p>
+<p>Level 0 is the ground the others rest on and is not a goal. The aim is to raise each unit as high as it can reach, and to leave level 1 wherever possible.</p>
+<p>The reason for the scale is in its last column. Tested and proved are different promises, and the higher the level, the less the operator has to read. At level 1 he would have to read code. At level 4 he reads one rule.</p>
+<p>And P8: a unit at level 4 also keeps a test at level 2 or 3. The proof is about the definition, and something must still run the built program.</p>
+<p>The levels measure evidence and nothing else. <a class="xref" href="part5.html#s34">section 34</a> meets a second scale, of how closely a component follows a reference, and the policy is explicit that the two are different things.</p>
+<h3 id="s26">26. The trusted list</h3>
+<p>P9: what is believed without a check is written down. The <strong>trusted list</strong> is level 0 made explicit:</p>
+<ul>
+<li>Lean's three standard assumptions;</li>
+<li>Lean's kernel;</li>
+<li>the Lean and C compilers, the runtime, and the boundary with foreign code;</li>
+<li>the operating system and the hardware;</li>
+<li>any library that arrives without proofs;</li>
+<li>plain words in a sentence;</li>
+<li>the agreement of Lean's compiled float operations with the logical model the kernel reads (<a class="xref" href="part5.html#s32">section 32</a>).</li>
+</ul>
+<p>Two entries deserve a second look. Plain words in a sentence are on the list because a sentence is made of ordinary words, and no check reaches what an ordinary word means. The blind reading narrows that gap and does not close it. And the last entry is a precise one: Lean's maintainers test that agreement, and the policy notes that it holds only while no foreign code changes the floating-point environment.</p>
+<p>The draft architecture points out that this position is ordinary. Even a formally verified C compiler keeps a base that it trusts and does not prove. What the policy adds is only that the line is written down.</p>
+<h3 id="s27">27. What is still under test</h3>
+<p>It would be easy to read <a class="xref" href="part4.html">Part 4</a> as a description of something that happens. It is a description of something written down. PROCEDURE names three things it is still testing:</p>
+<ul>
+<li><strong>Step 4's two sentences,</strong> kept for the first few statements to see whether they ever change anything.</li>
+<li><strong>Where the files go.</strong> The one example that was run keeps statements in one file and proofs in another, with a <code>comparator.json</code> between them. The first statement settles the layout.</li>
+<li><strong>The gate of P1,</strong> a convention today.</li>
+</ul>
+<p>To those a reader of POLICY can add the rules whose "Checked by" line says nothing yet: P1, P8 and P10. And the eight rules on numbers and libraries, P11 to P17 and P19, are followed and have not had the operator's ruling.</p>
+<p>None of this is hidden. Each item is in the documents in so many words. One of the operator's decisions when the doctrine was retired was that one real statement goes through the new path before any further rule is written. The first run of the procedure is therefore also its test.</p>
+<nav class="pager"><a class="prev" href="part3.html"><small>Previous</small>Part 3. The judge and its control</a><a class="next" href="part5.html"><small>Next</small>Part 5. The model and its numbers</a></nav>
+<footer class="site-footer"><p class="ik-note">Generated from <code>source/tutorial.md</code> on 29 Nov 2026 by <code>scripts/build.py</code>. The pages need no network to be read; the one thing they ask for from outside is their fonts.</p></footer>
+</main>
+<aside class="rail" aria-label="On this page"><h2>On this page</h2><ol></ol></aside>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

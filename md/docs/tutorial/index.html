@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Start here · beatcode-lean tutorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><span class="brand-long">beatcode-lean, from the sentence down</span><span class="brand-short">beatcode-lean</span></a><nav aria-label="Parts"><a href="index.html" aria-current="page">Start</a><a href="part1.html">Part 1</a><a href="part2.html">Part 2</a><a href="part3.html">Part 3</a><a href="part4.html">Part 4</a><a href="part5.html">Part 5</a><a href="part6.html">Part 6</a><a href="glossary.html">Glossary</a></nav></div></header>
+<div class="page">
+<main class="prose">
+<p class="kicker">beatcode-lean tutorial, web edition</p>
+
+<h1>Tutorial: beatcode-lean, from the sentence down</h1>
+<h2 id="about-this-tutorial">About this tutorial</h2>
+<p>beatcode-lean is the repository where the meaning of beatcode, a plain-text music language, is to be defined in Lean one sentence at a time, with every claim held by the strongest evidence it can reach. Today it holds rules, a method, a control for the tool that enforces part of the method, nine analyses and four plans. It holds no Lean code of the product, and no statement has been accepted. This tutorial explains what a reader needs in order to read <code>POLICY.md</code>, <code>PROCEDURE.md</code>, <code>next.md</code> and the plans, and to know at each sentence what is in force, what is only proposed, and what has been run.</p>
+<p>It is written for one reader: the person who accepts the statements, whom the repository calls the operator, or anyone standing where he stands. That reader writes software, has met Lean in a first tutorial without using it daily, and does not intend to read proofs. The text assumes functions, types, git and pull requests. It assumes nothing about Lean's logic, about how a proof is checked, or about digital signal processing. Each term is explained the first time it appears, in <strong>bold</strong>, and the Glossary at the end lists every term with the section that introduced it.</p>
+<p>There are six parts:</p>
+<p><a class="xref" href="part1.html">Part 1</a> describes the repository as it stands and follows one statement from a sentence to a checked proof. Every later part explains one stretch of that path.</p>
+<p><a class="xref" href="part2.html">Part 2</a> is just enough Lean to read a statement: a definition, a claim, a missing proof, a proof, the kernel that checks it, and the assumptions a proof may rest on.</p>
+<p><a class="xref" href="part3.html">Part 3</a> covers the judge, the two commands that hold a proof to the statement that was accepted, and the control that shows they refuse what they should.</p>
+<p><a class="xref" href="part4.html">Part 4</a> covers the method: why sentences are what the operator accepts, the blind reading, the acceptance, the five levels of evidence, and the list of what is believed without a check.</p>
+<p><a class="xref" href="part5.html">Part 5</a> covers what the first statements will be about: the sample frame, signals, memory, ramps, and the rules on numbers, references and libraries.</p>
+<p><a class="xref" href="part6.html">Part 6</a> goes back to the draft architecture, the plans and <code>next.md</code> with all of that in hand, and says what each step asks the operator to know.</p>
+<p>The tutorial describes the repository at commit <code>9895e55</code> (28 November 2026). Every piece of Lean shown here was run on Lean 4.35.0, the version <code>lean-toolchain</code> names, on 29 November 2026 in a Linux cloud session, and what each run printed is kept beside the text. Code from the repository is cut from its files when the pages are built and is never retyped. Nothing was run on a Mac. No statement of beatcode is drafted here and no account of one is written: those belong to the operator and to the procedure (<a class="xref" href="part4.html#s23">section 23</a>). The Sources section says what each part rests on, and <a class="xref" href="part6.html#s40">section 40</a> lists what was not checked.</p>
+<h2 id="contents-and-how-to-read-this">Contents and how to read this</h2>
+<p><a class="xref" href="part1.html">Part 1</a> is short and should be read first. <a class="xref" href="part2.html">Part 2</a> and <a class="xref" href="part3.html">Part 3</a> are the Lean half. A reader who already reads Lean can skim <a class="xref" href="part2.html">Part 2</a>; <a class="xref" href="part3.html">Part 3</a> is the part to read before trusting a green tick on a commit. <a class="xref" href="part4.html">Part 4</a> is the method, and the part to read before the first step of <code>next.md</code>. <a class="xref" href="part5.html">Part 5</a> is background for the first units. <a class="xref" href="part6.html">Part 6</a> is a reference: return to it when starting a step.</p>
+<p>Some sections end with a note that begins <em>Try it</em>. Those commands need Lean installed. The ones in <a class="xref" href="part2.html">Part 2</a> need only <code>lean</code>. The judge in <a class="xref" href="part3.html">Part 3</a> also needs a Linux tool, so on a Mac its results are read from CI (<a class="xref" href="part3.html#s18">section 18</a>).</p>
+<p>Three words carry status throughout, as they do in the repository. <em>Today</em> means in the repository at the commit above, and run where the text says so. <em>Proposed</em> means written in a plan, an analysis or the draft architecture and decided by no one. <em>Under test</em> means a method that is written down and is to be followed, and has not yet had its first real use. Nothing proposed is described as if it existed.</p>
+<p>One word has two meanings in the repository, and this text keeps them apart. The operator, with no other word, is the person. A signal operator is a box in a signal-processing patch (<a class="xref" href="part5.html#s29">section 29</a>).</p>
+<p><strong><a href="part1.html">Part 1. What is here today</a></strong> (the repository as it stands, and one statement followed end to end)</p>
+<ul>
+<li><a href="part1.html#s1">1. What beatcode is, and what this repository is for</a></li>
+<li><a href="part1.html#s2">2. What exists today, and what does not</a></li>
+<li><a href="part1.html#s3">3. One statement followed from sentence to proof</a></li>
+<li><a href="part1.html#s4">4. Where things are</a></li>
+</ul>
+<p><strong><a href="part2.html">Part 2. Reading a statement</a></strong> (just enough Lean to read what the operator accepts)</p>
+<ul>
+<li><a href="part2.html#s5">5. A definition</a></li>
+<li><a href="part2.html#s6">6. A statement: the sentence and its twin</a></li>
+<li><a href="part2.html#s7">7. <code>sorry</code>: a statement with no proof yet</a></li>
+<li><a href="part2.html#s8">8. A proof, and why nobody has to read it</a></li>
+<li><a href="part2.html#s9">9. The kernel</a></li>
+<li><a href="part2.html#s10">10. Assumptions, and the three every proof may use</a></li>
+<li><a href="part2.html#s11">11. Three ways to close the same claim</a></li>
+</ul>
+<p><strong><a href="part3.html">Part 3. The judge and its control</a></strong> (how a proof is held to the statement that was accepted)</p>
+<ul>
+<li><a href="part3.html#s12">12. Two commands</a></li>
+<li><a href="part3.html#s13">13. The challenge, the solution and the list</a></li>
+<li><a href="part3.html#s14">14. The honest solution</a></li>
+<li><a href="part3.html#s15">15. Four cheats</a></li>
+<li><a href="part3.html#s16">16. What <code>lake check</code> cannot see</a></li>
+<li><a href="part3.html#s17">17. Three more cases, run for this tutorial</a></li>
+<li><a href="part3.html#s18">18. Running the control, and reading a run</a></li>
+<li><a href="part3.html#s19">19. A check that has been seen to fail</a></li>
+<li><a href="part3.html#s20">20. What a pass does not tell you</a></li>
+</ul>
+<p><strong><a href="part4.html">Part 4. From a sentence to an accepted statement</a></strong> (the policy and the procedure)</p>
+<ul>
+<li><a href="part4.html#s21">21. Why sentences</a></li>
+<li><a href="part4.html#s22">22. The blind reading</a></li>
+<li><a href="part4.html#s23">23. Accepting: two sentences and a merge</a></li>
+<li><a href="part4.html#s24">24. Proving and comparing</a></li>
+<li><a href="part4.html#s25">25. Five levels</a></li>
+<li><a href="part4.html#s26">26. The trusted list</a></li>
+<li><a href="part4.html#s27">27. What is still under test</a></li>
+</ul>
+<p><strong><a href="part5.html">Part 5. The model and its numbers</a></strong> (what the first statements will be about)</p>
+<ul>
+<li><a href="part5.html#s28">28. One sample frame at a time</a></li>
+<li><a href="part5.html#s29">29. Signals, history and feedback</a></li>
+<li><a href="part5.html#s30">30. The ramp</a></li>
+<li><a href="part5.html#s31">31. Counting is exact</a></li>
+<li><a href="part5.html#s32">32. Floats: what the kernel can read</a></li>
+<li><a href="part5.html#s33">33. The pin</a></li>
+<li><a href="part5.html#s34">34. References, and four ways to match one</a></li>
+<li><a href="part5.html#s35">35. Libraries</a></li>
+</ul>
+<p><strong><a href="part6.html">Part 6. The direction, and what is next</a></strong> (the draft architecture, the plans and <code>next.md</code>)</p>
+<ul>
+<li><a href="part6.html#s36">36. A draft and four plans</a></li>
+<li><a href="part6.html#s37">37. Layers and two intermediate forms</a></li>
+<li><a href="part6.html#s38">38. <code>bc</code> and the core</a></li>
+<li><a href="part6.html#s39">39. <code>next.md</code>, step by step</a></li>
+<li><a href="part6.html#s40">40. What this tutorial did not check</a></li>
+</ul>
+<p><a href="glossary.html#glossary">Glossary</a> · <a href="glossary.html#sources">Sources</a></p><p class="ik-note">This edition is generated from the tutorial source, source/tutorial.md (12572 words). 3 diagrams, 20 code examples, 88 glossary terms.</p>
+<nav class="pager"><a class="next" href="part1.html"><small>Next</small>Part 1. What is here today</a></nav>
+<footer class="site-footer"><p class="ik-note">Generated from <code>source/tutorial.md</code> on 29 Nov 2026 by <code>scripts/build.py</code>. The pages need no network to be read; the one thing they ask for from outside is their fonts.</p></footer>
+</main>
+<aside class="rail" aria-label="On this page"><h2>On this page</h2><ol></ol></aside>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Part 5. The model and its numbers · beatcode-lean tutorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><span class="brand-long">beatcode-lean, from the sentence down</span><span class="brand-short">beatcode-lean</span></a><nav aria-label="Parts"><a href="index.html">Start</a><a href="part1.html">Part 1</a><a href="part2.html">Part 2</a><a href="part3.html">Part 3</a><a href="part4.html">Part 4</a><a href="part5.html" aria-current="page">Part 5</a><a href="part6.html">Part 6</a><a href="glossary.html">Glossary</a></nav></div></header>
+<div class="page">
+<main class="prose">
+<p class="kicker">Part 5</p><h1 id="part-5-the-model-and-its-numbers">The model and its numbers</h1>
+<p>Nothing in this part is accepted. It is the subject matter that the first units would define, as the plans and the policy describe it. It contains no Lean, because drafting a statement is step 2 of a procedure that has not begun.</p>
+<h3 id="s28">28. One sample frame at a time</h3>
+<p>Digital audio is a stream of numbers. The <strong>sample rate</strong> is how many of them there are per second of sound. The book's examples are 44,100 and 48,000.</p>
+<p>The repository builds on one particular model of how such a stream is computed. Its source is a book, Wakefield and Taylor's <em>Generating Sound &amp; Organizing Time</em>, and the software the book teaches: <strong>gen~</strong>, a part of the music environment Max in which a program is drawn as boxes joined by cords and runs one sample at a time. The README states the model in four sentences. A <strong>patch</strong> is a wiring diagram with no loops. Every sample frame, the whole diagram is evaluated once. A value crosses from one sample frame to the next only through an explicit memory operator. Every value is one kind of number.</p>
+<p>The <strong>sample frame</strong> is the first thing to be defined, and the one sentence proposed so far is its definition:</p>
+<blockquote>
+<p>A sample frame is one discrete update of the signal-processing system.</p>
+</blockquote>
+<p>Its standing is exact and limited. An agent proposed the wording and the operator agreed to it in discussion. Under P3 that accepts nothing. It has no Lean statement, and nothing about it has been read blind or checked.</p>
+<p>The core-units plan records what the sentence leaves out on purpose: a frame index, a numbering convention, a fixed sample rate, a numeric representation, a sequencer, any signal operator. Each would be a further commitment. It also records that the book uses the term in three more senses that the sentence does not carry: a division of time with a rate, a count of elapsed frames, and a relation between one frame and the next. Whether those are separate terms is part of what the first step of <code>next.md</code> settles.</p>
+<p>The plan carries one warning from the retired process. An earlier draft stood a step on the natural numbers. That is not to be reused for the sample frame without first establishing what it expresses, because facts about the natural numbers do not say what a sample frame is.</p>
+<p>And <code>md/docs/references.md</code> carries a caution about the software. "Every operator updates every sample frame" describes the model. In gen~ as it runs, arithmetic that involves only parameters is evaluated less often. The statements are about the model.</p>
+<h3 id="s29">29. Signals, history and feedback</h3>
+<p>The core-units plan lists the candidates that follow the sample frame, in the order of the book's first chapter. All are proposed. The plan says of itself that it governs nothing: it lists and sequences, and each unit's sentences are settled with the operator.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>candidate</th>
+<th>meaning in one line</th>
+<th>what it newly asks for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>signal</strong></td>
+<td>one number per sample frame; every operator and the whole patch update once per frame</td>
+<td>the first twin judged against its sentence</td>
+</tr>
+<tr>
+<td><strong>history</strong></td>
+<td>the input value is the output one sample frame later, from a stated initial value</td>
+<td>memory across frames</td>
+</tr>
+<tr>
+<td>wrap, fold, clip</td>
+<td>the output always lies within stated bounds</td>
+<td>the first rule that says always</td>
+</tr>
+<tr>
+<td>phasor</td>
+<td>a ramp from 0 toward 1 that advances by frequency over sample rate</td>
+<td>always, over every frame, with state</td>
+</tr>
+<tr>
+<td>delay, accum</td>
+<td>a delay of n frames equals n histories; accum of a constant one counts elapsed frames</td>
+<td>two computations proved equal</td>
+</tr>
+<tr>
+<td>cycle, mtof</td>
+<td>a sine table read by interpolation; note number to frequency</td>
+<td>the first inexact quantity</td>
+</tr>
+<tr>
+<td>patch as data</td>
+<td>a patch written down as data, with a program checking that it is loop-free except through history</td>
+<td>assemblies that inherit proofs</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>signal operator</strong>, here, is a box in a patch, such as an adder or a wrap. The word operator alone, in this tutorial as in the governing documents, is the person.</p>
+<p>History is the hinge of the model. Within one sample frame a patch is <strong>loop-free</strong>: no value depends on itself. History is the only path by which a value reaches the next frame, and so it is what makes <strong>feedback</strong> possible, where an output becomes a later input. The book describes many other operators as a history plus arithmetic or logic, and builds the ramp of the next section from a history, an addition and a wrap. So the memory of a patch is all in named places.</p>
+<p>The plan's first decision is to take one unit at a time, in the book's order, and to start a unit only after the units it depends on are accepted. <code>AGENTS.md</code> carries that as a rule and adds its companion: claim no level without the evidence that level needs.</p>
+<h3 id="s30">30. The ramp</h3>
+<p>A <strong>ramp</strong> is a signal that rises steadily from 0 toward 1 and then starts again. A <strong>phasor</strong> is the signal operator that makes one. In the candidate definition it advances each sample frame by the frequency divided by the sample rate, so a phasor at 4 Hz completes four ramps a second.</p>
+<p>The ramp matters because of what the book proposes to build from it. Its first chapter calls ramps "a universal primitive of repeating change", and recommends them over periodic triggers for timing. A <strong>trigger</strong> is a signal that is zero except for a single sample frame, and a stream of periodic triggers is the usual clock. The pages admitted state the recommendation and leave its reasons to the next chapter, which is outside what is admitted.</p>
+<p>The draft architecture's first decision takes that direction all the way: timing is to be built from ramps, inside the provable core. A beat is a ramp. A subdivision is several shorter ramps made from one longer one. Swing is a ramp reshaped so that the second of each pair of steps starts late. Polymeter is several ramps of different lengths running side by side, which is beatcode's rule that each lane cycles at its own length, restated as signals. The alternative it names is to keep timing as arithmetic on events, above the signal processing, as <code>bc</code> does. That would leave time outside the provable core, with two models of time to reconcile.</p>
+<p>All of that is proposed, and a research analysis measured how much of it the admitted pages support. Its answer: the first chapter grounds the core operators well and the musical layer hardly at all. Swing, polymeter, subdivision and automation are not in the pages held. Until the operator widens what is admitted, those would be recorded as beatcode's own definitions and not the book's (<a class="xref" href="part5.html#s34">section 34</a>).</p>
+<p>Even the phasor carries choices that someone must make and name. One is whether its first frame outputs 0 or the first increment: an analysis found that code exported from gen~, and the Faust language, both output after incrementing. Another is whether its range ever includes 1. The plan asks that the statement name such a choice as a choice.</p>
+<h3 id="s31">31. Counting is exact</h3>
+<p><strong>P11: counting is exact.</strong> A count of sample frames, a step or an index is an integer, and a float never stands for one. The reasons given are that exact arithmetic can be proved in full, and that a rounded count is a wrong count.</p>
+<p>The time-from-ramps plan proposes to carry this into the ramps themselves. A ramp used for timing would keep its position as an exact fraction and its frame count as an integer, so that the moment it wraps, and hence the time of every event, is exact. A ramp used for sound would be a separate definition in floats, proved to agree with the exact one within a stated bound. The plan says that whether an exact fraction is admissible is settled with its first statement, and the book-grounding analysis notes that the split is beatcode's and not the book's.</p>
+<p>The case against taking time from floats was measured in one of the research spikes: a ramp accumulated in 32-bit floats drifted by up to 683 sample frames over 60 seconds.</p>
+<h3 id="s32">32. Floats: what the kernel can read</h3>
+<p>Sound itself is not exact. Signals are floating-point numbers, and P12 fixes which: a <strong>float</strong> is Lean's 64-bit <code>Float</code>, used only through the operations its logical model defines.</p>
+<p>The <strong>logical model</strong> is the important idea. Lean defines its basic float operations as ordinary definitions, written out in terms the kernel can read, and swaps in the processor's own operations only when the program is compiled. So a fact about float arithmetic, down to the last bit, can be a theorem that the kernel checks, with no computation taken on trust. That is what makes it conceivable to prove that a renderer gives identical bytes on every machine, which is <code>bc</code>'s central promise.</p>
+<p>The model covers some operations and not others, and the line between them runs through the middle of audio programming.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>operations</th>
+<th>what follows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>modeled</strong></td>
+<td>addition, subtraction, multiplication, division, square root, negation, absolute value, comparison and conversion; from Lean 4.35.0, fused multiply-add</td>
+<td>the kernel can reason about them, so a claim about them can reach level 4</td>
+</tr>
+<tr>
+<td><strong>opaque</strong></td>
+<td>floor, ceiling, rounding, and every transcendental function, such as sine</td>
+<td>the kernel sees a name with nothing behind it, so a definition that calls one can reach level 3 at most</td>
+</tr>
+</tbody>
+</table></div>
+<p>An opaque operation is one declared with no definition the kernel can open. The policy's reason for leaving them out is that they are the ones whose results differ between machines. Hence <strong>P13: no definition calls the platform's math library.</strong> A function the model does not define, such as sine or floor, is built here from the operations it does define.</p>
+<p>The float-model analysis found out what that costs, on the pinned Lean and on every release it read, up to 4.37.0-rc1.</p>
+<ul>
+<li><strong>Waiting is not a plan.</strong> Floor, ceiling and rounding are opaque on every release read.</li>
+<li><strong>Floor can be built</strong> from two modeled conversions, to a 64-bit integer and back. The built floor agreed with the C library's on 100,000,000 tested bit patterns. No theorem covering every float was proved, and the analysis calls that theorem the real cost of the wrap unit.</li>
+<li><strong>The obvious bound on wrap is false.</strong> Wrap folds a number into a range, and the textbook claim is that the result is at least the low bound and strictly below the high one. The analysis proved in the kernel a case where the result equals the high bound exactly. So before the wrap statement is drafted, the operator decides which bound it claims.</li>
+</ul>
+<p>The last finding is a small picture of the method. A sentence that says "always" was about to be written down, and it was false. The counterexample is itself a theorem the kernel checked: one particular tiny negative input for which wrap returns the high bound.</p>
+<p>The float entry on the trusted list (<a class="xref" href="part4.html#s26">section 26</a>) belongs here. The kernel reasons about the model. The compiled program runs the processor's operations. That the two agree is tested by Lean's maintainers and believed here.</p>
+<h3 id="s33">33. The pin</h3>
+<p><strong>P14: the Lean version in <code>lean-toolchain</code> is part of every result.</strong> A result on another version is another result. Changing the <strong>pin</strong> is its own commit, which says what was run again. The reason given: a new Lean changes what the kernel reads.</p>
+<p>The pin has moved once. It was 4.34.1, and it went to 4.35.0 on 28 November 2026 because the judge exists only from that version. The float-model spike had recommended staying on 4.34.1, weighing floats alone, so it was run again on 4.35.0, and its results came out the same. That second run is the record P14 asks for. The other six spikes ran on 4.34.1 and have not been run again, and <code>state.md</code> says so.</p>
+<p>The move brought one new operation into the model: <strong>fused multiply-add</strong>, which multiplies and adds with a single rounding where doing the two separately rounds twice. The second run proved in the kernel that the two give different results on a particular input. P12 as written allows any modeled operation, so it now allows this one, and a definition that used it would not match a reference that did not. Whether it may be used belongs with the operator's ruling on P12.</p>
+<p><code>AGENTS.md</code> carries a rule that came from an earlier mistake: a claim about what the pinned Lean can or cannot do cites that version's documentation or a run on it. The float analysis shows why a run outranks even the documentation. Three comments in Lean's own source said that certain float comparisons do not reduce in the kernel. On the version tested, they did.</p>
+<h3 id="s34">34. References, and four ways to match one</h3>
+<p>In POLICY's last section a reference is a book, a program or documentation that a component draws on. That is wider than the sense of <a class="xref" href="part4.html#s24">section 24</a>, and it takes in the book and gen~. The five rules of that section keep references in their place.</p>
+<p><strong>P18: a reference grounds a statement and never adds to it.</strong> The accepted statements say in full what is correct. A reference supplies where an idea came from and something to compare against.</p>
+<p><strong>P22: only material inside the reference boundary is used.</strong> The <strong>reference boundary</strong> is the list, in <code>md/docs/references.md</code>, of exactly what is admitted: for the book, Chapter 1, printed pages 2 to 18; for gen~, a named set of documentation pages. Missing chapters are not inferred. More enters when the work needs it and the operator has discussed it. This is why <a class="xref" href="part5.html#s30">section 30</a> could say precisely what the book does and does not support.</p>
+<p><strong>P19: a reference implementation is tested and trusted, never proved.</strong> Agreement with gen~, or with any other program, is evidence at level 3 at most.</p>
+<p><strong>P20: a component that draws on a reference says which relation it keeps with it.</strong> There are four.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>relation</th>
+<th>what agrees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>conceptual</td>
+<td>the meanings and constructions correspond</td>
+</tr>
+<tr>
+<td>observable behaviour</td>
+<td>named events or values agree</td>
+</tr>
+<tr>
+<td>numerical</td>
+<td>differences stay within a stated measure and bound, over a stated domain</td>
+</tr>
+<tr>
+<td>representation</td>
+<td>the bits are identical</td>
+</tr>
+</tbody>
+</table></div>
+<p>The policy adds two cautions. Closer is not automatically better. And none of these is a level of evidence: the <strong>relation</strong> says in what respect a component matches, and the level says how that is known. The proposed sample-frame sentence, for instance, keeps a conceptual relation to one page of the book. Its wording is this repository's, not a quotation, and since it has no Lean statement there is nothing to compare by running.</p>
+<p><strong>P21: a deliberate departure from a reference is stated with its reason before the statement is accepted.</strong> A departure is a place where beatcode chooses to differ. A difference nobody expected is another matter: it is investigated, not tolerated in silence. The book-grounding analysis lists several departures waiting to be recorded. One is noise keyed by a seed so that it repeats, where the book's noise is a fresh value every frame.</p>
+<p><code>md/docs/references.md</code> also says what a comparison with a reference must record, down to the sample rate and the seeds. One line of it reaches well beyond audio: a comparison that was planned and not run is not a result.</p>
+<h3 id="s35">35. Libraries</h3>
+<p>A Lean <strong>library</strong> is other people's definitions and theorems, brought into a project. Three rules cover them.</p>
+<p><strong>P15.</strong> A library that arrives without proofs goes on the trusted list. One that arrives with proofs adds nothing to it, because Lean checks those proofs when it builds the library.</p>
+<p><strong>P16.</strong> A library is pinned by name, version and the hash of what was fetched.</p>
+<p><strong>P17.</strong> Each declaration a unit uses from a library gets a blind reading before a statement depends on it. The reason is the theme of <a class="xref" href="part4.html">Part 4</a> again: a proved theorem about the wrong thing proves nothing here.</p>
+<p>No library has been adopted. A research analysis recommends adopting no float library now, and returning to the question at the last of the core units, the first that needs an inexact quantity.</p>
+<p>The control shows on a small scale what P17 is about. Its first statement uses <code>Nat.lcm</code>, a definition from the library that ships with Lean. The twin says "least common multiple" only if that definition is one, and a name is not evidence. Lean will open it:</p>
+<figure class="ik-figure is-example" id="fig-library"><div class="ik-body"><div class="ex-title">What Lean printed for <code>#print Nat.lcm</code></div><pre><code class="language-text">def Nat.lcm : Nat → Nat → Nat :=
+fun m n =&gt; m * n / m.gcd n
+</code></pre>
+</div><figcaption>The library's definition: the product of the two numbers divided by their greatest common divisor.</figcaption></figure>
+<p>The control is not a unit, so P17 does not apply to it. For a unit, a declaration like that is what a fresh reader would be given.</p>
+<nav class="pager"><a class="prev" href="part4.html"><small>Previous</small>Part 4. From a sentence to an accepted statement</a><a class="next" href="part6.html"><small>Next</small>Part 6. The direction, and what is next</a></nav>
+<footer class="site-footer"><p class="ik-note">Generated from <code>source/tutorial.md</code> on 29 Nov 2026 by <code>scripts/build.py</code>. The pages need no network to be read; the one thing they ask for from outside is their fonts.</p></footer>
+</main>
+<aside class="rail" aria-label="On this page"><h2>On this page</h2><ol></ol></aside>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -5,7 +5,7 @@ The repo's documents about itself and its work.
 | folder | holds here | rules |
 |---|---|---|
 | [`governance/`](governance/README.md) | the policy, the procedure for accepting a statement, and the draft architecture | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/governance/README.md) |
-| [`docs/`](docs/README.md) | the references the work draws on, what CI runs, what became of the old doctrine, and the sync record | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/docs/README.md) |
+| [`docs/`](docs/README.md) | the references the work draws on, what CI runs, what became of the old doctrine, a tutorial on the repository, and the sync record | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/docs/README.md) |
 | [`plans/`](plans/README.md) | the plans that order the work in [next.md](../next.md) | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/plans/README.md) |
 | [`analysis/`](analysis/README.md) | the research spikes and the spec and verification architecture, each with its scripts and logs | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/analysis/README.md) |
 | [`issues/`](issues/README.md) | nothing yet | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/issues/README.md) |

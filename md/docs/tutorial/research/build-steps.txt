@@ -1,0 +1,11 @@
+approve-operators	5
+core-units	7
+gate	2
+gen-probes	6
+live-tests	8
+local-md	11
+read-architecture	4
+rule-on-rules	3
+settle-sample-frame	1
+targets	10
+time-from-ramps	9

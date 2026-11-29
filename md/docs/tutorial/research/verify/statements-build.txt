@@ -1,0 +1,9 @@
+Lean:   Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Repo:   9895e55 2026-11-28
+Run:    2026-11-29, Linux x86_64
+
+$ lake build Challenge
+⚠ [2/3] Built Challenge (160ms)
+warning: Challenge.lean:16:8: declaration uses `sorry`
+warning: Challenge.lean:20:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
