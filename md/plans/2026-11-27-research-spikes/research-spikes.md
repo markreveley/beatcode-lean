@@ -1,6 +1,6 @@
 # Research spikes
 
-> Status: done · 2026-11-27 · from [architecture.md](../../../architecture.md); findings in [md/analysis/](../../analysis/)
+> Status: done · 2026-11-27 · from [ARCHITECTURE](../../governance/ARCHITECTURE.md); findings in [md/analysis/](../../analysis/)
 
 Short investigations that test the architecture's assumptions before any
 unit depends on them. Each spike ends in a finding, recorded as an
@@ -12,11 +12,11 @@ replaces one.
 
 - **D1. Spikes read and measure; they change nothing governed.** No unit,
   matter, doctrine block or run record is edited by a spike. Scratch code
-  lives outside `units/` and is not evidence. [HANDOFF.md](../../../HANDOFF.md)
+  lives outside `units/` and is not evidence. [HANDOFF.md](https://github.com/markreveley/beatcode-lean/blob/4c57075c18645eec6c5b050c942967fc7edb4ecd/HANDOFF.md)
   permits reading and reporting without discussion. Anything more is
   discussed first.
 - **D2. Toolchain facts are cited or run, never recalled**
-  ([errors/e0004](../../../errors/e0004-toolchain-capability-asserted-from-memory.md)).
+  ([errors/e0004](https://github.com/markreveley/beatcode-lean/blob/4c57075c18645eec6c5b050c942967fc7edb4ecd/errors/e0004-toolchain-capability-asserted-from-memory.md)).
 
 ## Results
 

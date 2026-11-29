@@ -1,12 +1,12 @@
 # Time from ramps (Layer B)
 
-> Status: proposed · 2026-11-27 · from [architecture.md](../../../architecture.md) §2.2, §3.2, D1, D3, D5; revised by the research spikes
+> Status: proposed · 2026-11-28 · from [ARCHITECTURE](../../governance/ARCHITECTURE.md) §2.2, §3.2, D1, D3, D5; revised by the research spikes, and reworded when the doctrine gave way to [PROCEDURE](../../governance/PROCEDURE.md)
 
 Musical time and sound, built as definitions on the Layer A units: the
 Layer B table in the architecture, in the order its dependencies allow.
-Every unit here goes through its own matter, like those in
-[core-units](../2026-11-27-core-units/core-units.md). This plan starts
-when the phasor (1d) is ratified.
+Every unit here goes through [PROCEDURE](../../governance/PROCEDURE.md),
+like those in [core-units](../2026-11-27-core-units/core-units.md). This
+plan starts when the phasor (1d) is accepted.
 
 Chapter 1 states the ramp-first direction (pp. 6, 9) but builds none of
 these: every construction is deferred to Chapter 2, and swing,
@@ -22,9 +22,9 @@ recorded as beatcode's own definitions.
   hence event times, are exact and provable. An audio-rate phasor in
   floats is a separate definition, proved to agree with the exact one
   within a stated bound. The alternative, timing from the float phasor,
-  makes every onset a rounding question: a 32-bit accumulating ramp drifted by up to 683 frames over 60 seconds in spike 5 ([faust-printer](../../analysis/2026-11-27-faust-printer/faust-printer.md) §6.1). (The Arithmetic block's rule that
-  counting is exact points this way. Whether a rational phase is
-  admissible is part of this plan's first matter.)
+  makes every onset a rounding question: a 32-bit accumulating ramp drifted by up to 683 frames over 60 seconds in spike 5 ([faust-printer](../../analysis/2026-11-27-faust-printer/faust-printer.md) §6.1). ([POLICY](../../governance/POLICY.md) P11,
+  counting is exact, points this way. Whether a rational phase is
+  admissible is settled with this plan's first statement.)
 - **D2. Discretization is the first Layer B unit,** because every event
   target depends on it (architecture D3).
 - **D3. Each definition is tested against `bc` where `bc` has the same
@@ -35,9 +35,10 @@ recorded as beatcode's own definitions.
 
 0. **(operator)** Decide the reference boundary for this plan: extend
    it to Chapter 2 (photographing the table of contents at the same time
-   settles where swing and polymeter are treated), or file every unit
-   here as beatcode's own definition, with a definition-only fidelity
-   record citing pp. 6 and 9 for the direction (Fidelity I6).
+   settles where swing and polymeter are treated), or treat every unit
+   here as beatcode's own definition, with a comparison of definitions
+   only, citing pp. 6 and 9 for the direction
+   ([references](../../docs/references.md)).
 1. **(agent)** *Beat and bar ramps*: beat and bar ramps from tempo, meter and sample
    rate, exact by D1. Theorem candidates: the bar ramp wraps once every
    beats-per-bar beat wraps; and the k-th beat falls on the frame the

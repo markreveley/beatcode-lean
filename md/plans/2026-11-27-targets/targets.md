@@ -1,6 +1,6 @@
 # Targets
 
-> Status: proposed · 2026-11-27 · from [architecture.md](../../../architecture.md) §2.3, §3, D7–D9; revised by the research spikes
+> Status: proposed · 2026-11-28 · from [ARCHITECTURE](../../governance/ARCHITECTURE.md) §2.3, §3, D7–D9; revised by the research spikes
 
 The back ends and the formats that feed them. This plan starts after
 discretization and the clock exist
@@ -65,7 +65,7 @@ proposals.
    integer frame count: worklet samples are 32-bit.
 8. **(operator, with agent)** Max: render the same definitions as gen~
    codebox patches, then compare with the Lean reference under
-   doctrine/fidelity.md, with the build fixed as spike 6 gives it
+   [POLICY](../../governance/POLICY.md) P18 to P22, with the build fixed as spike 6 gives it
    (gen-rnbo-reference §8: `-O1 -ffp-contract=off`, float64, block size
    1). Commit patch text, harness, hashes and CSVs, not the exported C++.
 9. **(agent, in ableton-claude)** The reverse direction: map the

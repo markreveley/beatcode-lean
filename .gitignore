@@ -1,3 +1,9 @@
+LOCAL.md
+.claude/worktrees/
+node_modules/
+.venv/
+__pycache__/
+
 # Lean build output
 *.olean
 *.ilean

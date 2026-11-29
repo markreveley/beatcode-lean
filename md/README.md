@@ -1,12 +1,15 @@
 # md/
 
-Documents about the work that are not part of the governed process:
-plans, and the analyses that research spikes report. The governed
-records stay where the README puts them (`doctrine/`, `matters/`,
-`units/`, `runs/`, `errors/`). Threads are archived outside this
-repository; [threads/README.md](../threads/README.md) says where.
+The repo's documents about itself and its work.
 
-| Folder | Holds here | Rules |
+| folder | holds here | rules |
 |---|---|---|
-| [plans/](plans/) | plans that order the work in [next.md](../next.md) | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/plans/README.md) |
-| [analysis/](analysis/) | research spikes and readings, with their scripts and logs | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/analysis/README.md) |
+| [`governance/`](governance/README.md) | the policy, the procedure for accepting a statement, and the draft architecture | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/governance/README.md) |
+| [`docs/`](docs/README.md) | the references the work draws on, what CI runs, what became of the old doctrine, and the sync record | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/docs/README.md) |
+| [`plans/`](plans/README.md) | the plans that order the work in [next.md](../next.md) | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/plans/README.md) |
+| [`analysis/`](analysis/README.md) | the research spikes and the spec and verification architecture, each with its scripts and logs | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/analysis/README.md) |
+| [`issues/`](issues/README.md) | nothing yet | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/issues/README.md) |
+| [`audits/`](audits/README.md) | nothing yet | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/audits/README.md) |
+| [`tested/`](tested/README.md) | reports of runs: CI's first run, and a spike run again on a new Lean | [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/tested/README.md) |
+
+Rules for this folder (what belongs here, naming, form): [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/README.md).
