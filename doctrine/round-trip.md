@@ -37,7 +37,7 @@ produced one proposed definition:
 Its id is `def_1`. The agent proposed the wording and the operator agreed
 to it; authorship and adoption are recorded separately. Neither that
 agreement nor this commit makes the definition ratified. The
-[thread](../threads/2026-09-28-book-grounding-and-layers.md) is its
+[thread](https://github.com/markreveley/direction/blob/cc235c2/2026/09/2026-09-28-lean-formal-theorem/outputs/beatcode-lean-book-grounding-and-layers/2026-09-28_book-grounding-and-layers.md) is its
 provenance. The [matter](../matters/m0001-unit-0001-sample-frame.md)
 records the current scope and pins the unit file by hash.
 

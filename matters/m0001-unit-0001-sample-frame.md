@@ -8,9 +8,9 @@ state: proposed
 tags: [unit-0001, definition]
 sources:
   - path: units/0001-sample-frame/statements.md
-    sha256: 3a7603b4138543a2174e2021807b192aa64a158eba9562e2ab60e1be5806db72
+    sha256: a369ccbac0ed5815c194a7defc5a8338b5a16f33e1f3d5a66b8a3a232d6aa600
 threads:
-  - threads/2026-09-28-book-grounding-and-layers.md
+  - https://github.com/markreveley/direction/blob/cc235c2/2026/09/2026-09-28-lean-formal-theorem/outputs/beatcode-lean-book-grounding-and-layers/2026-09-28_book-grounding-and-layers.md
 runs: []
 generated:
   by: Codex/2026-09-28

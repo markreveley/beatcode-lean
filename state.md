@@ -17,7 +17,7 @@ updated: 2026-11-28
 - [HANDOFF.md](HANDOFF.md) is the advisory handoff for the governed process. Its guardrails apply to every agent here.
 - [PLAN.md](PLAN.md) lists the unit and process candidates; nothing in it is adopted.
 - Matter m0002 is proposed and not merged: [pull request 2](https://github.com/markreveley/beatcode-lean/pull/2), on the branch `m0002-spec-and-verification-architecture`. It proposes that the doctrine's commitments are kept and carried on tools that ship with Lean, and it changes no doctrine text. Its analysis and three probes are on that branch only.
-- Threads: the operator said on 2026-11-28 that keeping session exports in `threads/` is antiquated. A session is now archived in his notes with `/archive-thread`, not exported here. The thirteen files in `threads/` are copied to his notes and remain here; the doctrine's Evidence I2 and Channel I1 to I3 still describe the old practice, and m0002 proposes changing them.
+- Threads are archived in direction with `/archive-thread` and are not kept here. The thirteen files that were in `threads/` are there now, and [threads/README.md](threads/README.md) lists where each is. Records in `runs/` and `errors/` still name the old paths, because they are never edited. The README's Evidence I2 and the doctrine's Channel I1 and I3 say this.
 - git: `main`; everything above is pushed. The branch `m0002-spec-and-verification-architecture` holds the matter's one commit and is not merged.
 
 ## Environment facts

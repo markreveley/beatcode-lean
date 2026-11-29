@@ -3,7 +3,8 @@
 Documents about the work that are not part of the governed process:
 plans, and the analyses that research spikes report. The governed
 records stay where the README puts them (`doctrine/`, `matters/`,
-`units/`, `runs/`, `errors/`, `threads/`).
+`units/`, `runs/`, `errors/`). Threads are archived outside this
+repository; [threads/README.md](../threads/README.md) says where.
 
 | Folder | Holds here | Rules |
 |---|---|---|

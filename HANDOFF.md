@@ -5,15 +5,49 @@
 
 ## This revision
 
+On 2026-11-28 the operator instructed, in a session archived in his
+thread archive: "Remove the threads from beat code lean and repoint.
+Direction is now the home for these." Earlier in the same session he
+called keeping threads in this repository antiquated. This is a bootstrap
+revision on `main` (Bootstrap I3). Every commit was made in a separate
+command from every edit (errors/e0002).
+
+What the revision changes:
+
+- threads/: the thirteen thread files are removed. Each was first copied
+  as written into the archive; [threads/README.md](threads/README.md)
+  lists where each now is.
+- README.md: Evidence I2, and the link to the thread under Unit 0001.
+- doctrine/matters.md: Channel I1 and I3, and Evidence I2.
+- doctrine/statements.md: Unit file I3.
+- doctrine/round-trip.md and md/README.md: where they point to a thread.
+- units/0001-sample-frame/statements.md: the origin note of def_1 names
+  the thread's new place. The sentence is unchanged.
+- matters/m0001-unit-0001-sample-frame.md: the thread it cites, and the
+  unit file's new hash.
+- This file and state.md.
+
+Unchanged: check.sh, lean-toolchain, and every file in runs/ and errors/.
+Those records are never edited, so the paths under threads/ that they
+name stand as written, and threads/README.md resolves them.
+
+Checks run before the commit (2026-11-28): every local Markdown link in
+the current documents resolves; the matter's source hash matches its unit
+file; `git diff --check` passes; the 17 files in runs/ and errors/ are
+byte-for-byte unchanged; every code block in README.md and doctrine/ is
+closed. These are document-maintenance checks, not an attempt.
+
+## The revision of 2026-09-29
+
 The operator authorized drafting a bootstrap revision in the session
-exported as
-[threads/2026-09-29-direction-arithmetic-session.md](threads/2026-09-29-direction-arithmetic-session.md),
+archived as
+[the direction and arithmetic session](https://github.com/markreveley/direction/blob/cc235c2/2026/09/2026-09-29-beatcode-lean-gen-floats/outputs/beatcode-lean-gen-model-arithmetic-floats/2026-09-29_direction-arithmetic-session.md),
 then instructed the commit. It is commit `ea3fa36` on branch
 `claude/eager-dijkstra-titub3`, whose parent is `eea63b4`, the head of
 `origin/main` at the time, followed by one commit that adds the export
 of the turns after it. On the operator's instruction "push to main",
 the branch was merged with `b86770e`, which had landed on `main` in the
-meantime, and pushed to `main`, so `main` now stands at this revision
+meantime, and pushed to `main`, so `main` then stood at that revision
 (Bootstrap I3). The operator's rulings on the text remain open; a ruling
 that changes the text is a further revision. Every commit was made in a
 separate command from every edit (errors/e0002).
@@ -34,9 +68,8 @@ What the revision changes:
   the commit, added in the second commit.
 - This file.
 
-Unchanged: the unit file, the matter, check.sh, lean-toolchain, and every
-existing file in runs/, threads/ and errors/. The matter's source hash
-still matches the unit file.
+Unchanged by that revision: the unit file, the matter, check.sh,
+lean-toolchain, and every file then in runs/, threads/ and errors/.
 
 Checks run before the commit (2026-09-29): every local Markdown link in
 the current documents resolves; the matter's source hash matches its unit
@@ -118,7 +151,7 @@ Commit `339d68a` recorded the previous bootstrap revision: the revised
 layers and authorship rule, the explicit L3 audit, the fidelity doctrine,
 discussion provenance, and the sample-frame-only m0001; `eea63b4` recorded
 its publication. The closing exchange of that publication is preserved in
-[threads/2026-09-29-publication-close.md](threads/2026-09-29-publication-close.md),
+[the publication-close thread](https://github.com/markreveley/direction/blob/cc235c2/2026/09/2026-09-28-lean-formal-theorem/outputs/beatcode-lean-book-grounding-and-layers/2026-09-29_publication-close.md),
 which landed on `main` as `b86770e` while this revision was being drafted
 and is merged here. The baseline before that is
 `431709fcccaa12f2379f331cacbef8b4c07634be`, which retains the former
@@ -127,7 +160,7 @@ and the longer handoff with the founding-session history. Replacing the
 still-proposed subject did not transfer its earlier statements or passes
 to sample frame.
 
-Existing `threads/`, `runs/` and `errors/` records remain unchanged.
+Existing `runs/` and `errors/` records remain unchanged.
 Attempts 1–7 record failures. Attempt 8 is recorded as open at S4; its
 Q4 first input contained the prose in Lean comments, so its pass is not
 evidence of a blind reading. Preserve the log as recorded. No new attempt
@@ -157,8 +190,7 @@ run on this prose-only draft, which has no Lean file.
   attempt outcomes, the boundary between doctrine blocks and commentary.
 - Whether full agent transcripts beyond the required prompts, reports and
   cited evidence are retained, and where.
-- The final-bootstrap tag and which runs and threads travel to the new
-  repository.
+- The final-bootstrap tag and which runs travel to the new repository.
 
 ## Guardrails for the next agent
 

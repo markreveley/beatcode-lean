@@ -364,7 +364,9 @@ Evidence
   Def.  Evidence is a record that is written once and never edited.
   I1.   runs/ holds attempt logs and the records they cite: claim, environment,
         command, observed output, verdict, date, actor.
-  I2.   threads/ holds the operator's rulings as spoken or written, verbatim.
+  I2.   The operator's rulings as spoken or written are kept verbatim in his thread
+        archive, the direction repository, and cited from here; threads/README.md
+        lists the thread files this repository once held.
   I3.   errors/ holds agent errors: what happened, why, and the guard added.
 ```
 
@@ -523,7 +525,7 @@ MNC
 - [matters/m0001-unit-0001-sample-frame.md](matters/m0001-unit-0001-sample-frame.md):
   the revised matter, state **proposed**, with the scope restricted to one
   term and its meaning. No attempt has run on this revision.
-- [threads/2026-09-28-book-grounding-and-layers.md](threads/2026-09-28-book-grounding-and-layers.md):
+- [The book-grounding thread](https://github.com/markreveley/direction/blob/cc235c2/2026/09/2026-09-28-lean-formal-theorem/outputs/beatcode-lean-book-grounding-and-layers/2026-09-28_book-grounding-and-layers.md), in the operator's thread archive:
   provenance for the definition, the revised layers and the operator's
   authorization for this bootstrap revision.
 - [runs/m0001-attempt-8.md](runs/m0001-attempt-8.md): historical evidence

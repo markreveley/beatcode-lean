@@ -223,10 +223,11 @@ Restatement audit
 
 Channel
   Def.  The channel is the way the operator's rulings reach the repository.
-  I1.   The operator's channel is the repository: a committed edit, or a session
-        exchange exported verbatim into threads/.
+  I1.   The operator's channel is a committed edit, or a session exchange archived
+        verbatim in his thread archive (README.md, Evidence I2).
   I2.   Platform comments are not rulings.
-  I3.   Every session a matter relies on is exported before the matter is ratified.
+  I3.   Every session a matter relies on is archived there before the matter is
+        ratified.
   I4.   Every commit after the bootstrap carries a `Matter: mNNNN` trailer.
   I5.   Branch names and pull-request titles are prefixed with the matter id.
   I6.   A pull request merges as a merge commit; its body is a one-line pointer.
@@ -238,8 +239,8 @@ Evidence
   Ref.  README.md, Evidence.
   I1.   runs/: one file per attempt, plus one per check run or reading it cites; never
         edited; a re-run is a new file.
-  I2.   threads/: verbatim operator and agent turns, reasoning and tool traffic
-        omitted; never edited.
+  I2.   The thread archive: verbatim operator and agent turns, reasoning and tool
+        traffic omitted; kept outside this repository, under that archive's rules.
   I3.   errors/: one file per agent error, id eNNNN; what happened, why as far as
         traceable, the guard added; never edited.
   I4.   An error record cites the run or the thread that shows the error; a failed

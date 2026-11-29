@@ -75,9 +75,9 @@ Unit file
   I2.   Each statement is one line: ⊢ if ratified, then [id](deps), then the sentence.
   I3.   Each statement is followed by a brace block {author · state · notes}: author is
         operator or model; state is proposed or ratified; the notes may name an origin (a
-        threads/ file), a formal twin (a declaration in a source file), a reading
-        (verbatim, with the attempt that produced it), evidence (a runs/ file), and
-        revisions.
+        thread in the operator's archive), a formal twin (a declaration in a source
+        file), a reading (verbatim, with the attempt that produced it), evidence (a
+        runs/ file), and revisions.
   I4.   The file ends with a table, "What each check settled": one row per check that
         ran, what it settled and what it did not.
   I5.   A unit file's records are the check runs its level rests on; the outcome of an
