@@ -4,6 +4,8 @@ beatcode-lean is an offline, deterministic music compiler and renderer, built in
 
 A plain-text score goes in: a tempo, a number of bars, and voices, each with a pattern of hits and rests that repeats at its own length. Two things come out: a list of timed events (which voice, which step, at what time), and an audio file rendered from those events with a built-in set of sounds. The same score always produces exactly the same bytes on any machine, and the program prints a checksum of the output so that this can be verified. It runs with no network and no dependencies.
 
+A grammar for dsp and sequencing. A set of modules built on this grammar that can be assembled compositionally to create higher order components. A headless modular DAW environment developed with a focus on provability of its components via Lean.
+
 None of that is built here yet; [state.md](state.md) says what exists. [beatcode](https://github.com/markreveley/beatcode) holds `bc`, a Rust program that already does it, with its own `SPEC.md` and frozen goldens. How the two relate is what the draft [architecture](md/governance/ARCHITECTURE.md) proposes, and the operator has not ruled on it.
 
 ## How it is built
