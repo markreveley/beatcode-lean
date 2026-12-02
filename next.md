@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-11-29
+updated: 2026-12-02
 ---
 
 # Next
@@ -18,3 +18,4 @@ updated: 2026-11-29
 9. **(agent, blocked on operator)** Time from ramps, after the phasor is accepted, starting with the reference-boundary decision in its step 0: [time-from-ramps](md/plans/2026-11-27-time-from-ramps/time-from-ramps.md).
 10. **(agent, blocked on operator)** The targets, after discretization and the beat ramp: [targets](md/plans/2026-11-27-targets/targets.md).
 11. **(operator)** On your own machine, create `LOCAL.md` at the root of this repo with one line naming the private repository that holds the book's pages. The file is git-ignored. The documents written since the port no longer name that repository.
+12. **(operator)** Determine when to make the name change from `beatcode-lean` to `beatcode`, and what surfaces this affects. The name `beatcode` belongs to the earlier Rust repository until it is renamed.
