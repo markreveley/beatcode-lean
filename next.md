@@ -19,3 +19,4 @@ updated: 2026-12-02
 10. **(agent, blocked on operator)** The targets, after discretization and the beat ramp: [targets](md/plans/2026-11-27-targets/targets.md).
 11. **(operator)** On your own machine, create `LOCAL.md` at the root of this repo with one line naming the private repository that holds the book's pages. The file is git-ignored. The documents written since the port no longer name that repository.
 12. **(operator)** Determine when to make the name change from `beatcode-lean` to `beatcode`, and what surfaces this affects. The name `beatcode` belongs to the earlier Rust repository until it is renamed.
+13. **(agent)** Sync with repo-template (`/client-sync`) until `/check-layout` passes. It reports that `AGENTS.md` does not name the archive repo (R39); once that line is in, it also reports each link from this repo's files into the archive repo (R40), which moves to this repo's attribution list there before it is removed (R41).

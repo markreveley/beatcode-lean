@@ -267,7 +267,7 @@ verified.
 ## 5. Decisions (all proposed)
 
 ### D1. Timing is built from ramps, inside the core
-*proposed · 2026-11-27 · analysis: none · thread: none · claims: none*
+*proposed · 2026-11-27*
 
 Clock, trigger, subdivision, swing and polymeter are Layer B definitions
 on the phasor, following the book. The alternative was to keep timing as
@@ -275,13 +275,13 @@ event arithmetic above the DSP layer, as `bc` does. That would leave time
 outside the provable core, and two models of time to reconcile.
 
 ### D2. Primitives are definitions, not axioms
-*proposed · 2026-11-27 · analysis: none · thread: none · claims: none*
+*proposed · 2026-11-27*
 
 The core adds no axioms. A new axiom would be a belief; a definition
 with theorems is a check.
 
 ### D3. Two intermediate forms, with discretization in the core
-*proposed · 2026-11-27 · analysis: none · thread: none · claims: none*
+*proposed · 2026-11-27*
 
 There's a Signal IR for sample-level targets and an Event IR for event
 targets, joined by a proved discretization. The alternative was one IR
@@ -289,13 +289,13 @@ and letting each event target sample ramps its own way, which gives one
 account of time per target.
 
 ### D4. The Signal IR is the patch-as-data candidate
-*proposed · 2026-11-27 · analysis: none · thread: none · claims: none*
+*proposed · 2026-11-27*
 
 A patch as data, loop-free except through history, with a program
 checking that. There's no separate IR design.
 
 ### D5. A first bridging theorem: ramp swing equals `bc` swing on the grid
-*proposed · 2026-11-27 · analysis: [faust-printer](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-faust-printer/faust-printer.md) · thread: none · claims: none*
+*proposed · 2026-11-27*
 
 `bc` delays the odd member of each subdivision pair by
 (amount ÷ 100 − 0.5) × pair duration (beatcode SPEC §6.5). Discretizing
@@ -312,7 +312,7 @@ differ by one frame for most events
 is a decision of its own.
 
 ### D6. Lean is the specification and reference; `bc` is the engine
-*proposed · 2026-11-27 · analysis: [lean-audio-speed](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-lean-audio-speed/lean-audio-speed.md) · thread: none · claims: none*
+*proposed · 2026-11-27*
 
 Lean definitions can be compiled and run, so the core is also a reference
 interpreter. Compiled on 4.34.1, a phasor with a table sine renders
@@ -325,7 +325,7 @@ already exists with goldens. A compiled reference run is evidence through
 trusted tools (the Lean compiler, the C compiler), not proof.
 
 ### D7. Target extensions are namespaced, declared and preserved
-*proposed · 2026-11-27 · analysis: none · thread: none · claims: none*
+*proposed · 2026-11-27*
 
 A target ignores other targets' namespaces. It declares, per core
 feature, whether it is supported exactly, approximately (with a stated
@@ -333,14 +333,14 @@ error) or not at all. Data it can't translate is carried through, so a
 round trip through it loses nothing.
 
 ### D8. How `bc` relates to the core is open
-*proposed · 2026-11-27 · analysis: none · thread: none · claims: none*
+*proposed · 2026-11-27*
 
 The options are differential testing (level 3), generating Rust from the
 Lean definitions, or proving the Rust against them (towards level 4). The
 choice is deferred until a Layer A unit exists to compare against.
 
 ### D9. Code generators are targets, not foundations
-*proposed · 2026-11-27 · analysis: [faust-printer](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-faust-printer/faust-printer.md), [gen-rnbo-reference](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/beatcode-lean-gen-rnbo-reference/gen-rnbo-reference.md) · thread: none · claims: none*
+*proposed · 2026-11-27*
 
 Faust and gen~/RNBO share the book's model and compile to many
 platforms:
@@ -358,7 +358,7 @@ the Lean definitions. They add reach, not proof. The Signal IR stays
 independent of both.
 
 ### D10. Layer E is tested, and says so
-*proposed · 2026-11-27 · analysis: none · thread: none · claims: none*
+*proposed · 2026-11-27*
 
 Perceived qualities and target fidelity are never reported as proved.
 Their checks are examples, references or listening, at the level
