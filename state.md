@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # State
@@ -14,6 +14,8 @@ updated: 2026-12-02
 - The doctrine of matters, units, attempts and lenses is retired. Its files are out of the tree and readable at commit `4c57075`. [retired-doctrine](md/docs/retired-doctrine.md) says what became of each part, what the operator decided, and what the drafting agent chose in carrying it out, which he may overrule.
 - The operator has not ruled on POLICY P11 to P17 and P19, nor on whether the gen~ tutorials stay in the reference boundary. Those rules are followed meanwhile.
 - [ARCHITECTURE](md/governance/ARCHITECTURE.md) is draft v2 and not adopted. It describes a target: a Lean core on the book's ramp model, two intermediate forms, and several back ends (`bc`, Web Audio, Max, Ableton).
+- The [README](README.md) describes the product twice, as a score compiler and as a grammar with composable modules and a headless modular DAW. Nothing says how the two fit together.
+- There is no property testing, and no library is chosen. Plausible has not been built on the pinned Lean.
 - The gate of POLICY P1 is a convention. Nothing on GitHub stops an agent changing a statements file: a pull request opened from a cloud session shows the operator as its author, a push from one that completes a pull request shows him as the one who merged it, and GitHub refuses such a session's request to read the branch's rules.
 - CI runs the judge's control on every push, on Lean 4.35.0 ([ci.md](md/docs/ci.md)). It passes on `main` ([first run](md/tested/2026-11-28-2224-ci-first-run.md)), and it fails on each of three kinds of seeded fault ([control run](md/tested/2026-11-28-2235-ci-control.md)). It checks nothing of the product, because there are no units.
 - The Lean pin is 4.35.0. The float-model spike's files give the same results on it as on 4.34.1, and it adds fused multiply-add to the model (the float-model-on-4.35.0 analysis, in the archive repo). The other six spikes were run on 4.34.1 and have not been run again.
