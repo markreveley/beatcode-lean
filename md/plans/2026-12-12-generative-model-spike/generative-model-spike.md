@@ -30,6 +30,9 @@ until the operator decides them, except where it says he has.
   score. Nothing in this repository, `bc`'s or the Event IR names
   ACE-Step or adds a field for it. Whether ableton-claude's analysis
   tools are reused there, or copied, is that repository's choice.
+  The repository is `beatcode-gen`, public (the operator's,
+  2026-12-14). It also holds an open model fine-tuned to write
+  beatcode scores, its training data and the probes on it.
 - **D4 (proposed). The spike reads and measures; it changes nothing
   governed.** Scratch code and audio are not evidence and are not
   committed here. Findings go in an analysis in the archive repo
@@ -59,7 +62,8 @@ until the operator decides them, except where it says he has.
 
 ## Steps
 
-1. **(operator)** Name or create the separate repository (D3).
+1. **(operator)** Create `beatcode-gen` on GitHub, public (D3). A cloud
+   session cannot create repositories.
 2. **(agent)** Answer Q1 and Q3 from ACE-Step's documentation and source
    at a pinned commit. Record what the API takes: task types, the source
    and reference audio fields, tempo, key, time signature and length.

@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-12-12
+updated: 2026-12-15
 ---
 
 # Next
@@ -28,4 +28,4 @@ updated: 2026-12-12
     - Delete the branch `ci-trial` on GitHub, and the three older branches `state.md` names if you no longer want them. A cloud session cannot delete a branch.
     - Say whether [retired-doctrine](md/docs/retired-doctrine.md) is cut to a few lines or removed, after reading the seven choices it lists under "What the drafting agent chose" and overruling any. An agent then makes the change. Git keeps the full text.
 17. **(operator)** Decide whether this repo does property testing in Lean. The options: Plausible as a test-only dependency (first say whether the README's "no dependencies" allows it, and have an agent check that it builds on the pinned Lean); random scores fed to both the compiled definitions and `bc`, with no Lean library; or neither for now.
-18. **(operator)** Say whether and when the [generative-model spike](md/plans/2026-12-12-generative-model-spike/generative-model-spike.md) runs. It is independent of every step above. To start it: name or create the separate repository that will hold the ACE-Step integration (its D3), say whether the spike uses a LoRA trained on your tracks or the base model alone, and approve any GPU time (Q4). Its agent steps then run from the plan.
+18. **(operator)** Say whether and when the [generative-model spike](md/plans/2026-12-12-generative-model-spike/generative-model-spike.md) runs. It is independent of every step above. Its separate repository (D3) is `beatcode-gen`, public, which also holds the fine-tuned open model that writes scores; create it on GitHub, since a cloud session can't. To start the spike: say whether ACE-Step joins `beatcode-gen` at all, then whether the spike uses a LoRA trained on your tracks or the base model alone, and approve any GPU time (Q4). Its agent steps then run from the plan.
