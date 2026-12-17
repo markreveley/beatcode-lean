@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-12-12
+updated: 2026-12-16
 ---
 
 # State
@@ -20,7 +20,7 @@ updated: 2026-12-12
 - CI runs the judge's control on every push, on Lean 4.35.0 ([ci.md](md/docs/ci.md)). It passes on `main` ([first run](md/tested/2026-11-28-2224-ci-first-run.md)), and it fails on each of three kinds of seeded fault ([control run](md/tested/2026-11-28-2235-ci-control.md)). It checks nothing of the product, because there are no units.
 - The Lean pin is 4.35.0. The float-model spike's files give the same results on it as on 4.34.1, and it adds fused multiply-add to the model (the float-model-on-4.35.0 analysis, in the archive repo). The other six spikes were run on 4.34.1 and have not been run again.
 - The research-spikes plan is done; its seven analyses are kept in the archive repo, each with its scripts and logs, and are listed there under this repo; none is kept here (repo-template R34). The core-units, time-from-ramps and targets plans are proposed and not started.
-- The [generative-model-spike](md/plans/2026-12-12-generative-model-spike/generative-model-spike.md) plan is proposed and not started. The operator has ruled on two of its decisions: ACE-Step, a neural music generator, is a source of scores only and never a back end (D2), and its integration lives in a separate repository, so nothing in this repo, `bc`'s or the Event IR names it (D3). Its other decisions and its questions Q1 to Q5 are open.
+- The [generative-model-spike](md/plans/2026-12-12-generative-model-spike/generative-model-spike.md) plan is proposed and not started. The operator has ruled on two of its decisions: ACE-Step, a neural music generator, is a source of scores only and never a back end (D2), and its integration lives in a separate repository, `beatcode-gen` (public, not yet created), so nothing in this repo, `bc`'s or the Event IR names it (D3). Its other decisions and its questions Q1 to Q5 are open.
 - Not yet run, because they need the operator's machine: the five gen~ probe patches (spike 6), and the Live tests G1 and G18 (spike 7). The judge has not been tried on a Mac; it needs bubblewrap, which is a Linux tool.
 - A tutorial on the repository is in [md/docs/tutorial/](md/docs/tutorial/README.md): the concepts needed to read POLICY, PROCEDURE, `next.md` and the plans, in six parts, with its pages and a Markdown edition for GitHub, [tutorial.md](md/docs/tutorial/tutorial.md), built from `source/`. It describes commit `9895e55`. Every piece of Lean it shows was run on 4.35.0, and the transcripts are in its `research/verify/`. It holds no unit, statement or twin.
 - git: `main`; everything above is pushed. Two branches are not for merging: `control/judge-fault` holds the seeded faults and is kept as the record, and `ci-trial` holds the trial of the workflow and can be deleted. Three older branches are left on GitHub: `m0002-spec-and-verification-architecture` and `claude/eager-dijkstra-titub3`, which are both on `main` in full, and `claude/gifted-brahmagupta-k12wgh`, whose one commit `AGENTS.md` has overtaken.
